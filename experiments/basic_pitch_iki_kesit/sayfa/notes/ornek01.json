@@ -1,0 +1,344 @@
+{
+  "id": "ornek01",
+  "source_id": "nota14_a99362",
+  "track_id": "track_1056577",
+  "style": "soundtrack",
+  "source_sha256": "a993628d9fe5b491931a86138bff07aabf2f96c4369017f521b102e9f79de184",
+  "duration": 15.000090702947846,
+  "pyin_notes": 2,
+  "pyin_coverage": 0.08436535652089781,
+  "basic_pitch_notes": 41,
+  "basic_pitch_coverage": 0.9920852179276315,
+  "events": [
+    {
+      "start": 0.011609977324263039,
+      "end": 1.2654875283446712,
+      "midi": 65,
+      "activation_mean": 0.6849617958068848,
+      "human_verified": false,
+      "note": "F4"
+    },
+    {
+      "start": 0.3250793650793651,
+      "end": 0.9752380952380952,
+      "midi": 60,
+      "activation_mean": 0.3357357978820801,
+      "human_verified": false,
+      "note": "C4"
+    },
+    {
+      "start": 1.172607709750567,
+      "end": 1.8459863945578232,
+      "midi": 41,
+      "activation_mean": 0.3338930308818817,
+      "human_verified": false,
+      "note": "F2"
+    },
+    {
+      "start": 1.230657596371882,
+      "end": 7.155597732426304,
+      "midi": 60,
+      "activation_mean": 0.667755663394928,
+      "human_verified": false,
+      "note": "C4"
+    },
+    {
+      "start": 1.2770975056689342,
+      "end": 1.6486167800453515,
+      "midi": 65,
+      "activation_mean": 0.43782299757003784,
+      "human_verified": false,
+      "note": "F4"
+    },
+    {
+      "start": 1.2887074829931973,
+      "end": 7.225257596371883,
+      "midi": 53,
+      "activation_mean": 0.7499133944511414,
+      "human_verified": false,
+      "note": "F3"
+    },
+    {
+      "start": 1.6486167800453515,
+      "end": 1.799546485260771,
+      "midi": 65,
+      "activation_mean": 0.3830370306968689,
+      "human_verified": false,
+      "note": "F4"
+    },
+    {
+      "start": 1.9620861678004535,
+      "end": 2.311669387755102,
+      "midi": 65,
+      "activation_mean": 0.39492571353912354,
+      "human_verified": false,
+      "note": "F4"
+    },
+    {
+      "start": 5.7378965986394554,
+      "end": 6.215189569160998,
+      "midi": 65,
+      "activation_mean": 0.3959404230117798,
+      "human_verified": false,
+      "note": "F4"
+    },
+    {
+      "start": 7.202037641723356,
+      "end": 7.341357369614513,
+      "midi": 29,
+      "activation_mean": 0.5262628793716431,
+      "human_verified": false,
+      "note": "F1"
+    },
+    {
+      "start": 7.2600875283446715,
+      "end": 8.016019954648526,
+      "midi": 65,
+      "activation_mean": 0.66411292552948,
+      "human_verified": false,
+      "note": "F4"
+    },
+    {
+      "start": 7.352967346938776,
+      "end": 8.747448526077097,
+      "midi": 29,
+      "activation_mean": 0.8286844491958618,
+      "human_verified": false,
+      "note": "F1"
+    },
+    {
+      "start": 7.898636281179138,
+      "end": 8.190169614512472,
+      "midi": 53,
+      "activation_mean": 0.3046469986438751,
+      "human_verified": false,
+      "note": "F3"
+    },
+    {
+      "start": 8.016019954648526,
+      "end": 8.631348752834466,
+      "midi": 65,
+      "activation_mean": 0.4208296239376068,
+      "human_verified": false,
+      "note": "F4"
+    },
+    {
+      "start": 8.016019954648526,
+      "end": 8.41075918367347,
+      "midi": 77,
+      "activation_mean": 0.5976456999778748,
+      "human_verified": false,
+      "note": "F5"
+    },
+    {
+      "start": 8.120509750566892,
+      "end": 9.014478004535148,
+      "midi": 41,
+      "activation_mean": 0.41889744997024536,
+      "human_verified": false,
+      "note": "F2"
+    },
+    {
+      "start": 8.747448526077097,
+      "end": 14.022229931972788,
+      "midi": 29,
+      "activation_mean": 0.7934451699256897,
+      "human_verified": false,
+      "note": "F1"
+    },
+    {
+      "start": 8.770668480725623,
+      "end": 9.118967800453515,
+      "midi": 48,
+      "activation_mean": 0.3164765238761902,
+      "human_verified": false,
+      "note": "C3"
+    },
+    {
+      "start": 8.782278458049886,
+      "end": 10.02582993197279,
+      "midi": 60,
+      "activation_mean": 0.4459792971611023,
+      "human_verified": false,
+      "note": "C4"
+    },
+    {
+      "start": 9.536926984126984,
+      "end": 10.072269841269842,
+      "midi": 77,
+      "activation_mean": 0.5780929327011108,
+      "human_verified": false,
+      "note": "F5"
+    },
+    {
+      "start": 9.722686621315193,
+      "end": 11.02428798185941,
+      "midi": 41,
+      "activation_mean": 0.38000261783599854,
+      "human_verified": false,
+      "note": "F2"
+    },
+    {
+      "start": 10.29285941043084,
+      "end": 11.279707482993198,
+      "midi": 57,
+      "activation_mean": 0.5155789256095886,
+      "human_verified": false,
+      "note": "A3"
+    },
+    {
+      "start": 11.0591179138322,
+      "end": 11.581566893424037,
+      "midi": 77,
+      "activation_mean": 0.5613753199577332,
+      "human_verified": false,
+      "note": "F5"
+    },
+    {
+      "start": 11.198437641723357,
+      "end": 11.813766439909298,
+      "midi": 41,
+      "activation_mean": 0.5244362354278564,
+      "human_verified": false,
+      "note": "F2"
+    },
+    {
+      "start": 11.82537641723356,
+      "end": 12.116909750566894,
+      "midi": 41,
+      "activation_mean": 0.3663228750228882,
+      "human_verified": false,
+      "note": "F2"
+    },
+    {
+      "start": 11.82537641723356,
+      "end": 12.198179591836736,
+      "midi": 60,
+      "activation_mean": 0.5085655450820923,
+      "human_verified": false,
+      "note": "C4"
+    },
+    {
+      "start": 11.919540136054422,
+      "end": 12.105299773242631,
+      "midi": 48,
+      "activation_mean": 0.398800790309906,
+      "human_verified": false,
+      "note": "C3"
+    },
+    {
+      "start": 12.198179591836736,
+      "end": 12.581308843537416,
+      "midi": 60,
+      "activation_mean": 0.5651958584785461,
+      "human_verified": false,
+      "note": "C4"
+    },
+    {
+      "start": 12.198179591836736,
+      "end": 12.37232925170068,
+      "midi": 79,
+      "activation_mean": 0.44067317247390747,
+      "human_verified": false,
+      "note": "G5"
+    },
+    {
+      "start": 12.29105941043084,
+      "end": 12.511648979591836,
+      "midi": 41,
+      "activation_mean": 0.42710766196250916,
+      "human_verified": false,
+      "note": "F2"
+    },
+    {
+      "start": 12.569698866213152,
+      "end": 12.94121814058957,
+      "midi": 77,
+      "activation_mean": 0.5825470089912415,
+      "human_verified": false,
+      "note": "F5"
+    },
+    {
+      "start": 12.650968707482994,
+      "end": 13.17341768707483,
+      "midi": 41,
+      "activation_mean": 0.4697110950946808,
+      "human_verified": false,
+      "note": "F2"
+    },
+    {
+      "start": 12.952828117913832,
+      "end": 13.32434739229025,
+      "midi": 76,
+      "activation_mean": 0.5807042121887207,
+      "human_verified": false,
+      "note": "E5"
+    },
+    {
+      "start": 13.335957369614512,
+      "end": 14.892978231292517,
+      "midi": 34,
+      "activation_mean": 0.7908756732940674,
+      "human_verified": false,
+      "note": "A#1"
+    },
+    {
+      "start": 13.347567346938776,
+      "end": 13.870016326530612,
+      "midi": 53,
+      "activation_mean": 0.45908012986183167,
+      "human_verified": false,
+      "note": "F3"
+    },
+    {
+      "start": 13.394007256235827,
+      "end": 13.929350113378684,
+      "midi": 58,
+      "activation_mean": 0.5294636487960815,
+      "human_verified": false,
+      "note": "A#3"
+    },
+    {
+      "start": 13.44044716553288,
+      "end": 14.892978231292517,
+      "midi": 62,
+      "activation_mean": 0.5559116005897522,
+      "human_verified": false,
+      "note": "D4"
+    },
+    {
+      "start": 13.498497052154196,
+      "end": 13.67264671201814,
+      "midi": 46,
+      "activation_mean": 0.4037284851074219,
+      "human_verified": false,
+      "note": "A#2"
+    },
+    {
+      "start": 13.9874,
+      "end": 14.823318367346939,
+      "midi": 46,
+      "activation_mean": 0.38247770071029663,
+      "human_verified": false,
+      "note": "A#2"
+    },
+    {
+      "start": 13.9874,
+      "end": 14.126719727891157,
+      "midi": 53,
+      "activation_mean": 0.4055192470550537,
+      "human_verified": false,
+      "note": "F3"
+    },
+    {
+      "start": 14.683998639455782,
+      "end": 14.881368253968255,
+      "midi": 53,
+      "activation_mean": 0.3429660201072693,
+      "human_verified": false,
+      "note": "F3"
+    }
+  ],
+  "main_melody_separated": false,
+  "human_verified": false
+}

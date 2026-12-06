@@ -1,0 +1,163 @@
+2026-11-21 00:23:40 preregistration experiments\hazir_model_pilotu\on_kayit_karar_kurali.md sha256=7eb6edd9cd21484c6cf3fdee92b379e3b5da63d5725458e3206519a43b2ecca7
+2026-11-21 00:23:43 hazirla: 40 prompts (4/style, Random(21)), real clips -> kesitler/gercek
+2026-11-21 00:24:01 hazirla: 40 prompts (4/style, Random(21)), real clips -> kesitler/gercek
+2026-11-21 00:24:02 hazirla: lofi filled only with <= 3 tracks per artist
+2026-11-21 00:24:51 hazirla: LoRA data 200 train tracks (20/style, <= 2/artist, Random(0)), 3.33 h -> lora_veri/
+2026-11-21 00:27:02 ace_sifir: start prompts=1 out=kesitler\duman_testi steps=8 shift=3.0 seconds=30.0 lora=None scale=None
+2026-11-21 00:27:22 ace_sifir: ambient_01 seed=1000 20.71s vram=6.39GB
+2026-11-21 00:27:22 ace_sifir: done 1 clips, mean 20.7s per clip
+2026-11-21 00:28:02 ace_sifir: start prompts=40 out=kesitler\ace_sifir steps=8 shift=3.0 seconds=30.0 lora=None scale=None
+2026-11-21 00:28:21 ace_sifir: ambient_01 seed=1000 18.94s vram=6.39GB
+2026-11-21 00:28:23 ace_sifir: ambient_02 seed=1001 1.94s vram=6.39GB
+2026-11-21 00:28:25 ace_sifir: ambient_03 seed=1002 1.98s vram=6.39GB
+2026-11-21 00:28:27 ace_sifir: ambient_04 seed=1003 2.0s vram=6.39GB
+2026-11-21 00:28:29 ace_sifir: chillout_01 seed=1004 2.12s vram=6.39GB
+2026-11-21 00:28:31 ace_sifir: chillout_02 seed=1005 2.04s vram=6.39GB
+2026-11-21 00:28:33 ace_sifir: chillout_03 seed=1006 2.04s vram=6.39GB
+2026-11-21 00:28:35 ace_sifir: chillout_04 seed=1007 1.92s vram=6.39GB
+2026-11-21 00:28:37 ace_sifir: classical_01 seed=1008 1.88s vram=6.39GB
+2026-11-21 00:28:39 ace_sifir: classical_02 seed=1009 2.02s vram=6.39GB
+2026-11-21 00:28:41 ace_sifir: classical_03 seed=1010 1.95s vram=6.39GB
+2026-11-21 00:28:43 ace_sifir: classical_04 seed=1011 1.88s vram=6.39GB
+2026-11-21 00:28:45 ace_sifir: easylistening_01 seed=1012 1.87s vram=6.39GB
+2026-11-21 00:28:47 ace_sifir: easylistening_02 seed=1013 1.86s vram=6.39GB
+2026-11-21 00:28:49 ace_sifir: easylistening_03 seed=1014 1.89s vram=6.39GB
+2026-11-21 00:28:51 ace_sifir: easylistening_04 seed=1015 1.94s vram=6.39GB
+2026-11-21 00:28:53 ace_sifir: electronic_01 seed=1016 1.97s vram=6.39GB
+2026-11-21 00:28:55 ace_sifir: electronic_02 seed=1017 1.95s vram=6.39GB
+2026-11-21 00:28:57 ace_sifir: electronic_03 seed=1018 1.88s vram=6.39GB
+2026-11-21 00:28:59 ace_sifir: electronic_04 seed=1019 1.87s vram=6.39GB
+2026-11-21 00:29:01 ace_sifir: jazz_01 seed=1020 1.91s vram=6.39GB
+2026-11-21 00:29:03 ace_sifir: jazz_02 seed=1021 1.95s vram=6.39GB
+2026-11-21 00:29:05 ace_sifir: jazz_03 seed=1022 2.0s vram=6.39GB
+2026-11-21 00:29:07 ace_sifir: jazz_04 seed=1023 1.86s vram=6.39GB
+2026-11-21 00:29:09 ace_sifir: lofi_01 seed=1024 1.95s vram=6.39GB
+2026-11-21 00:29:11 ace_sifir: lofi_02 seed=1025 1.96s vram=6.39GB
+2026-11-21 00:29:13 ace_sifir: lofi_03 seed=1026 2.02s vram=6.39GB
+2026-11-21 00:29:15 ace_sifir: lofi_04 seed=1027 2.18s vram=6.39GB
+2026-11-21 00:29:17 ace_sifir: newage_01 seed=1028 2.0s vram=6.39GB
+2026-11-21 00:29:19 ace_sifir: newage_02 seed=1029 1.98s vram=6.39GB
+2026-11-21 00:29:21 ace_sifir: newage_03 seed=1030 1.9s vram=6.39GB
+2026-11-21 00:29:23 ace_sifir: newage_04 seed=1031 2.0s vram=6.39GB
+2026-11-21 00:29:25 ace_sifir: other_01 seed=1032 1.94s vram=6.39GB
+2026-11-21 00:29:27 ace_sifir: other_02 seed=1033 1.86s vram=6.39GB
+2026-11-21 00:29:29 ace_sifir: other_03 seed=1034 1.92s vram=6.39GB
+2026-11-21 00:29:31 ace_sifir: other_04 seed=1035 1.95s vram=6.39GB
+2026-11-21 00:29:33 ace_sifir: soundtrack_01 seed=1036 1.9s vram=6.39GB
+2026-11-21 00:29:35 ace_sifir: soundtrack_02 seed=1037 1.94s vram=6.39GB
+2026-11-21 00:29:37 ace_sifir: soundtrack_03 seed=1038 1.94s vram=6.39GB
+2026-11-21 00:29:39 ace_sifir: soundtrack_04 seed=1039 1.97s vram=6.39GB
+2026-11-21 00:29:39 ace_sifir: done 40 clips, mean 2.4s per clip
+2026-11-21 00:30:49 sifirdan: checkpoint=experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt step=100000 prompts=40 frames=646 cfg=3.0 T=1.0 top_k=250 seed=0 batch=10
+2026-11-21 00:31:38 sifirdan: prompts 0-9 done in 49s
+2026-11-21 00:32:09 sifirdan: prompts 10-19 done in 31s
+2026-11-21 00:32:41 sifirdan: prompts 20-29 done in 31s
+2026-11-21 00:33:12 sifirdan: prompts 30-39 done in 31s
+2026-11-21 00:33:12 sifirdan: done 40 clips
+2026-11-21 00:33:13 lora: preprocess: train.py fixed --checkpoint-dir C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\checkpoints --model-variant turbo --preprocess --audio-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_veri --dataset-json C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_veri\dataset.json --tensor-output C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --max-duration 240
+2026-11-21 00:33:24 calistir: step lora_egit FAILED (exit 1), see experiments\hazir_model_pilotu\konsol\lora_egit.log
+2026-11-21 00:33:54 lora: preprocess: train.py --plain --yes fixed --checkpoint-dir C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\checkpoints --model-variant turbo --preprocess --audio-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_veri --dataset-json C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_veri/dataset.json --tensor-output C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --max-duration 240 --dataset-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --output-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora
+2026-11-21 00:34:10 lora: preprocess: done in 0.3 min
+2026-11-21 00:35:03 lora: preprocess: train.py --plain --yes fixed --checkpoint-dir C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\checkpoints --model-variant turbo --preprocess --audio-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_veri --dataset-json C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_veri/dataset.json --tensor-output C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --max-duration 240 --dataset-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --output-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora
+2026-11-21 00:39:31 lora: preprocess: done in 4.5 min
+2026-11-21 00:39:47 lora: 200 tensor files in lora_tensor/
+2026-11-21 00:39:47 lora: speed test (1 epoch): train.py --plain --yes fixed --checkpoint-dir C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\checkpoints --model-variant turbo --adapter-type lora --rank 64 --alpha 128 --dropout 0.1 --lr 1e-4 --batch-size 1 --gradient-accumulation 4 --warmup-steps 100 --optimizer-type adamw --scheduler-type cosine --shift 3.0 --num-inference-steps 8 --cfg-ratio 0.15 --seed 42 --gradient-checkpointing --num-workers 0 --dataset-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --output-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_hiz_testi --epochs 1 --save-every 1
+2026-11-21 00:40:08 lora: speed test (1 epoch): done in 0.4 min
+2026-11-21 00:40:08 lora: epoch time <= 0.4 min -> epochs = min(100, floor(8.0 h / epoch)) = 100 (pre-registered rule, fixed before any LoRA output)
+2026-11-21 00:40:08 lora: train (100 epochs): train.py --plain --yes fixed --checkpoint-dir C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\checkpoints --model-variant turbo --adapter-type lora --rank 64 --alpha 128 --dropout 0.1 --lr 1e-4 --batch-size 1 --gradient-accumulation 4 --warmup-steps 100 --optimizer-type adamw --scheduler-type cosine --shift 3.0 --num-inference-steps 8 --cfg-ratio 0.15 --seed 42 --gradient-checkpointing --num-workers 0 --dataset-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --output-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora --epochs 100 --save-every 20
+2026-11-21 00:40:21 lora: train (100 epochs): done in 0.2 min
+2026-11-21 00:40:21 lora: final adapter -> C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final
+2026-11-21 00:41:38 NOTE: the 00:40 speed test and '100 epochs' line are INVALID: Side-Step failed (path outside its safe root) but exited 0; no adapter and no LoRA audio were produced. Chain stopped, scripts fixed (cwd = project root, success = final/ exists, LoRA load checked); speed test and epoch rule rerun below.
+2026-11-21 00:41:38 lora: speed test (1 epoch): C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\train.py --plain --yes fixed --checkpoint-dir C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\checkpoints --model-variant turbo --adapter-type lora --rank 64 --alpha 128 --dropout 0.1 --lr 1e-4 --batch-size 1 --gradient-accumulation 4 --warmup-steps 100 --optimizer-type adamw --scheduler-type cosine --shift 3.0 --num-inference-steps 8 --cfg-ratio 0.15 --seed 42 --gradient-checkpointing --num-workers 0 --dataset-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --output-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_hiz_testi --epochs 1 --save-every 1
+2026-11-21 00:43:40 lora: speed test (1 epoch): done in 2.0 min
+2026-11-21 15:52:15 NOTE: the 00:41 speed test (rerun) succeeded (epoch 102.5 s, 2.0 min with loading); the chain below repeats it and applies the epoch rule.
+2026-11-21 15:52:17 lora: 200 tensor files in lora_tensor/
+2026-11-21 15:52:17 lora: speed test (1 epoch): C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\train.py --plain --yes fixed --checkpoint-dir C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\checkpoints --model-variant turbo --adapter-type lora --rank 64 --alpha 128 --dropout 0.1 --lr 1e-4 --batch-size 1 --gradient-accumulation 4 --warmup-steps 100 --optimizer-type adamw --scheduler-type cosine --shift 3.0 --num-inference-steps 8 --cfg-ratio 0.15 --seed 42 --gradient-checkpointing --num-workers 0 --dataset-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --output-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_hiz_testi --epochs 1 --save-every 1
+2026-11-21 15:54:55 lora: speed test (1 epoch): done in 2.6 min
+2026-11-21 15:54:55 lora: epoch time <= 2.6 min -> epochs = min(100, floor(8.0 h / epoch)) = 100 (pre-registered rule, fixed before any LoRA output)
+2026-11-21 15:54:55 lora: train (100 epochs): C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\train.py --plain --yes fixed --checkpoint-dir C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\checkpoints --model-variant turbo --adapter-type lora --rank 64 --alpha 128 --dropout 0.1 --lr 1e-4 --batch-size 1 --gradient-accumulation 4 --warmup-steps 100 --optimizer-type adamw --scheduler-type cosine --shift 3.0 --num-inference-steps 8 --cfg-ratio 0.15 --seed 42 --gradient-checkpointing --num-workers 0 --dataset-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor --output-dir C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora --epochs 100 --save-every 20
+2026-11-21 18:10:45 lora: train (100 epochs): done in 135.8 min
+2026-11-21 18:10:45 lora: final adapter -> C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final
+2026-11-21 18:11:18 ace_lora: ✅ LoRA 'final' loaded from C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final
+2026-11-21 18:11:18 ace_lora: ✅ LoRA scale (final): 1.00
+2026-11-21 18:11:18 ace_lora: start prompts=40 out=kesitler\ace_lora steps=8 shift=3.0 seconds=30.0 lora=C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final scale=1.0
+2026-11-21 18:11:38 ace_lora: ambient_01 seed=1000 19.96s vram=6.47GB
+2026-11-21 18:11:40 ace_lora: ambient_02 seed=1001 2.03s vram=6.47GB
+2026-11-21 18:11:42 ace_lora: ambient_03 seed=1002 1.87s vram=6.47GB
+2026-11-21 18:11:44 ace_lora: ambient_04 seed=1003 1.87s vram=6.47GB
+2026-11-21 18:11:46 ace_lora: chillout_01 seed=1004 1.88s vram=6.47GB
+2026-11-21 18:11:48 ace_lora: chillout_02 seed=1005 1.88s vram=6.47GB
+2026-11-21 18:11:49 ace_lora: chillout_03 seed=1006 1.88s vram=6.47GB
+2026-11-21 18:11:51 ace_lora: chillout_04 seed=1007 1.9s vram=6.47GB
+2026-11-21 18:11:53 ace_lora: classical_01 seed=1008 1.86s vram=6.47GB
+2026-11-21 18:11:55 ace_lora: classical_02 seed=1009 1.85s vram=6.47GB
+2026-11-21 18:11:57 ace_lora: classical_03 seed=1010 1.85s vram=6.47GB
+2026-11-21 18:11:59 ace_lora: classical_04 seed=1011 1.87s vram=6.47GB
+2026-11-21 18:12:01 ace_lora: easylistening_01 seed=1012 1.9s vram=6.47GB
+2026-11-21 18:12:03 ace_lora: easylistening_02 seed=1013 1.88s vram=6.47GB
+2026-11-21 18:12:05 ace_lora: easylistening_03 seed=1014 1.91s vram=6.47GB
+2026-11-21 18:12:07 ace_lora: easylistening_04 seed=1015 1.85s vram=6.47GB
+2026-11-21 18:12:09 ace_lora: electronic_01 seed=1016 1.86s vram=6.47GB
+2026-11-21 18:12:11 ace_lora: electronic_02 seed=1017 1.88s vram=6.47GB
+2026-11-21 18:12:12 ace_lora: electronic_03 seed=1018 1.85s vram=6.47GB
+2026-11-21 18:12:14 ace_lora: electronic_04 seed=1019 1.88s vram=6.47GB
+2026-11-21 18:12:16 ace_lora: jazz_01 seed=1020 1.88s vram=6.47GB
+2026-11-21 18:12:18 ace_lora: jazz_02 seed=1021 1.86s vram=6.47GB
+2026-11-21 18:12:20 ace_lora: jazz_03 seed=1022 1.86s vram=6.47GB
+2026-11-21 18:12:22 ace_lora: jazz_04 seed=1023 1.88s vram=6.47GB
+2026-11-21 18:12:24 ace_lora: lofi_01 seed=1024 1.86s vram=6.47GB
+2026-11-21 18:12:26 ace_lora: lofi_02 seed=1025 1.88s vram=6.47GB
+2026-11-21 18:12:28 ace_lora: lofi_03 seed=1026 1.89s vram=6.47GB
+2026-11-21 18:12:30 ace_lora: lofi_04 seed=1027 1.87s vram=6.47GB
+2026-11-21 18:12:32 ace_lora: newage_01 seed=1028 1.95s vram=6.47GB
+2026-11-21 18:12:34 ace_lora: newage_02 seed=1029 1.87s vram=6.47GB
+2026-11-21 18:12:36 ace_lora: newage_03 seed=1030 1.86s vram=6.47GB
+2026-11-21 18:12:37 ace_lora: newage_04 seed=1031 1.93s vram=6.47GB
+2026-11-21 18:12:39 ace_lora: other_01 seed=1032 1.87s vram=6.47GB
+2026-11-21 18:12:41 ace_lora: other_02 seed=1033 1.86s vram=6.47GB
+2026-11-21 18:12:43 ace_lora: other_03 seed=1034 1.86s vram=6.47GB
+2026-11-21 18:12:45 ace_lora: other_04 seed=1035 1.85s vram=6.47GB
+2026-11-21 18:12:47 ace_lora: soundtrack_01 seed=1036 1.9s vram=6.47GB
+2026-11-21 18:12:49 ace_lora: soundtrack_02 seed=1037 1.88s vram=6.47GB
+2026-11-21 18:12:51 ace_lora: soundtrack_03 seed=1038 1.85s vram=6.47GB
+2026-11-21 18:12:53 ace_lora: soundtrack_04 seed=1039 1.87s vram=6.47GB
+2026-11-21 18:12:53 ace_lora: done 40 clips, mean 2.3s per clip
+2026-11-21 18:14:52 olc: CLAP centroids from 259 non-prompt validation tracks; memorisation threshold (99th pct of 299 validation tracks) = 0.9989
+2026-11-21 18:15:28 olc: gercek measured
+2026-11-21 18:16:04 olc: sifirdan measured
+2026-11-21 18:16:39 olc: ace_sifir measured
+2026-11-21 18:17:15 olc: ace_lora measured
+2026-11-21 18:17:15 olc: summary -> olcumler/ozet.json
+2026-11-21 18:17:23 dinleme: 20 groups x 4 clips -> dinleme/sayfa (key in dinleme/cevap_anahtari.json)
+2026-11-21 18:17:23 calistir: all steps done; listening page ready
+2026-11-22 18:59:51 analiz: zeynep groups=20 -> Bozulma: ace_lora kalitesi ace_sifir'den 0,5'ten fazla dusuk; uyarlama iddia edilmez | 2. yol ile 1. yol arasinda fark gosterilemedi
+2026-11-22 20:50:37 ace_lora: ❌ Failed to load LoRA: 'module name can\'t contain ".", got: epoch_20_loss_0.7023'
+2026-11-22 20:51:05 ace_lora: ✅ LoRA 'final' loaded from C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final
+2026-11-22 20:51:05 ace_lora: ✅ LoRA scale (final): 0.50
+2026-11-22 20:51:05 ace_lora: start prompts=10 out=kesitler\tani_yarim steps=8 shift=3.0 seconds=30.0 lora=C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final scale=0.5
+2026-11-22 20:51:23 ace_lora: ambient_01 seed=1000 17.83s vram=6.47GB
+2026-11-22 20:51:25 ace_lora: chillout_01 seed=1004 1.95s vram=6.47GB
+2026-11-22 20:51:27 ace_lora: classical_01 seed=1008 1.95s vram=6.47GB
+2026-11-22 20:51:29 ace_lora: easylistening_01 seed=1012 1.9s vram=6.47GB
+2026-11-22 20:51:31 ace_lora: electronic_01 seed=1016 1.85s vram=6.47GB
+2026-11-22 20:51:33 ace_lora: jazz_01 seed=1020 1.84s vram=6.47GB
+2026-11-22 20:51:34 ace_lora: lofi_01 seed=1024 1.84s vram=6.47GB
+2026-11-22 20:51:36 ace_lora: newage_01 seed=1028 1.83s vram=6.47GB
+2026-11-22 20:51:38 ace_lora: other_01 seed=1032 1.85s vram=6.47GB
+2026-11-22 20:51:40 ace_lora: soundtrack_01 seed=1036 1.87s vram=6.47GB
+2026-11-22 20:51:40 ace_lora: done 10 clips, mean 3.5s per clip
+2026-11-22 20:52:20 ace_lora: ✅ LoRA 'epoch20' loaded from C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\epoch20
+2026-11-22 20:52:20 ace_lora: ✅ LoRA scale (epoch20): 1.00
+2026-11-22 20:52:20 ace_lora: start prompts=10 out=kesitler\tani_ep20 steps=8 shift=3.0 seconds=30.0 lora=C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\epoch20 scale=1.0
+2026-11-22 20:52:39 ace_lora: ambient_01 seed=1000 18.82s vram=6.47GB
+2026-11-22 20:52:41 ace_lora: chillout_01 seed=1004 1.93s vram=6.47GB
+2026-11-22 20:52:43 ace_lora: classical_01 seed=1008 1.85s vram=6.47GB
+2026-11-22 20:52:45 ace_lora: easylistening_01 seed=1012 1.84s vram=6.47GB
+2026-11-22 20:52:46 ace_lora: electronic_01 seed=1016 1.83s vram=6.47GB
+2026-11-22 20:52:48 ace_lora: jazz_01 seed=1020 1.85s vram=6.47GB
+2026-11-22 20:52:50 ace_lora: lofi_01 seed=1024 1.89s vram=6.47GB
+2026-11-22 20:52:52 ace_lora: newage_01 seed=1028 1.83s vram=6.47GB
+2026-11-22 20:52:54 ace_lora: other_01 seed=1032 1.9s vram=6.47GB
+2026-11-22 20:52:56 ace_lora: soundtrack_01 seed=1036 1.92s vram=6.47GB
+2026-11-22 20:52:56 ace_lora: done 10 clips, mean 3.6s per clip
+2026-11-22 20:53:15 tani: 10 groups x 4 clips -> dinleme/tani/sayfa (exploratory, not the decision)

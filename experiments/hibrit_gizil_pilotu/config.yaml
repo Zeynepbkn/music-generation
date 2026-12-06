@@ -1,0 +1,39 @@
+# Hybrid pilot (on_kayit_karar_kurali.md §2): frozen ACE-Step VAE latents + from-scratch flow matching DiT.
+seed: 0
+data:
+  manifest: data/manifests/tracks.csv
+  latent_dir: data/cache/ace_vae_latents   # <split>/<track_id>.npy, float16 (frames, 64), 25 frames/s
+  window_frames: 750                       # 30 s
+  batch_size: 16
+  workers: 4
+  style_balance_power: 0.5
+  artist_balance_power: 0.5
+  null_condition_prob: 0.15
+model:
+  latent_channels: 64
+  dim: 512
+  layers: 12
+  heads: 8
+  ff_mult: 4
+  dropout: 0.1
+train:
+  lr: 0.0003
+  betas: [0.9, 0.95]                       # as the from-scratch Transformer
+  weight_decay: 0.1
+  warmup_steps: 2000
+  max_steps_cap: 100000
+  budget_hours: 10                         # max_steps = min(cap, floor(budget / step time)), from hiz_testi.json
+  grad_clip: 1.0
+  val_every: 2000
+  patience: 8
+  val_draws: 4
+  val_seed: 1234
+  gate_hours: 2                            # short-run gate at the first validation after 2 h of training
+  gate_min_pq: 5.0
+  gate_noise_margin: 0.5
+sample:
+  steps: 50
+  cfg_scale: 3.0
+  seconds: 30
+  cut: [5, 25]
+styles: [ambient, chillout, classical, easylistening, electronic, jazz, lofi, newage, other, soundtrack]

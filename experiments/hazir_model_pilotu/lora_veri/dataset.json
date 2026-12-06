@@ -1,0 +1,2012 @@
+{
+  "metadata": {
+    "name": "hazir_model_pilotu",
+    "custom_tag": "",
+    "tag_position": "prepend",
+    "num_samples": 200,
+    "all_instrumental": true,
+    "genre_ratio": 0
+  },
+  "samples": [
+    {
+      "audio_path": "./track_1200787.flac",
+      "filename": "track_1200787.flac",
+      "caption": "ambient, instrumental, alternative",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0109966.flac",
+      "filename": "track_0109966.flac",
+      "caption": "ambient, instrumental, atmospheric, electronic, pop, guitar, melodic",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1399749.flac",
+      "filename": "track_1399749.flac",
+      "caption": "ambient, instrumental, experimental, guitar, rhodes",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1131565.flac",
+      "filename": "track_1131565.flac",
+      "caption": "ambient, instrumental, chillout, electronic, lounge, bass, brass, classical guitar, relaxing",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0119345.flac",
+      "filename": "track_0119345.flac",
+      "caption": "ambient, instrumental, alternative, electronic, ethnicrock",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1149313.flac",
+      "filename": "track_1149313.flac",
+      "caption": "ambient, instrumental, chillout, pop, electric guitar, dream, emotional, relaxing",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0119348.flac",
+      "filename": "track_0119348.flac",
+      "caption": "ambient, instrumental, alternative, electronic, ethno",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1099313.flac",
+      "filename": "track_1099313.flac",
+      "caption": "ambient, instrumental, electronic, soundtrack, drums, guitar, synthesizer, calm, sad",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0530323.flac",
+      "filename": "track_0530323.flac",
+      "caption": "ambient, instrumental, dub, trip hop, dream",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1109821.flac",
+      "filename": "track_1109821.flac",
+      "caption": "ambient, instrumental, piano, synthesizer, dream, relaxing, soft",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1183239.flac",
+      "filename": "track_1183239.flac",
+      "caption": "ambient, instrumental, orchestral, symphonic, piano, dream",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1162978.flac",
+      "filename": "track_1162978.flac",
+      "caption": "ambient, instrumental, electronic, new age, synthesizer, dream",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1190625.flac",
+      "filename": "track_1190625.flac",
+      "caption": "ambient, instrumental, electronic, new age, piano, calm, meditative",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1257280.flac",
+      "filename": "track_1257280.flac",
+      "caption": "ambient, instrumental, electronic, background, relaxing",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0135215.flac",
+      "filename": "track_0135215.flac",
+      "caption": "ambient, instrumental",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1058217.flac",
+      "filename": "track_1058217.flac",
+      "caption": "ambient, instrumental, experimental, acoustic bass guitar, acoustic guitar, cello, documentary, movie, relaxing",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0383997.flac",
+      "filename": "track_0383997.flac",
+      "caption": "ambient, instrumental, electronic, soundtrack, acoustic guitar, electric guitar, synthesizer, relaxing",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0700532.flac",
+      "filename": "track_0700532.flac",
+      "caption": "ambient, instrumental, electronic, lounge, relaxing",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1099456.flac",
+      "filename": "track_1099456.flac",
+      "caption": "ambient, instrumental, soundtrack, guitar, calm, happy, soft",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1080163.flac",
+      "filename": "track_1080163.flac",
+      "caption": "ambient, instrumental, alternative, new age, piano, synthesizer, meditative, sad",
+      "genre": "ambient",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1239109.flac",
+      "filename": "track_1239109.flac",
+      "caption": "chillout, instrumental, lounge, new age, synthesizer, relaxing",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1056409.flac",
+      "filename": "track_1056409.flac",
+      "caption": "chillout, instrumental, easy listening, acoustic guitar, drums, electric guitar, dream",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1299187.flac",
+      "filename": "track_1299187.flac",
+      "caption": "chillout, instrumental, funk, jazzfunk, love, sexy",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1394754.flac",
+      "filename": "track_1394754.flac",
+      "caption": "chillout, instrumental, electronic",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0792451.flac",
+      "filename": "track_0792451.flac",
+      "caption": "chillout, instrumental, atmospheric, downtempo, electronic, cool, relaxing",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1378003.flac",
+      "filename": "track_1378003.flac",
+      "caption": "chillout, instrumental, atmospheric, new age, piano, trumpet, romantic",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1404897.flac",
+      "filename": "track_1404897.flac",
+      "caption": "chillout, instrumental, downtempo, electronic, synthesizer, dream, positive, relaxing",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1355555.flac",
+      "filename": "track_1355555.flac",
+      "caption": "chillout, instrumental, lounge",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1208602.flac",
+      "filename": "track_1208602.flac",
+      "caption": "chillout, instrumental, acidjazz",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0644445.flac",
+      "filename": "track_0644445.flac",
+      "caption": "chillout, instrumental, classical guitar, relaxing",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1393569.flac",
+      "filename": "track_1393569.flac",
+      "caption": "chillout, instrumental, electronic, new age, synthesizer, relaxing",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0809564.flac",
+      "filename": "track_0809564.flac",
+      "caption": "chillout, instrumental, progressive, world",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0387516.flac",
+      "filename": "track_0387516.flac",
+      "caption": "chillout, instrumental, easy listening, instrumentalrock, postrock, electric guitar, emotional, inspiring, soft",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1338036.flac",
+      "filename": "track_1338036.flac",
+      "caption": "chillout, instrumental, downtempo, trip hop",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1297462.flac",
+      "filename": "track_1297462.flac",
+      "caption": "chillout, instrumental, deephouse, downtempo, guitar, piano",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1357706.flac",
+      "filename": "track_1357706.flac",
+      "caption": "chillout, instrumental, lounge",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1386746.flac",
+      "filename": "track_1386746.flac",
+      "caption": "chillout, instrumental, lounge, guitar, calm, relaxing",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1250385.flac",
+      "filename": "track_1250385.flac",
+      "caption": "chillout, instrumental, lounge, progressive, drums, flute",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1269787.flac",
+      "filename": "track_1269787.flac",
+      "caption": "chillout, instrumental, new age, synthesizer",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1342999.flac",
+      "filename": "track_1342999.flac",
+      "caption": "chillout, instrumental, lounge, world, relaxing",
+      "genre": "chillout",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1361240.flac",
+      "filename": "track_1361240.flac",
+      "caption": "classical, instrumental, ethno, experimental, piano",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1078432.flac",
+      "filename": "track_1078432.flac",
+      "caption": "classical, instrumental, orchestral, singersongwriter, soft",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1313355.flac",
+      "filename": "track_1313355.flac",
+      "caption": "classical, instrumental, orchestral, piano, romantic",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1402651.flac",
+      "filename": "track_1402651.flac",
+      "caption": "classical, instrumental, orchestral, christmas, dream",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1399017.flac",
+      "filename": "track_1399017.flac",
+      "caption": "classical, instrumental, symphonic, film",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0751968.flac",
+      "filename": "track_0751968.flac",
+      "caption": "classical, instrumental, improvisation, piano, relaxing",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1400518.flac",
+      "filename": "track_1400518.flac",
+      "caption": "classical, instrumental, improvisation, piano",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0303227.flac",
+      "filename": "track_0303227.flac",
+      "caption": "classical, instrumental, contemporary, guitar, melodic, relaxing",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0153603.flac",
+      "filename": "track_0153603.flac",
+      "caption": "classical, instrumental",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0991748.flac",
+      "filename": "track_0991748.flac",
+      "caption": "classical, instrumental, piano, dream, melancholic",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1208952.flac",
+      "filename": "track_1208952.flac",
+      "caption": "classical, instrumental, improvisation, piano",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1339670.flac",
+      "filename": "track_1339670.flac",
+      "caption": "classical, instrumental, piano",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0324028.flac",
+      "filename": "track_0324028.flac",
+      "caption": "classical, instrumental, instrumental pop, piano",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1415108.flac",
+      "filename": "track_1415108.flac",
+      "caption": "classical, instrumental, atmospheric, downtempo, piano, advertising, film, inspiring",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0965311.flac",
+      "filename": "track_0965311.flac",
+      "caption": "classical, instrumental, drums, harp, oboe, christmas",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0751969.flac",
+      "filename": "track_0751969.flac",
+      "caption": "classical, instrumental, improvisation, piano, relaxing",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0017155.flac",
+      "filename": "track_0017155.flac",
+      "caption": "classical, instrumental, contemporary, calm, slow",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1047977.flac",
+      "filename": "track_1047977.flac",
+      "caption": "classical, instrumental, classical guitar",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0242568.flac",
+      "filename": "track_0242568.flac",
+      "caption": "classical, instrumental, cello, clarinet, harp",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0903592.flac",
+      "filename": "track_0903592.flac",
+      "caption": "classical, instrumental, piano, inspiring, slow",
+      "genre": "classical",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0834579.flac",
+      "filename": "track_0834579.flac",
+      "caption": "easy listening, instrumental, electronic, new age, piano, synthesizer, documentary, emotional, soft",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1052368.flac",
+      "filename": "track_1052368.flac",
+      "caption": "easy listening, instrumental, electronic, pop, drums, piano, background, corporate, relaxing",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0251379.flac",
+      "filename": "track_0251379.flac",
+      "caption": "easy listening, instrumental, electronic, lounge, ambient",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0128301.flac",
+      "filename": "track_0128301.flac",
+      "caption": "easy listening, instrumental, calm, emotional",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0146320.flac",
+      "filename": "track_0146320.flac",
+      "caption": "easy listening, instrumental",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0127687.flac",
+      "filename": "track_0127687.flac",
+      "caption": "easy listening, instrumental",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1095392.flac",
+      "filename": "track_1095392.flac",
+      "caption": "easy listening, instrumental, piano, violin, movie",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1164471.flac",
+      "filename": "track_1164471.flac",
+      "caption": "easy listening, instrumental, orchestral, electric guitar, percussion, strings, calm, soft",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1189918.flac",
+      "filename": "track_1189918.flac",
+      "caption": "easy listening, instrumental, folk, indie, guitar, background, positive, uplifting",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1346195.flac",
+      "filename": "track_1346195.flac",
+      "caption": "easy listening, instrumental, atmospheric, orchestral, dream, hopeful, melancholic",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./fma_080167.flac",
+      "filename": "fma_080167.flac",
+      "caption": "easy listening, instrumental",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0036056.flac",
+      "filename": "track_0036056.flac",
+      "caption": "easy listening, instrumental, electronic",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0834581.flac",
+      "filename": "track_0834581.flac",
+      "caption": "easy listening, instrumental, electronic, new age, documentary, emotional, soft",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1056068.flac",
+      "filename": "track_1056068.flac",
+      "caption": "easy listening, instrumental, pop",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1401122.flac",
+      "filename": "track_1401122.flac",
+      "caption": "easy listening, instrumental, alternative",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0035745.flac",
+      "filename": "track_0035745.flac",
+      "caption": "easy listening, instrumental, relaxing",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0261929.flac",
+      "filename": "track_0261929.flac",
+      "caption": "easy listening, instrumental, electronic",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1209627.flac",
+      "filename": "track_1209627.flac",
+      "caption": "easy listening, instrumental, pop, piano, corporate, motivational, uplifting",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1299938.flac",
+      "filename": "track_1299938.flac",
+      "caption": "easy listening, instrumental, electronic, funk, positive, relaxing",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0718299.flac",
+      "filename": "track_0718299.flac",
+      "caption": "easy listening, instrumental, disco, electric guitar, electric piano, piano, background",
+      "genre": "easy listening",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1160166.flac",
+      "filename": "track_1160166.flac",
+      "caption": "electronic, instrumental, darkambient, synthesizer, meditative, space",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1150104.flac",
+      "filename": "track_1150104.flac",
+      "caption": "electronic, instrumental, computer, piano, strings, film, meditative",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1031108.flac",
+      "filename": "track_1031108.flac",
+      "caption": "electronic, instrumental, bass, slow",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1167298.flac",
+      "filename": "track_1167298.flac",
+      "caption": "electronic, instrumental, calm, game, mellow",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0513479.flac",
+      "filename": "track_0513479.flac",
+      "caption": "electronic, instrumental, electropop, bass, computer, synthesizer, inspiring, relaxing",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0344330.flac",
+      "filename": "track_0344330.flac",
+      "caption": "electronic, instrumental, children, relaxing",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0087998.flac",
+      "filename": "track_0087998.flac",
+      "caption": "electronic, instrumental, african, ethno, instrumental pop, drummachine, synthesizer",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0189354.flac",
+      "filename": "track_0189354.flac",
+      "caption": "electronic, instrumental, blues, pop",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1419771.flac",
+      "filename": "track_1419771.flac",
+      "caption": "electronic, instrumental, pad, piano, strings, slow",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0965796.flac",
+      "filename": "track_0965796.flac",
+      "caption": "electronic, instrumental, experimental, happy, relaxing",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1243733.flac",
+      "filename": "track_1243733.flac",
+      "caption": "electronic, instrumental, downtempo, hip hop, piano, sad, slow",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1284460.flac",
+      "filename": "track_1284460.flac",
+      "caption": "electronic, instrumental, pop, poprock, background, corporate, inspiring",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0921584.flac",
+      "filename": "track_0921584.flac",
+      "caption": "electronic, instrumental, pop, keyboard, piano, synthesizer, soft",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0245017.flac",
+      "filename": "track_0245017.flac",
+      "caption": "electronic, instrumental, hip hop, relaxing",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1313335.flac",
+      "filename": "track_1313335.flac",
+      "caption": "electronic, instrumental, hip hop, trip hop, beat, slow",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1372030.flac",
+      "filename": "track_1372030.flac",
+      "caption": "electronic, instrumental, poprock, psychedelic, relaxing",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0081179.flac",
+      "filename": "track_0081179.flac",
+      "caption": "electronic, instrumental, hip hop, beat",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1317677.flac",
+      "filename": "track_1317677.flac",
+      "caption": "electronic, instrumental, improvisation, mellow",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1076387.flac",
+      "filename": "track_1076387.flac",
+      "caption": "electronic, instrumental, synthesizer",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1031106.flac",
+      "filename": "track_1031106.flac",
+      "caption": "electronic, instrumental, bass, slow",
+      "genre": "electronic",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0247556.flac",
+      "filename": "track_0247556.flac",
+      "caption": "jazz, instrumental",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0034858.flac",
+      "filename": "track_0034858.flac",
+      "caption": "jazz, instrumental, improvisation, piano",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0890979.flac",
+      "filename": "track_0890979.flac",
+      "caption": "jazz, instrumental, acoustic guitar, meditative",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0359116.flac",
+      "filename": "track_0359116.flac",
+      "caption": "jazz, instrumental, lounge",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0873552.flac",
+      "filename": "track_0873552.flac",
+      "caption": "jazz, instrumental, fusion, improvisation, electric guitar, electric piano, background, melodic",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1102232.flac",
+      "filename": "track_1102232.flac",
+      "caption": "jazz, instrumental, chillout, piano",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0873557.flac",
+      "filename": "track_0873557.flac",
+      "caption": "jazz, instrumental, fusion, improvisation, electric guitar, electric piano, background, melodic",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0081504.flac",
+      "filename": "track_0081504.flac",
+      "caption": "jazz, instrumental, electronic, fusion, groove",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0182038.flac",
+      "filename": "track_0182038.flac",
+      "caption": "jazz, instrumental, fusion, jazzfunk, piano, saxophone, trumpet",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1052468.flac",
+      "filename": "track_1052468.flac",
+      "caption": "jazz, instrumental, jazzfunk, electric guitar, keyboard, saxophone",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1122915.flac",
+      "filename": "track_1122915.flac",
+      "caption": "jazz, instrumental, ambient, lounge, relaxing, summer",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0167559.flac",
+      "filename": "track_0167559.flac",
+      "caption": "jazz, instrumental",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0081510.flac",
+      "filename": "track_0081510.flac",
+      "caption": "jazz, instrumental, electronic, fusion, groove",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1403263.flac",
+      "filename": "track_1403263.flac",
+      "caption": "jazz, instrumental, swing, happy, inspiring, positive",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0976790.flac",
+      "filename": "track_0976790.flac",
+      "caption": "jazz, instrumental, electronic, lounge, electric piano, synthesizer, violin, relaxing",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1352267.flac",
+      "filename": "track_1352267.flac",
+      "caption": "jazz, instrumental, improvisation, pop, piano",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1039758.flac",
+      "filename": "track_1039758.flac",
+      "caption": "jazz, instrumental, chillout, pop, soundtrack, bass, double bass, drums, emotional, love",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0002214.flac",
+      "filename": "track_0002214.flac",
+      "caption": "jazz, instrumental, alternative, experimental, funk",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1102230.flac",
+      "filename": "track_1102230.flac",
+      "caption": "jazz, instrumental, chillout, piano",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1097626.flac",
+      "filename": "track_1097626.flac",
+      "caption": "jazz, instrumental, alternative, electronic, poprock, computer, synthesizer",
+      "genre": "jazz",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_28fdeedadd.flac",
+      "filename": "lofi_28fdeedadd.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_cfc246f08d.flac",
+      "filename": "lofi_cfc246f08d.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_c556b2ec28.flac",
+      "filename": "lofi_c556b2ec28.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_c7b8f0b9e4.flac",
+      "filename": "lofi_c7b8f0b9e4.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_57fe8da4b7.flac",
+      "filename": "lofi_57fe8da4b7.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_9449f08e53.flac",
+      "filename": "lofi_9449f08e53.flac",
+      "caption": "lofi hip hop, instrumental, nostalgic",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./fma_143369.flac",
+      "filename": "fma_143369.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./fma_043866.flac",
+      "filename": "fma_043866.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_2c11dfea0e.flac",
+      "filename": "lofi_2c11dfea0e.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_f76b1feaf1.flac",
+      "filename": "lofi_f76b1feaf1.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./fma_054299.flac",
+      "filename": "fma_054299.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./fma_050580.flac",
+      "filename": "fma_050580.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_a1096fb948.flac",
+      "filename": "lofi_a1096fb948.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_3a1d6618bb.flac",
+      "filename": "lofi_3a1d6618bb.flac",
+      "caption": "lofi hip hop, instrumental, relaxing",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_4516684f16.flac",
+      "filename": "lofi_4516684f16.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./fma_121319.flac",
+      "filename": "fma_121319.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./fma_057151.flac",
+      "filename": "fma_057151.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_3fc25b73c7.flac",
+      "filename": "lofi_3fc25b73c7.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_bba598c4ff.flac",
+      "filename": "lofi_bba598c4ff.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./lofi_cd1fc8fbb6.flac",
+      "filename": "lofi_cd1fc8fbb6.flac",
+      "caption": "lofi hip hop, instrumental",
+      "genre": "lofi hip hop",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./fma_137172.flac",
+      "filename": "fma_137172.flac",
+      "caption": "new age, instrumental",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1286512.flac",
+      "filename": "track_1286512.flac",
+      "caption": "new age, instrumental, piano, calm, romantic",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1393100.flac",
+      "filename": "track_1393100.flac",
+      "caption": "new age, instrumental, electronic, minimal, relaxing, space",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1130071.flac",
+      "filename": "track_1130071.flac",
+      "caption": "new age, instrumental, acoustic guitar, electric guitar, percussion, meditative, nature",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0180294.flac",
+      "filename": "track_0180294.flac",
+      "caption": "new age, instrumental, african, world",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0307387.flac",
+      "filename": "track_0307387.flac",
+      "caption": "new age, instrumental, instrumental pop, pop",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1134433.flac",
+      "filename": "track_1134433.flac",
+      "caption": "new age, instrumental, computer, guitar, keyboard, meditative, relaxing",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1181660.flac",
+      "filename": "track_1181660.flac",
+      "caption": "new age, instrumental, atmospheric, world",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1393318.flac",
+      "filename": "track_1393318.flac",
+      "caption": "new age, instrumental, electronic, minimal, relaxing, space",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1322458.flac",
+      "filename": "track_1322458.flac",
+      "caption": "new age, instrumental, 90s, atmospheric",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1068382.flac",
+      "filename": "track_1068382.flac",
+      "caption": "new age, instrumental, world, relaxing",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1323312.flac",
+      "filename": "track_1323312.flac",
+      "caption": "new age, instrumental, 90s, newwave",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0817638.flac",
+      "filename": "track_0817638.flac",
+      "caption": "new age, instrumental, meditative",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0654633.flac",
+      "filename": "track_0654633.flac",
+      "caption": "new age, instrumental, ethnicrock, ethno, relaxing",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1170568.flac",
+      "filename": "track_1170568.flac",
+      "caption": "new age, instrumental, world, worldfusion, electric guitar, electric piano, romantic",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1130907.flac",
+      "filename": "track_1130907.flac",
+      "caption": "new age, instrumental, acoustic guitar, bass, electric guitar, dream, meditative, nature",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0877426.flac",
+      "filename": "track_0877426.flac",
+      "caption": "new age, instrumental, computer, electric guitar, meditative",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1412471.flac",
+      "filename": "track_1412471.flac",
+      "caption": "new age, instrumental, country, folk, calm",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0770177.flac",
+      "filename": "track_0770177.flac",
+      "caption": "new age, instrumental, electric piano, synthesizer, dream",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0184242.flac",
+      "filename": "track_0184242.flac",
+      "caption": "new age, instrumental, piano, ambient",
+      "genre": "new age",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0914771.flac",
+      "filename": "track_0914771.flac",
+      "caption": "instrumental, folk, acoustic guitar, ukulele",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0938056.flac",
+      "filename": "track_0938056.flac",
+      "caption": "instrumental, folk, popfolk, reggae, drums, ukulele, retro",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0944928.flac",
+      "filename": "track_0944928.flac",
+      "caption": "instrumental, folk, ukulele, melodic",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0914769.flac",
+      "filename": "track_0914769.flac",
+      "caption": "instrumental, folk, acoustic guitar, ukulele",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0484332.flac",
+      "filename": "track_0484332.flac",
+      "caption": "instrumental, alternative, poprock, bass, drums, electric guitar, emotional, mellow",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1286536.flac",
+      "filename": "track_1286536.flac",
+      "caption": "instrumental, folk, latin, world, ukulele, happy, summer",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 59.98,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0938328.flac",
+      "filename": "track_0938328.flac",
+      "caption": "instrumental, alternative, poprock, bass, drums, electric guitar, emotional, mellow",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1173759.flac",
+      "filename": "track_1173759.flac",
+      "caption": "instrumental, reggae, ska, bass, drums, electric guitar",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0089275.flac",
+      "filename": "track_0089275.flac",
+      "caption": "instrumental, pop, reggae, soul, melodic",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0900786.flac",
+      "filename": "track_0900786.flac",
+      "caption": "instrumental, alternative, poprock, reggae, bass, drums, electric guitar",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1323600.flac",
+      "filename": "track_1323600.flac",
+      "caption": "instrumental, 90s, reggae, world, melodic",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0080501.flac",
+      "filename": "track_0080501.flac",
+      "caption": "instrumental, pop, guitar, mellow",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1072121.flac",
+      "filename": "track_1072121.flac",
+      "caption": "instrumental, poprock, bass, drums, electric guitar, background, happy, positive",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0086200.flac",
+      "filename": "track_0086200.flac",
+      "caption": "instrumental, blues, instrumental pop, pop, guitar, calm",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0420029.flac",
+      "filename": "track_0420029.flac",
+      "caption": "instrumental, alternative, indie, pop, guitar, dream",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1088597.flac",
+      "filename": "track_1088597.flac",
+      "caption": "instrumental, pop, bell, synthesizer, ukulele, fun, game, happy",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0934044.flac",
+      "filename": "track_0934044.flac",
+      "caption": "instrumental, folk, popfolk, accordion, electric guitar, piano, slow, soft",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0080509.flac",
+      "filename": "track_0080509.flac",
+      "caption": "instrumental, pop, guitar, mellow",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1403901.flac",
+      "filename": "track_1403901.flac",
+      "caption": "instrumental, blues, guitar, slow",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0974948.flac",
+      "filename": "track_0974948.flac",
+      "caption": "instrumental, world, acoustic guitar, bass, electric guitar, background, dream, film",
+      "genre": "instrumental",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1333714.flac",
+      "filename": "track_1333714.flac",
+      "caption": "soundtrack, instrumental, orchestral, symphonic, dream",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1284740.flac",
+      "filename": "track_1284740.flac",
+      "caption": "soundtrack, instrumental, ethno, folk, drums, guitar",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1164982.flac",
+      "filename": "track_1164982.flac",
+      "caption": "soundtrack, instrumental, folk, instrumental pop, acoustic guitar, electric guitar, film, love, slow",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1328383.flac",
+      "filename": "track_1328383.flac",
+      "caption": "soundtrack, instrumental, experimental, orchestral, piano, strings, sad",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1350991.flac",
+      "filename": "track_1350991.flac",
+      "caption": "soundtrack, instrumental, christmas",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0367839.flac",
+      "filename": "track_0367839.flac",
+      "caption": "soundtrack, instrumental, piano, film",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1352359.flac",
+      "filename": "track_1352359.flac",
+      "caption": "soundtrack, instrumental",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1234392.flac",
+      "filename": "track_1234392.flac",
+      "caption": "soundtrack, instrumental, orchestral, calm, inspiring, romantic",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0966297.flac",
+      "filename": "track_0966297.flac",
+      "caption": "soundtrack, instrumental, piano, slow",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1164992.flac",
+      "filename": "track_1164992.flac",
+      "caption": "soundtrack, instrumental, folk, instrumental pop, acoustic guitar, electric guitar, film, love, slow",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1315907.flac",
+      "filename": "track_1315907.flac",
+      "caption": "soundtrack, instrumental, alternative, postrock, dream, love",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0966295.flac",
+      "filename": "track_0966295.flac",
+      "caption": "soundtrack, instrumental, piano, movie, slow",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1330194.flac",
+      "filename": "track_1330194.flac",
+      "caption": "soundtrack, instrumental, downtempo, electronic, idm, relaxing",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1007064.flac",
+      "filename": "track_1007064.flac",
+      "caption": "soundtrack, instrumental, electronic, progressive, psychedelic, strings, dream",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0127864.flac",
+      "filename": "track_0127864.flac",
+      "caption": "soundtrack, instrumental, calm, documentary",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1075453.flac",
+      "filename": "track_1075453.flac",
+      "caption": "soundtrack, instrumental, new age, cello, double bass, flute, meditative, soft",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1041285.flac",
+      "filename": "track_1041285.flac",
+      "caption": "soundtrack, instrumental, flute, documentary, meditative",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1306706.flac",
+      "filename": "track_1306706.flac",
+      "caption": "soundtrack, instrumental, electronic, orchestral, documentary, happy, inspiring",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_0900730.flac",
+      "filename": "track_0900730.flac",
+      "caption": "soundtrack, instrumental, celtic, new age, piano, synthesizer, relaxing",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    },
+    {
+      "audio_path": "./track_1244945.flac",
+      "filename": "track_1244945.flac",
+      "caption": "soundtrack, instrumental, ethno, orchestral, strings, ukulele",
+      "genre": "soundtrack",
+      "lyrics": "[Instrumental]",
+      "is_instrumental": true,
+      "duration": 60.0,
+      "labeled": true
+    }
+  ]
+}

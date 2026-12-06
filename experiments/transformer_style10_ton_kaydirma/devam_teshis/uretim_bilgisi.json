@@ -1,0 +1,32 @@
+{
+  "checkpoint": "experiments\\transformer_style10_ton_kaydirma\\checkpoints\\best.pt",
+  "cfg": 3.0,
+  "temperature": 1.0,
+  "top_k": 250,
+  "seed": 0,
+  "timing_total_seconds": 180.0,
+  "copied_prefix_excluded_from_ratings": true,
+  "actual_checkpoint_parity_max_error": 3.814697265625e-06,
+  "clips": [
+    {
+      "style": "jazz",
+      "prompt_seconds": 5.015510204081632,
+      "continuation_seconds": 9.984580498866213
+    },
+    {
+      "style": "ambient",
+      "prompt_seconds": 5.015510204081632,
+      "continuation_seconds": 9.984580498866213
+    },
+    {
+      "style": "electronic",
+      "prompt_seconds": 5.015510204081632,
+      "continuation_seconds": 9.984580498866213
+    },
+    {
+      "style": "classical",
+      "prompt_seconds": 5.015510204081632,
+      "continuation_seconds": 9.984580498866213
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farklı türlerde yeni nota çıkarımı</title><style>body{max-width:880px;margin:auto;padding:20px;font:17px/1.6 system-ui;background:#f6f6f2;color:#20252b}
+header{position:sticky;top:0;background:#f6f6f2;padding:10px 0}h1{font-size:23px;margin:0}h2{font-size:20px}
+section{background:white;border:1px solid #ddd;border-radius:12px;margin:24px 0;padding:18px}audio{width:100%}label{display:block;margin:8px 0}</style></head><body>
+<header><h1>Nota çıkarımı: farklı türlerde kontrol</h1><span id="status"></span></header>
+<p>İlk iki örnekte nota hareketi ve ritmin büyük ölçüde uyduğunu belirttin. Şimdi farklı sekiz türden birer örnek var.
+Kaynak müzikleri zaten seçtin; bu kez çıkarılan <b>notaları, ritmi ve oktavları</b> değerlendiriyoruz.</p>
+<p>Yeni sesler Basic Pitch'in çok sesli nota tahminleridir; ana melodi ayrıca ayrılmadı. Tını basittir, özgün enstrümanı taklit etmez.
+Sesin uzun süre devam etmesi doğru notaları çaldığını göstermez. Eğitim henüz başlamadı.</p><main id="list"></main><script>
+const ITEMS=[{"id": "nota16_f2aa71", "style": "Ambient", "notes": 169}, {"id": "nota17_23fc9f", "style": "Chillout", "notes": 176}, {"id": "nota18_e4d3b4", "style": "Klasik", "notes": 107}, {"id": "nota06_dd8b62", "style": "Hafif müzik", "notes": 72}, {"id": "nota07_e3c73b", "style": "Elektronik", "notes": 230}, {"id": "nota26_eed0b1", "style": "Caz", "notes": 149}, {"id": "nota10_27f232", "style": "Lo-fi", "notes": 79}, {"id": "nota32_173ab5", "style": "Diğer", "notes": 140}],KEY='basicpitch-eight-genres-211aec95e4f6ebf8';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function csv(){return 'id,choice\n'+ITEMS.map(i=>i.id+','+(saved[i.id]||'')).join('\n')+'\n'}
+let timer;function save(){localStorage.setItem(KEY,JSON.stringify(saved));clearTimeout(timer);timer=setTimeout(()=>{
+fetch('kaydet',{method:'POST',headers:{'Content-Type':'text/csv'},body:csv()}).then(r=>document.getElementById('status').textContent=ITEMS.filter(i=>saved[i.id]).length+'/'+ITEMS.length+' değerlendirildi · '+(r.ok?'kaydedildi':'kayıt başarısız'))
+.catch(()=>document.getElementById('status').textContent='Sunucuya kayıt yapılamadı');},300)}
+const list=document.getElementById('list');for(const it of ITEMS){const box=document.createElement('section'),h=document.createElement('h2');h.textContent=it.style+' · '+it.id;box.append(h);
+for(const [suffix,title] of [['original','1. Orijinal'],['notes','2. Çıkarılan notalar'],['overlay','3. İkisi birlikte (isteğe bağlı)']]){
+const p=document.createElement('p'),a=document.createElement('audio');p.textContent=title;a.controls=true;a.preload='none';a.src='audio/'+it.id+'_'+suffix+'.wav';box.append(p,a)}
+if(!it.notes){const p=document.createElement('p');p.textContent='Bu kesitte nota çıkarılamadı.';box.append(p)}
+for(const [v,t] of [['takip_ediyor','Nota hareketi ve ritim büyük ölçüde uyuyor'],['kismen','Kısmen; eksik veya yanlış notalar var'],['takip_etmiyor','Takip etmiyor']]){
+const l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name=it.id;r.checked=saved[it.id]===v;r.disabled=!it.notes&&v==='takip_ediyor';r.onchange=()=>{saved[it.id]=v;save()};l.append(r,' '+t);box.append(l)}
+list.append(box)}document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()})));save();
+</script></body></html>

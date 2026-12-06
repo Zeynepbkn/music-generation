@@ -1,0 +1,53 @@
+﻿10 fresh tracks (40 diagnostics tracks left out): ambient/track_1225628, chillout/track_1317803, classical/track_1069482, easylistening/track_0400865, electronic/track_1211802, jazz/track_1083516, lofi/lofi_8ba2a2ca5f, newage/track_1089299, other/track_0347557, soundtrack/track_1167893
+main_etiketli: 10 x 30s generated
+style10_etiketli: 10 x 30s generated
+style10_etiketsiz: 10 x 30s generated
+gercek_tokenler: 10 clips rendered
+main_etiketli: 10 clips rendered
+style10_etiketli: 10 clips rendered
+style10_etiketsiz: 10 clips rendered
+parca_01 gercek_tokenler    change=0.169 clarity=0.173 quiet=0.000
+parca_02 style10_etiketli   change=0.241 clarity=0.169 quiet=0.006
+parca_03 main_etiketli      change=0.283 clarity=0.231 quiet=0.026
+parca_04 style10_etiketli   change=0.123 clarity=0.194 quiet=0.566
+parca_05 style10_etiketli   change=0.271 clarity=0.175 quiet=0.033
+parca_06 main_etiketli      change=0.110 clarity=0.071 quiet=0.093
+parca_07 style10_etiketsiz  change=0.310 clarity=0.341 quiet=0.000
+parca_08 style10_etiketsiz  change=0.199 clarity=0.168 quiet=0.070
+parca_09 gercek_tokenler    change=0.233 clarity=0.157 quiet=0.000
+parca_10 style10_etiketli   change=0.112 clarity=0.068 quiet=0.015
+parca_11 gercek_tokenler    change=0.200 clarity=0.240 quiet=0.000
+parca_12 gercek_tokenler    change=0.305 clarity=0.255 quiet=0.000
+parca_13 main_etiketli      change=0.169 clarity=0.151 quiet=0.000
+parca_14 main_etiketli      change=0.149 clarity=0.057 quiet=0.173
+parca_15 main_etiketli      change=0.113 clarity=0.134 quiet=0.000
+parca_16 style10_etiketsiz  change=0.165 clarity=0.095 quiet=0.107
+parca_17 style10_etiketli   change=0.251 clarity=0.282 quiet=0.013
+parca_18 style10_etiketsiz  change=0.161 clarity=0.224 quiet=0.009
+parca_19 style10_etiketli   change=0.141 clarity=0.101 quiet=0.117
+parca_20 main_etiketli      change=0.259 clarity=0.462 quiet=0.075
+parca_21 gercek_tokenler    change=0.216 clarity=0.122 quiet=0.000
+parca_22 style10_etiketsiz  change=0.156 clarity=0.092 quiet=0.007
+parca_23 gercek_tokenler    change=0.107 clarity=0.054 quiet=0.000
+parca_24 style10_etiketsiz  change=0.186 clarity=0.201 quiet=0.116
+parca_25 gercek_tokenler    change=0.197 clarity=0.111 quiet=0.000
+parca_26 gercek_tokenler    change=0.180 clarity=0.125 quiet=0.000
+parca_27 style10_etiketsiz  change=0.208 clarity=0.144 quiet=0.002
+parca_28 gercek_tokenler    change=0.158 clarity=0.098 quiet=0.000
+parca_29 style10_etiketli   change=0.224 clarity=0.148 quiet=0.000
+parca_30 main_etiketli      change=0.220 clarity=0.097 quiet=0.294
+parca_31 main_etiketli      change=0.162 clarity=0.060 quiet=0.094
+parca_32 style10_etiketsiz  change=0.137 clarity=0.137 quiet=0.000
+parca_33 main_etiketli      change=0.174 clarity=0.126 quiet=0.190
+parca_34 style10_etiketli   change=0.246 clarity=0.142 quiet=0.016
+parca_35 style10_etiketsiz  change=0.156 clarity=0.338 quiet=0.009
+parca_36 style10_etiketsiz  change=0.294 clarity=0.229 quiet=0.001
+parca_37 main_etiketli      change=0.181 clarity=0.076 quiet=0.010
+parca_38 gercek_tokenler    change=0.385 clarity=0.415 quiet=0.033
+parca_39 style10_etiketli   change=0.122 clarity=0.056 quiet=0.100
+parca_40 style10_etiketli   change=0.096 clarity=0.068 quiet=0.037
+gercek_tokenler    pitch_change=0.215±0.079  chroma_clarity=0.175±0.105  quiet_fraction=0.003±0.010  harmonic_ratio=0.815±0.178  flatness=0.010±0.010
+main_etiketli      pitch_change=0.182±0.057  chroma_clarity=0.147±0.123  quiet_fraction=0.096±0.097  harmonic_ratio=0.841±0.142  flatness=0.019±0.024
+style10_etiketli   pitch_change=0.183±0.069  chroma_clarity=0.140±0.070  quiet_fraction=0.090±0.172  harmonic_ratio=0.707±0.225  flatness=0.034±0.045
+style10_etiketsiz  pitch_change=0.197±0.059  chroma_clarity=0.197±0.089  quiet_fraction=0.032±0.047  harmonic_ratio=0.858±0.143  flatness=0.005±0.006
+40 clips -> experiments/nota_degisimi_dogrulama_transformer_style10\dinleme\sayfa/index.html

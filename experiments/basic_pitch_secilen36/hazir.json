@@ -1,0 +1,9 @@
+{
+  "sources": 36,
+  "with_notes": 36,
+  "empty": 0,
+  "median_coverage": 0.9870542581753097,
+  "all_note_labels_verified": false,
+  "training_started": false,
+  "human_reviewed_lines": 2
+}

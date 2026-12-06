@@ -1,0 +1,84 @@
+{
+  "a": {
+    "name": "main",
+    "file": "experiments/transformer_main/diagnostics/kesit4/sampling/cfg3_temp1_topk250/audio.csv"
+  },
+  "b": {
+    "name": "style10",
+    "file": "experiments/transformer_style10/diagnostics/kesit4/sampling/cfg3_temp1_topk250/audio.csv"
+  },
+  "kinds": {
+    "real": {
+      "pairs": 40,
+      "pitch_change": {
+        "main": 0.25190933123230935,
+        "style10": 0.25136465169489386,
+        "diff": -0.0005446795374155044,
+        "style10_higher": 16,
+        "p": 0.2765956516359438
+      },
+      "chroma_clarity": {
+        "main": 0.19570588988922877,
+        "style10": 0.19562147508534783,
+        "diff": -8.441480388096529e-05,
+        "style10_higher": 14,
+        "p": 0.32030806105103693
+      },
+      "quiet_fraction": {
+        "main": 0.0038699690402476785,
+        "style10": 0.0038119195046439625,
+        "diff": -5.804953560371584e-05,
+        "style10_higher": 0,
+        "p": 0.17971249487899976
+      }
+    },
+    "conditional": {
+      "pairs": 40,
+      "pitch_change": {
+        "main": 0.15135344080626964,
+        "style10": 0.19529681857675313,
+        "diff": 0.043943377770483495,
+        "style10_higher": 29,
+        "p": 0.0005080382052256027
+      },
+      "chroma_clarity": {
+        "main": 0.12486172613253346,
+        "style10": 0.1717650279822455,
+        "diff": 0.04690330184971204,
+        "style10_higher": 26,
+        "p": 0.011074391617512447
+      },
+      "quiet_fraction": {
+        "main": 0.021226780185758513,
+        "style10": 0.05944272445820433,
+        "diff": 0.03821594427244583,
+        "style10_higher": 26,
+        "p": 0.019753521028706884
+      }
+    },
+    "unconditional": {
+      "pairs": 40,
+      "pitch_change": {
+        "main": 0.14386835191398858,
+        "style10": 0.1773374391719699,
+        "diff": 0.0334690872579813,
+        "style10_higher": 29,
+        "p": 0.0033575435081729665
+      },
+      "chroma_clarity": {
+        "main": 0.120161284995429,
+        "style10": 0.17556063787938872,
+        "diff": 0.05539935288395972,
+        "style10_higher": 28,
+        "p": 0.001517616927230847
+      },
+      "quiet_fraction": {
+        "main": 0.06102941176470589,
+        "style10": 0.03914473684210526,
+        "diff": -0.021884674922600628,
+        "style10_higher": 15,
+        "p": 0.5614240415749523
+      }
+    }
+  }
+}

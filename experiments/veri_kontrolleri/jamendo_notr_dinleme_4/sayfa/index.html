@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamendo Nötr Parçalar – 4. Tur</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --accent:#2f6f5e; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --accent:#6fc2a9; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:28px 0 8px; }
+button { font:inherit; padding:6px 12px; border:1px solid var(--accent); background:transparent; color:var(--accent); border-radius:6px; cursor:pointer; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+.meta { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+audio { width:100%; margin:6px 0; }
+label { margin-right:14px; } input[type=text] { width:100%; box-sizing:border-box; font:inherit; padding:4px 6px; margin-top:6px; background:transparent; color:inherit; border:1px solid var(--line); border-radius:4px; }
+</style></head><body>
+<header><h1>Jamendo Nötr Parçalar – 4. Tur</h1><div><span id="progress"></span> <button id="save">Sonuçları CSV indir</button> <span id="autosave" class="meta"></span></div></header>
+<p class="meta">Her parçadan 30 saniye. Sakin, enstrümantal ve eğitime uygun mu? İnsan sesi duyarsan Vokal var de. Yalnızca Uygun dediklerin train'e eklenir.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "chillout_01", "group": "chillout", "track_id": "track_0620910", "artist": "artist_337114", "tags": "genre:chillout, genre:downtempo, genre:electronic", "file": "audio/chillout_01.wav"}, {"id": "chillout_02", "group": "chillout", "track_id": "track_1221561", "artist": "artist_341642", "tags": "genre:chillout, genre:electronic, genre:lounge", "file": "audio/chillout_02.wav"}, {"id": "chillout_03", "group": "chillout", "track_id": "track_0608961", "artist": "artist_361274", "tags": "genre:chillout, instrument:computer, instrument:electricguitar, instrument:synthesizer", "file": "audio/chillout_03.wav"}, {"id": "chillout_04", "group": "chillout", "track_id": "track_1378008", "artist": "artist_484438", "tags": "genre:atmospheric, genre:chillout, genre:newage, mood:film", "file": "audio/chillout_04.wav"}, {"id": "chillout_05", "group": "chillout", "track_id": "track_0802292", "artist": "artist_359034", "tags": "genre:chillout, genre:hiphop, genre:lounge, genre:triphop, instrument:bass, instrument:brass, instrument:drums, instrument:rhodes, instrument:strings, instrument:synthesizer, instrument:trumpet", "file": "audio/chillout_05.wav"}, {"id": "classical_01", "group": "classical", "track_id": "track_1399524", "artist": "artist_495484", "tags": "genre:classical, genre:minimal, genre:pop, mood:corporate, mood:deep, mood:inspiring, mood:motivational", "file": "audio/classical_01.wav"}, {"id": "classical_02", "group": "classical", "track_id": "track_1288558", "artist": "artist_484424", "tags": "genre:classical, genre:electronic, instrument:synthesizer", "file": "audio/classical_02.wav"}, {"id": "classical_03", "group": "classical", "track_id": "track_0201320", "artist": "artist_340542", "tags": "genre:classical, instrument:piano", "file": "audio/classical_03.wav"}, {"id": "classical_04", "group": "classical", "track_id": "track_0517241", "artist": "artist_356877", "tags": "genre:classical, genre:orchestral, instrument:orchestra", "file": "audio/classical_04.wav"}, {"id": "classical_05", "group": "classical", "track_id": "track_0389849", "artist": "artist_347023", "tags": "genre:classical, instrument:piano", "file": "audio/classical_05.wav"}, {"id": "classical_06", "group": "classical", "track_id": "track_0983935", "artist": "artist_370822", "tags": "genre:classical, genre:medieval, instrument:cello, instrument:piano", "file": "audio/classical_06.wav"}, {"id": "classical_07", "group": "classical", "track_id": "track_0233868", "artist": "artist_343009", "tags": "genre:classical, genre:contemporary", "file": "audio/classical_07.wav"}, {"id": "classical_08", "group": "classical", "track_id": "track_0222132", "artist": "artist_339624", "tags": "genre:classical, instrument:piano", "file": "audio/classical_08.wav"}, {"id": "classical_09", "group": "classical", "track_id": "track_0188715", "artist": "artist_340552", "tags": "genre:classical, genre:contemporary", "file": "audio/classical_09.wav"}, {"id": "classical_10", "group": "classical", "track_id": "track_0415996", "artist": "artist_353126", "tags": "genre:classical, genre:experimental, genre:progressive, instrument:piano", "file": "audio/classical_10.wav"}, {"id": "easylistening_01", "group": "easylistening", "track_id": "track_0352949", "artist": "artist_341346", "tags": "genre:easylistening, genre:electronic, genre:lounge", "file": "audio/easylistening_01.wav"}, {"id": "easylistening_02", "group": "easylistening", "track_id": "track_0348431", "artist": "artist_339744", "tags": "genre:easylistening, genre:electronic", "file": "audio/easylistening_02.wav"}, {"id": "easylistening_03", "group": "easylistening", "track_id": "track_0145463", "artist": "artist_338444", "tags": "genre:easylistening, genre:electronic, genre:lounge", "file": "audio/easylistening_03.wav"}, {"id": "easylistening_04", "group": "easylistening", "track_id": "track_0213338", "artist": "artist_341649", "tags": "genre:easylistening", "file": "audio/easylistening_04.wav"}, {"id": "easylistening_05", "group": "easylistening", "track_id": "track_0436160", "artist": "artist_002444", "tags": "genre:easylistening, genre:electronic", "file": "audio/easylistening_05.wav"}, {"id": "electronic_01", "group": "electronic", "track_id": "track_0018062", "artist": "artist_002512", "tags": "genre:electronic", "file": "audio/electronic_01.wav"}, {"id": "electronic_02", "group": "electronic", "track_id": "track_1403982", "artist": "artist_001336", "tags": "genre:electronic", "file": "audio/electronic_02.wav"}, {"id": "electronic_03", "group": "electronic", "track_id": "track_0026826", "artist": "artist_002656", "tags": "genre:electronic, genre:pop, instrument:accordion, instrument:piano, instrument:violin", "file": "audio/electronic_03.wav"}, {"id": "electronic_04", "group": "electronic", "track_id": "track_0311966", "artist": "artist_348798", "tags": "genre:dub, genre:electronic, genre:reggae", "file": "audio/electronic_04.wav"}, {"id": "electronic_05", "group": "electronic", "track_id": "track_0377701", "artist": "artist_351668", "tags": "genre:electronic", "file": "audio/electronic_05.wav"}, {"id": "electronic_06", "group": "electronic", "track_id": "track_0295782", "artist": "artist_348045", "tags": "genre:electronic, genre:funk, genre:fusion, genre:rnb, instrument:sampler, instrument:synthesizer", "file": "audio/electronic_06.wav"}, {"id": "electronic_07", "group": "electronic", "track_id": "track_0194486", "artist": "artist_340826", "tags": "genre:downtempo, genre:electronic, genre:postrock, genre:triphop", "file": "audio/electronic_07.wav"}, {"id": "electronic_08", "group": "electronic", "track_id": "track_1110762", "artist": "artist_441505", "tags": "genre:electronic, genre:pop, instrument:drummachine, instrument:piano, instrument:synthesizer, mood:fun, mood:happy", "file": "audio/electronic_08.wav"}, {"id": "newage_01", "group": "newage", "track_id": "track_1402041", "artist": "artist_378587", "tags": "genre:celtic, genre:newage, genre:world", "file": "audio/newage_01.wav"}, {"id": "newage_02", "group": "newage", "track_id": "track_1417815", "artist": "artist_496499", "tags": "genre:atmospheric, genre:lounge, genre:newage", "file": "audio/newage_02.wav"}, {"id": "newage_03", "group": "newage", "track_id": "track_1290745", "artist": "artist_473090", "tags": "genre:ethno, genre:newage, genre:world, mood:documentary", "file": "audio/newage_03.wav"}, {"id": "newage_04", "group": "newage", "track_id": "track_1286491", "artist": "artist_435992", "tags": "genre:newage, mood:children", "file": "audio/newage_04.wav"}, {"id": "newage_05", "group": "newage", "track_id": "track_1313176", "artist": "artist_479814", "tags": "genre:atmospheric, genre:ethno, genre:newage", "file": "audio/newage_05.wav"}, {"id": "newage_06", "group": "newage", "track_id": "track_0180296", "artist": "artist_004812", "tags": "genre:newage, genre:world, mood:advertising", "file": "audio/newage_06.wav"}, {"id": "newage_07", "group": "newage", "track_id": "track_1208105", "artist": "artist_431108", "tags": "genre:newage", "file": "audio/newage_07.wav"}, {"id": "newage_08", "group": "newage", "track_id": "track_1179870", "artist": "artist_438431", "tags": "genre:jazzfusion, genre:newage, genre:worldfusion", "file": "audio/newage_08.wav"}, {"id": "newage_09", "group": "newage", "track_id": "track_1221462", "artist": "artist_431744", "tags": "genre:experimental, genre:newage, mood:love", "file": "audio/newage_09.wav"}, {"id": "newage_10", "group": "newage", "track_id": "track_1079445", "artist": "artist_439188", "tags": "genre:newage, instrument:acousticguitar, instrument:bass, instrument:computer, instrument:sampler, instrument:synthesizer", "file": "audio/newage_10.wav"}, {"id": "newage_11", "group": "newage", "track_id": "track_1115657", "artist": "artist_438831", "tags": "genre:newage, instrument:synthesizer", "file": "audio/newage_11.wav"}, {"id": "newage_12", "group": "newage", "track_id": "track_1322458", "artist": "artist_440794", "tags": "genre:90s, genre:atmospheric, genre:newage", "file": "audio/newage_12.wav"}, {"id": "soundtrack_01", "group": "soundtrack", "track_id": "track_0465944", "artist": "artist_005082", "tags": "genre:soundtrack", "file": "audio/soundtrack_01.wav"}, {"id": "soundtrack_02", "group": "soundtrack", "track_id": "track_0364352", "artist": "artist_342724", "tags": "genre:soundtrack", "file": "audio/soundtrack_02.wav"}, {"id": "soundtrack_03", "group": "soundtrack", "track_id": "track_0160688", "artist": "artist_339322", "tags": "genre:soundtrack", "file": "audio/soundtrack_03.wav"}, {"id": "soundtrack_04", "group": "soundtrack", "track_id": "track_1306706", "artist": "artist_461418", "tags": "genre:electronic, genre:orchestral, genre:soundtrack, mood:documentary, mood:happy, mood:inspiring", "file": "audio/soundtrack_04.wav"}, {"id": "soundtrack_05", "group": "soundtrack", "track_id": "track_1413891", "artist": "artist_352097", "tags": "genre:electronic, genre:soundtrack", "file": "audio/soundtrack_05.wav"}, {"id": "soundtrack_06", "group": "soundtrack", "track_id": "track_0991714", "artist": "artist_428829", "tags": "genre:instrumentalpop, genre:pop, genre:poprock, genre:soundtrack, instrument:bass, instrument:drums, instrument:electricguitar, instrument:electricpiano, instrument:piano, instrument:viola, instrument:violin", "file": "audio/soundtrack_06.wav"}, {"id": "soundtrack_07", "group": "soundtrack", "track_id": "track_1378001", "artist": "artist_484438", "tags": "genre:newage, genre:soundtrack, genre:symphonic", "file": "audio/soundtrack_07.wav"}, {"id": "soundtrack_08", "group": "soundtrack", "track_id": "track_0916392", "artist": "artist_001336", "tags": "genre:atmospheric, genre:electronic, genre:soundtrack, instrument:piano", "file": "audio/soundtrack_08.wav"}, {"id": "soundtrack_09", "group": "soundtrack", "track_id": "track_1063457", "artist": "artist_437571", "tags": "genre:indie, genre:pop, genre:soundtrack, instrument:guitar, mood:film, mood:holiday", "file": "audio/soundtrack_09.wav"}, {"id": "soundtrack_10", "group": "soundtrack", "track_id": "track_1024424", "artist": "artist_428971", "tags": "genre:newage, genre:soundtrack, mood:christmas, mood:commercial", "file": "audio/soundtrack_10.wav"}];
+const KEY = "jamendo-neutral-4";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const list = document.getElementById("list");
+const progress = document.getElementById("progress");
+function csvText() {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  return [["id","group","track_id","rating","note"].join(",")].concat(ITEMS.map(i => {
+    const s = saved[i.id] || {}; return [i.id, i.group, i.track_id, s.rating, s.note].map(esc).join(",");
+  })).join("\n");
+}
+// every answer is also sent to src/eval/listening_server.py, which writes it into the project folder;
+// with a plain static server the request fails and the download button remains the way out
+let pushTimer = null;
+function push() {
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => {
+    const status = document.getElementById("autosave");
+    fetch("kaydet", {method: "POST", headers: {"Content-Type": "text/csv; charset=utf-8"}, body: csvText()})
+      .then(r => { status.textContent = r.ok ? "✓ proje klasörüne kaydedildi" : "otomatik kayıt yapılamadı, CSV indir'i kullan"; })
+      .catch(() => { status.textContent = "otomatik kayıt yok, CSV indir'i kullan"; });
+  }, 400);
+}
+const update = () => {
+  const done = ITEMS.filter(i => saved[i.id] && saved[i.id].rating).length;
+  progress.textContent = done + " / " + ITEMS.length + " işaretlendi";
+  push();
+};
+let group = null;
+for (const it of ITEMS) {
+  if (it.group !== group) {
+    group = it.group;
+    const h = document.createElement("h2"); h.textContent = group; list.appendChild(h);
+  }
+  const d = document.createElement("div"); d.className = "item";
+  const cur = saved[it.id] || {};
+  const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = it.artist + " · " + it.tags;
+  const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = it.file;
+  au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+  const opts = document.createElement("div");
+  [["ok","Uygun"],["no","Uygun değil"],["vocal","Vokal var"]].forEach(([v,t]) => {
+    const l = document.createElement("label"); const r = document.createElement("input");
+    r.type = "radio"; r.name = it.id; r.checked = cur.rating === v;
+    r.addEventListener("change", () => { saved[it.id] = {...(saved[it.id]||{}), rating:v}; store(); update(); });
+    l.append(r, " " + t); opts.appendChild(l);
+  });
+  const note = document.createElement("input"); note.type = "text"; note.placeholder = "Not (isteğe bağlı)"; note.value = cur.note || "";
+  note.addEventListener("input", () => { saved[it.id] = {...(saved[it.id]||{}), note:note.value}; store(); push(); });
+  d.append(meta, au, opts, note); list.appendChild(d);
+}
+update();
+document.getElementById("save").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + csvText()], {type:"text/csv;charset=utf-8"}));
+  a.download = "listening_ratings.csv"; a.click();
+});
+</script></body></html>

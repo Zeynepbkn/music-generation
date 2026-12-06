@@ -1,0 +1,48 @@
+{
+  "systems": {
+    "referans": {
+      "sureklilik": 0.9424571103519863,
+      "nota_suresi_s": 0.3258549498973983,
+      "ortalama": 0.1219477736701568,
+      "aktif_kare": 0.8980999999999999,
+      "cok_seslilik": 2.7772222222222225,
+      "baslangic_hizi": 9.054722222222221,
+      "ortalama_perde": 53.29140938084474,
+      "perde_entropisi": 2.582700689829953,
+      "ton_netligi": 0.7997189411875035,
+      "train_max_r": 0.6151375722553994,
+      "rolls": 180,
+      "E1_rulo_over": 0
+    },
+    "gercek": {
+      "sureklilik": 0.9433743791146711,
+      "nota_suresi_s": 0.32828899848651527,
+      "ortalama": 0.12144854040157915,
+      "aktif_kare": 0.9012727272727272,
+      "cok_seslilik": 2.7313939393939397,
+      "baslangic_hizi": 8.553030303030305,
+      "ortalama_perde": 54.44860423533028,
+      "perde_entropisi": 2.397437906595454,
+      "ton_netligi": 0.8129042462111514,
+      "train_max_r": 0.6591521239641941,
+      "rolls": 99,
+      "E1_rulo_over": 3
+    },
+    "besteci": {
+      "sureklilik": 0.9486074260991029,
+      "nota_suresi_s": 0.34823419968918456,
+      "ortalama": 0.11644797162576155,
+      "aktif_kare": 0.7650101010101013,
+      "cok_seslilik": 1.9299797979797981,
+      "baslangic_hizi": 5.695454545454545,
+      "ortalama_perde": 54.47358068784399,
+      "perde_entropisi": 2.242648611335561,
+      "ton_netligi": 0.7040289374843063,
+      "train_max_r": 0.6361948393210016,
+      "rolls": 99,
+      "E1_rulo_over": 3
+    }
+  },
+  "E1_rulo_windows": 671123,
+  "E1_rulo_threshold": 0.8588048219680786
+}

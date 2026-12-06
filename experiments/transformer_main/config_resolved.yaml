@@ -1,0 +1,197 @@
+seed: 0
+run_name: transformer
+out_dir: outputs/runs
+renderer_checkpoint: outputs/runs/renderer_flow_main/best.pt
+data:
+  manifest: data/manifests/tracks.csv
+  token_dir: data/cache/tokens/vqvae_rvq4_x4_main
+  batch_size: 16
+  workers: 4
+  style_balance_power: 0.5
+  artist_balance_power: 0.5
+  min_tag_count: 5
+  max_tags: 32
+  edge_crop_prob: 0.1
+  tag_drop_prob: 0.3
+  null_condition_prob: 0.15
+model:
+  levels: 4
+  codebook_size: 1024
+  window: 1024
+  dim: 512
+  layers: 12
+  heads: 8
+  ff_mult: 4
+  dropout: 0.1
+  max_seconds: 1200
+  fourier_features: 16
+train:
+  lr: 0.0003
+  warmup_steps: 2000
+  max_steps: 60000
+  weight_decay: 0.1
+  grad_clip: 1.0
+  log_every: 50
+  val_every: 2000
+  patience: 8
+  sample_seconds: 10
+  sample_total_seconds: 180
+  cfg_scale: 3.0
+  temperature: 1.0
+  top_k: 250
+  griffin_lim_iters: 32
+  sample_prompts:
+    jazz_lofi:
+    - genre:jazz
+    - genre:lofi
+    piyano_elektronik_sakin:
+    - instrument:piano
+    - genre:electronic
+    - mood:calm
+    gitar_sakin:
+    - instrument:guitar
+    - mood:relaxing
+tag_vocab:
+- genre:60s
+- genre:80s
+- genre:90s
+- genre:acidjazz
+- genre:alternative
+- genre:ambient
+- genre:atmospheric
+- genre:blues
+- genre:bossanova
+- genre:breakbeat
+- genre:celtic
+- genre:chillout
+- genre:classical
+- genre:contemporary
+- genre:country
+- genre:darkambient
+- genre:darkwave
+- genre:deephouse
+- genre:disco
+- genre:downtempo
+- genre:dub
+- genre:easylistening
+- genre:electronic
+- genre:electronica
+- genre:electropop
+- genre:ethnicrock
+- genre:ethno
+- genre:experimental
+- genre:folk
+- genre:funk
+- genre:fusion
+- genre:groove
+- genre:hiphop
+- genre:idm
+- genre:improvisation
+- genre:indie
+- genre:instrumentalpop
+- genre:jazz
+- genre:jazzfunk
+- genre:jazzfusion
+- genre:latin
+- genre:lofi
+- genre:lounge
+- genre:minimal
+- genre:newage
+- genre:orchestral
+- genre:pop
+- genre:popfolk
+- genre:poprock
+- genre:progressive
+- genre:psychedelic
+- genre:reggae
+- genre:rnb
+- genre:singersongwriter
+- genre:soul
+- genre:soundtrack
+- genre:swing
+- genre:symphonic
+- genre:synthpop
+- genre:triphop
+- genre:world
+- genre:worldfusion
+- instrument:acousticbassguitar
+- instrument:acousticguitar
+- instrument:bass
+- instrument:beat
+- instrument:bell
+- instrument:bongo
+- instrument:brass
+- instrument:cello
+- instrument:clarinet
+- instrument:classicalguitar
+- instrument:computer
+- instrument:doublebass
+- instrument:drummachine
+- instrument:drums
+- instrument:electricguitar
+- instrument:electricpiano
+- instrument:flute
+- instrument:guitar
+- instrument:harp
+- instrument:horn
+- instrument:keyboard
+- instrument:oboe
+- instrument:orchestra
+- instrument:organ
+- instrument:pad
+- instrument:percussion
+- instrument:piano
+- instrument:pipeorgan
+- instrument:rhodes
+- instrument:sampler
+- instrument:saxophone
+- instrument:strings
+- instrument:synthesizer
+- instrument:trombone
+- instrument:trumpet
+- instrument:ukulele
+- instrument:viola
+- instrument:violin
+- mood:advertising
+- mood:ambiental
+- mood:background
+- mood:ballad
+- mood:calm
+- mood:children
+- mood:christmas
+- mood:commercial
+- mood:cool
+- mood:corporate
+- mood:deep
+- mood:documentary
+- mood:dream
+- mood:emotional
+- mood:film
+- mood:game
+- mood:groovy
+- mood:happy
+- mood:holiday
+- mood:hopeful
+- mood:inspiring
+- mood:love
+- mood:meditative
+- mood:melancholic
+- mood:mellow
+- mood:melodic
+- mood:motivational
+- mood:movie
+- mood:nature
+- mood:positive
+- mood:relaxing
+- mood:retro
+- mood:romantic
+- mood:sad
+- mood:sexy
+- mood:slow
+- mood:soft
+- mood:soundscape
+- mood:space
+- mood:summer
+- mood:uplifting
+git_hash: no commit
+torch: 2.11.0+cu130

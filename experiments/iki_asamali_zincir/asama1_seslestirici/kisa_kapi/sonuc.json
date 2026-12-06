@@ -1,0 +1,31 @@
+{
+  "silent_or_nan": 0,
+  "PQ": 7.779691696166992,
+  "PQ_noise_baseline": 5.428050231933594,
+  "PQ_needed": 5.928050231933594,
+  "PQ_per_style": {
+    "ambient": 8.14571762084961,
+    "chillout": 7.67080020904541,
+    "classical": 8.455791473388672,
+    "easylistening": 7.867631435394287,
+    "electronic": 7.3578386306762695,
+    "jazz": 7.905445098876953,
+    "lofi": 7.853029727935791,
+    "newage": 7.179470062255859,
+    "other": 7.9556989669799805,
+    "soundtrack": 7.40549373626709
+  },
+  "note_tracks": {
+    "ambient": "track_1081686",
+    "chillout": "track_0728915",
+    "classical": "track_1330503",
+    "easylistening": "track_1079635",
+    "electronic": "track_0029865",
+    "jazz": "track_1044815",
+    "lofi": "lofi_5083b7830e",
+    "newage": "track_1089300",
+    "other": "track_0347566",
+    "soundtrack": "track_1044819"
+  },
+  "passes": true
+}

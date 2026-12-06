@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melodisi belirgin kayıtları birlikte seçelim</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --accent:#2f6f5e; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --accent:#6fc2a9; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:28px 0 8px; }
+button { font:inherit; padding:6px 12px; border:1px solid var(--accent); background:transparent; color:var(--accent); border-radius:6px; cursor:pointer; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+.meta { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+audio { width:100%; margin:6px 0; }
+label { margin-right:14px; } input[type=text] { width:100%; box-sizing:border-box; font:inherit; padding:4px 6px; margin-top:6px; background:transparent; color:inherit; border:1px solid var(--line); border-radius:4px; }
+</style></head><body>
+<header><h1>Melodisi belirgin kayıtları birlikte seçelim</h1><div><span id="progress"></span> <button id="save">Sonuçları CSV indir</button> <span id="autosave" class="meta"></span></div></header>
+<p class="meta">Her kayıtta tek bir melodik çizgiyi rahatça takip edebiliyor musun? Tercihimiz eşliği az, notaları ayrı duyulan bir enstrüman. Türü sevip sevmediğine göre değil, nota çıkarmaya uygunluğuna göre seç. Yoğun akor, davul, bas veya birden fazla baskın ses melodiyi örtüyorsa Uygun değil; emin değilsen Emin değilim seç. İstersen baskın enstrümanı veya daha temiz bir zaman aralığını not yaz. Enstrüman etiketlerini önceden göstermiyoruz; seçim senin dinlemene dayanacak. Seçilen sesler daha sonra nota çıkarımıyla ayrıca doğrulanacak.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "aday01_12815f", "group": "Ambient", "track_id": "track_1374714", "file": "audio/aday01_12815f.wav", "artist": "artist_460992", "tags": "genre:ambient|genre:electronic|genre:pop|instrument:piano|mood:corporate|mood:hopeful|mood:soft", "seconds": 15.000090702947846}, {"id": "aday02_667a26", "group": "Ambient", "track_id": "track_1143858", "file": "audio/aday02_667a26.wav", "artist": "artist_452142", "tags": "genre:ambient|genre:chillout|genre:reggae|instrument:electricguitar|mood:emotional|mood:happy|mood:inspiring|mood:relaxing", "seconds": 15.000090702947846}, {"id": "aday03_18de89", "group": "Chillout", "track_id": "track_0608915", "file": "audio/aday03_18de89.wav", "artist": "artist_361274", "tags": "genre:chillout|instrument:piano|mood:melancholic", "seconds": 15.000090702947846}, {"id": "aday04_56f384", "group": "Chillout", "track_id": "track_1166622", "file": "audio/aday04_56f384.wav", "artist": "artist_455057", "tags": "genre:chillout|genre:folk|genre:singersongwriter|instrument:guitar|mood:emotional|mood:relaxing|mood:sad", "seconds": 15.000090702947846}, {"id": "aday05_dd232f", "group": "Klasik", "track_id": "track_1116403", "file": "audio/aday05_dd232f.wav", "artist": "artist_437998", "tags": "genre:classical|instrument:piano|mood:dream|mood:relaxing|mood:soft", "seconds": 15.000090702947846}, {"id": "aday06_92c462", "group": "Klasik", "track_id": "track_1128036", "file": "audio/aday06_92c462.wav", "artist": "artist_433123", "tags": "genre:classical|instrument:classicalguitar|mood:relaxing", "seconds": 15.000090702947846}, {"id": "aday07_0a62ba", "group": "Hafif müzik", "track_id": "track_0111377", "file": "audio/aday07_0a62ba.wav", "artist": "artist_004658", "tags": "genre:easylistening|instrument:piano|mood:emotional|mood:relaxing", "seconds": 15.000090702947846}, {"id": "aday08_5da516", "group": "Hafif müzik", "track_id": "track_1123490", "file": "audio/aday08_5da516.wav", "artist": "artist_426563", "tags": "genre:easylistening|genre:ethno|instrument:cello|mood:meditative", "seconds": 15.000090702947846}, {"id": "aday09_091904", "group": "Elektronik", "track_id": "track_0128304", "file": "audio/aday09_091904.wav", "artist": "artist_337907", "tags": "genre:electronic|genre:ethnicrock|genre:ethno|genre:oriental|instrument:flute", "seconds": 15.000090702947846}, {"id": "aday10_286629", "group": "Elektronik", "track_id": "track_0977715", "file": "audio/aday10_286629.wav", "artist": "artist_351712", "tags": "genre:atmospheric|genre:electronic|genre:experimental|instrument:piano|mood:dream", "seconds": 15.000090702947846}, {"id": "aday11_8f9022", "group": "Caz", "track_id": "track_1352262", "file": "audio/aday11_8f9022.wav", "artist": "artist_490743", "tags": "genre:jazz|genre:pop|instrument:piano", "seconds": 15.000090702947846}, {"id": "aday12_fe68f1", "group": "Caz", "track_id": "track_1270630", "file": "audio/aday12_fe68f1.wav", "artist": "artist_336871", "tags": "genre:improvisation|genre:jazz|genre:swing|instrument:saxophone", "seconds": 15.000090702947846}, {"id": "aday13_2f789b", "group": "Lo-fi", "track_id": "lofi_4f5653729a", "file": "audio/aday13_2f789b.wav", "artist": "Liberty Beats", "tags": "genre:lofi|instrument:flute", "seconds": 15.000090702947846}, {"id": "aday14_eb116d", "group": "Lo-fi", "track_id": "lofi_c910f9e7d6", "file": "audio/aday14_eb116d.wav", "artist": "Holizna", "tags": "genre:lofi", "seconds": 15.000090702947846}, {"id": "aday15_c60b08", "group": "New age", "track_id": "fma_086484", "file": "audio/aday15_c60b08.wav", "artist": "Andrea Carri", "tags": "genre:newage|instrument:piano", "seconds": 15.000090702947846}, {"id": "aday16_fb127b", "group": "New age", "track_id": "track_1104238", "file": "audio/aday16_fb127b.wav", "artist": "artist_363229", "tags": "genre:newage|genre:world|instrument:classicalguitar|mood:meditative|mood:soft", "seconds": 15.000090702947846}, {"id": "aday17_b91138", "group": "Diğer", "track_id": "track_1155891", "file": "audio/aday17_b91138.wav", "artist": "artist_337939", "tags": "genre:world|instrument:acousticguitar|mood:film|mood:meditative|mood:movie", "seconds": 15.000090702947846}, {"id": "aday18_25c617", "group": "Diğer", "track_id": "track_0420029", "file": "audio/aday18_25c617.wav", "artist": "artist_353262", "tags": "genre:alternative|genre:indie|genre:pop|instrument:guitar|mood:dream", "seconds": 15.000090702947846}, {"id": "aday19_221668", "group": "Film müziği", "track_id": "track_1056577", "file": "audio/aday19_221668.wav", "artist": "artist_431437", "tags": "genre:soundtrack|instrument:piano", "seconds": 15.000090702947846}, {"id": "aday20_db79f7", "group": "Film müziği", "track_id": "track_1335036", "file": "audio/aday20_db79f7.wav", "artist": "artist_489007", "tags": "genre:soundtrack|instrument:guitar", "seconds": 15.000090702947846}];
+const KEY = "melody-source-2621d8ee147a5c4f";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const list = document.getElementById("list");
+const progress = document.getElementById("progress");
+function csvText() {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  return [["id","group","track_id","rating","note"].join(",")].concat(ITEMS.map(i => {
+    const s = saved[i.id] || {}; return [i.id, i.group, i.track_id, s.rating, s.note].map(esc).join(",");
+  })).join("\n");
+}
+// every answer is also sent to src/eval/listening_server.py, which writes it into the project folder;
+// with a plain static server the request fails and the download button remains the way out
+let pushTimer = null;
+function push() {
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => {
+    const status = document.getElementById("autosave");
+    fetch("kaydet", {method: "POST", headers: {"Content-Type": "text/csv; charset=utf-8"}, body: csvText()})
+      .then(r => { status.textContent = r.ok ? "✓ proje klasörüne kaydedildi" : "otomatik kayıt yapılamadı, CSV indir'i kullan"; })
+      .catch(() => { status.textContent = "otomatik kayıt yok, CSV indir'i kullan"; });
+  }, 400);
+}
+const update = () => {
+  const done = ITEMS.filter(i => saved[i.id] && saved[i.id].rating).length;
+  progress.textContent = done + " / " + ITEMS.length + " işaretlendi";
+  push();
+};
+let group = null;
+for (const it of ITEMS) {
+  if (it.group !== group) {
+    group = it.group;
+    const h = document.createElement("h2"); h.textContent = group; list.appendChild(h);
+  }
+  const d = document.createElement("div"); d.className = "item";
+  const cur = saved[it.id] || {};
+  const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = it.id + " · " + it.seconds.toFixed(1) + " saniye";
+  const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = it.file;
+  au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+  const opts = document.createElement("div");
+  [["ok","Uygun — melodi belirgin"],["maybe","Emin değilim"],["no","Uygun değil"]].forEach(([v,t]) => {
+    const l = document.createElement("label"); const r = document.createElement("input");
+    r.type = "radio"; r.name = it.id; r.checked = cur.rating === v;
+    r.addEventListener("change", () => { saved[it.id] = {...(saved[it.id]||{}), rating:v}; store(); update(); });
+    l.append(r, " " + t); opts.appendChild(l);
+  });
+  const note = document.createElement("input"); note.type = "text"; note.placeholder = "Not (isteğe bağlı)"; note.value = cur.note || "";
+  note.addEventListener("input", () => { saved[it.id] = {...(saved[it.id]||{}), note:note.value}; store(); push(); });
+  d.append(meta, au, opts, note); list.appendChild(d);
+}
+update();
+document.getElementById("save").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + csvText()], {type:"text/csv;charset=utf-8"}));
+  a.download = "listening_ratings.csv"; a.click();
+});
+</script></body></html>

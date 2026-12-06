@@ -1,0 +1,162 @@
+[
+  {
+    "group": 1,
+    "name": "g01",
+    "seed": 1,
+    "style": "ambient",
+    "track_id": "track_0116600",
+    "path": "data/raw/jamendo/ambient/116600.low.flac"
+  },
+  {
+    "group": 2,
+    "name": "g02",
+    "seed": 2,
+    "style": "ambient",
+    "track_id": "track_1081688",
+    "path": "data/raw/jamendo/mixed/1081688.low.flac"
+  },
+  {
+    "group": 3,
+    "name": "g03",
+    "seed": 3,
+    "style": "chillout",
+    "track_id": "track_1321241",
+    "path": "data/raw/jamendo/chillout/1321241.low.flac"
+  },
+  {
+    "group": 4,
+    "name": "g04",
+    "seed": 4,
+    "style": "chillout",
+    "track_id": "track_1326646",
+    "path": "data/raw/jamendo/chillout/1326646.low.flac"
+  },
+  {
+    "group": 5,
+    "name": "g05",
+    "seed": 5,
+    "style": "classical",
+    "track_id": "track_0830866",
+    "path": "data/raw/jamendo/classical/830866.low.flac"
+  },
+  {
+    "group": 6,
+    "name": "g06",
+    "seed": 6,
+    "style": "classical",
+    "track_id": "track_1095598",
+    "path": "data/raw/jamendo/classical/1095598.low.flac"
+  },
+  {
+    "group": 7,
+    "name": "g07",
+    "seed": 7,
+    "style": "easylistening",
+    "track_id": "track_0400873",
+    "path": "data/raw/jamendo/easylistening/400873.low.flac"
+  },
+  {
+    "group": 8,
+    "name": "g08",
+    "seed": 8,
+    "style": "easylistening",
+    "track_id": "track_1158375",
+    "path": "data/raw/jamendo/easylistening/1158375.low.flac"
+  },
+  {
+    "group": 9,
+    "name": "g09",
+    "seed": 9,
+    "style": "electronic",
+    "track_id": "track_0029864",
+    "path": "data/raw/jamendo/electronic/29864.low.flac"
+  },
+  {
+    "group": 10,
+    "name": "g10",
+    "seed": 10,
+    "style": "electronic",
+    "track_id": "track_0029868",
+    "path": "data/raw/jamendo/electronic/29868.low.flac"
+  },
+  {
+    "group": 11,
+    "name": "g11",
+    "seed": 11,
+    "style": "jazz",
+    "track_id": "track_1316318",
+    "path": "data/raw/jamendo/jazz/1316318.low.flac"
+  },
+  {
+    "group": 12,
+    "name": "g12",
+    "seed": 12,
+    "style": "jazz",
+    "track_id": "track_0076023",
+    "path": "data/raw/jamendo/mixed/76023.low.flac"
+  },
+  {
+    "group": 13,
+    "name": "g13",
+    "seed": 13,
+    "style": "lofi",
+    "track_id": "lofi_fc0df2a34f",
+    "path": "data/raw/lofi/Adam Henry Garcia - Hey, Benny! (Instrumental).mp3"
+  },
+  {
+    "group": 14,
+    "name": "g14",
+    "seed": 14,
+    "style": "lofi",
+    "track_id": "lofi_e8702e1c2b",
+    "path": "data/raw/lofi/Playsound - Lo-fi Background.mp3"
+  },
+  {
+    "group": 15,
+    "name": "g15",
+    "seed": 15,
+    "style": "newage",
+    "track_id": "track_1089302",
+    "path": "data/raw/jamendo/newage/1089302.low.flac"
+  },
+  {
+    "group": 16,
+    "name": "g16",
+    "seed": 16,
+    "style": "newage",
+    "track_id": "track_1089300",
+    "path": "data/raw/jamendo/newage/1089300.low.flac"
+  },
+  {
+    "group": 17,
+    "name": "g17",
+    "seed": 17,
+    "style": "other",
+    "track_id": "track_0604700",
+    "path": "data/raw/jamendo/mixed/604700.low.flac"
+  },
+  {
+    "group": 18,
+    "name": "g18",
+    "seed": 18,
+    "style": "other",
+    "track_id": "track_1370658",
+    "path": "data/raw/jamendo/mixed/1370658.low.flac"
+  },
+  {
+    "group": 19,
+    "name": "g19",
+    "seed": 19,
+    "style": "soundtrack",
+    "track_id": "track_1044819",
+    "path": "data/raw/jamendo/soundtrack/1044819.low.flac"
+  },
+  {
+    "group": 20,
+    "name": "g20",
+    "seed": 20,
+    "style": "soundtrack",
+    "track_id": "track_1211803",
+    "path": "data/raw/jamendo/soundtrack/1211803.low.flac"
+  }
+]

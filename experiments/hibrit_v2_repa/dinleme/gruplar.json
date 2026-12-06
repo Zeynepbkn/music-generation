@@ -1,0 +1,162 @@
+[
+  {
+    "group": 1,
+    "name": "g01",
+    "seed": 101,
+    "style": "ambient",
+    "track_id": "track_1081683",
+    "path": "data/raw/jamendo/mixed/1081683.low.flac"
+  },
+  {
+    "group": 2,
+    "name": "g02",
+    "seed": 102,
+    "style": "ambient",
+    "track_id": "track_1135858",
+    "path": "data/raw/jamendo/ambient/1135858.low.flac"
+  },
+  {
+    "group": 3,
+    "name": "g03",
+    "seed": 103,
+    "style": "chillout",
+    "track_id": "track_1320945",
+    "path": "data/raw/jamendo/chillout/1320945.low.flac"
+  },
+  {
+    "group": 4,
+    "name": "g04",
+    "seed": 104,
+    "style": "chillout",
+    "track_id": "track_1323016",
+    "path": "data/raw/jamendo/chillout/1323016.low.flac"
+  },
+  {
+    "group": 5,
+    "name": "g05",
+    "seed": 105,
+    "style": "classical",
+    "track_id": "track_1172478",
+    "path": "data/raw/jamendo/classical/1172478.low.flac"
+  },
+  {
+    "group": 6,
+    "name": "g06",
+    "seed": 106,
+    "style": "classical",
+    "track_id": "track_1221303",
+    "path": "data/raw/jamendo/classical/1221303.low.flac"
+  },
+  {
+    "group": 7,
+    "name": "g07",
+    "seed": 107,
+    "style": "easylistening",
+    "track_id": "track_0450044",
+    "path": "data/raw/jamendo/easylistening/450044.low.flac"
+  },
+  {
+    "group": 8,
+    "name": "g08",
+    "seed": 108,
+    "style": "easylistening",
+    "track_id": "track_1044821",
+    "path": "data/raw/jamendo/mixed/1044821.low.flac"
+  },
+  {
+    "group": 9,
+    "name": "g09",
+    "seed": 109,
+    "style": "electronic",
+    "track_id": "track_1211802",
+    "path": "data/raw/jamendo/electronic/1211802.low.flac"
+  },
+  {
+    "group": 10,
+    "name": "g10",
+    "seed": 110,
+    "style": "electronic",
+    "track_id": "track_0029863",
+    "path": "data/raw/jamendo/electronic/29863.low.flac"
+  },
+  {
+    "group": 11,
+    "name": "g11",
+    "seed": 111,
+    "style": "jazz",
+    "track_id": "track_0118776",
+    "path": "data/raw/jamendo/mixed/118776.low.flac"
+  },
+  {
+    "group": 12,
+    "name": "g12",
+    "seed": 112,
+    "style": "jazz",
+    "track_id": "track_0661754",
+    "path": "data/raw/jamendo/jazz/661754.low.flac"
+  },
+  {
+    "group": 13,
+    "name": "g13",
+    "seed": 113,
+    "style": "lofi",
+    "track_id": "lofi_7b9e19650d",
+    "path": "data/raw/lofi/AudioCoffee - Corporate Success.mp3"
+  },
+  {
+    "group": 14,
+    "name": "g14",
+    "seed": 114,
+    "style": "lofi",
+    "track_id": "lofi_d137111a7e",
+    "path": "data/raw/lofi/legacyAlli - Lo-Fi Classical Hues.mp3"
+  },
+  {
+    "group": 15,
+    "name": "g15",
+    "seed": 115,
+    "style": "newage",
+    "track_id": "track_0725228",
+    "path": "data/raw/jamendo/newage/725228.low.flac"
+  },
+  {
+    "group": 16,
+    "name": "g16",
+    "seed": 116,
+    "style": "newage",
+    "track_id": "track_1089299",
+    "path": "data/raw/jamendo/newage/1089299.low.flac"
+  },
+  {
+    "group": 17,
+    "name": "g17",
+    "seed": 117,
+    "style": "other",
+    "track_id": "track_0347653",
+    "path": "data/raw/jamendo/mixed/347653.low.flac"
+  },
+  {
+    "group": 18,
+    "name": "g18",
+    "seed": 118,
+    "style": "other",
+    "track_id": "track_0604698",
+    "path": "data/raw/jamendo/mixed/604698.low.flac"
+  },
+  {
+    "group": 19,
+    "name": "g19",
+    "seed": 119,
+    "style": "soundtrack",
+    "track_id": "track_0481709",
+    "path": "data/raw/jamendo/soundtrack/481709.low.flac"
+  },
+  {
+    "group": 20,
+    "name": "g20",
+    "seed": 120,
+    "style": "soundtrack",
+    "track_id": "track_1044812",
+    "path": "data/raw/jamendo/soundtrack/1044812.low.flac"
+  }
+]

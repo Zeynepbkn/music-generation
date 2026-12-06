@@ -1,0 +1,145 @@
+{
+  "package_version": "0.2.0",
+  "model": {
+    "name": "YourMT3",
+    "description": "Advanced multi-task MT3 with 8-stem separation (Perceiver-TF + MoE)",
+    "framework": "pytorch",
+    "adapter_class": "mt3_infer.adapters.yourmt3.YourMT3Adapter",
+    "checkpoint": {
+      "path": ".mt3_checkpoints/yourmt3/mc13_256_g4_all_v7_mt3f_sqr_rms_moe_wf4_n8k2_silu_rope_rp_b36_nops/last.ckpt",
+      "size_mb": 536.0,
+      "format": "pytorch_lightning",
+      "download": {
+        "source_type": "git_lfs",
+        "source_url": "https://huggingface.co/spaces/mimbres/YourMT3",
+        "sha256": "ae38e415c79efd5592dcb9b658cdb99ddb11d4c4e1eaa364cab04a052473fc25",
+        "branch": "main",
+        "depth": 1,
+        "target_path": "amt/logs/2024/mc13_256_g4_all_v7_mt3f_sqr_rms_moe_wf4_n8k2_silu_rope_rp_b36_nops/checkpoints/last.ckpt"
+      }
+    },
+    "metadata": {
+      "model_variant": "YPTF.MoE+Multi (noPS)",
+      "vocab_size": 1536,
+      "max_seq_len": 1024,
+      "sample_rate": 16000,
+      "num_stems": 8,
+      "encoder": "Perceiver-TF",
+      "decoder": "Multi-T5 (26 layers)",
+      "architecture": "MoE (8 experts, top-k=2)",
+      "verified_on": "2025-10-07",
+      "performance": {
+        "speed_x_realtime": 15.0,
+        "peak_gpu_memory_mb": 400,
+        "notes_detected": null
+      }
+    },
+    "best_for": [
+      "Multi-instrument separation (8 stems)",
+      "Detailed music transcription",
+      "Multi-task scenarios",
+      "Research on advanced MT3 architectures"
+    ]
+  },
+  "clips": [
+    {
+      "group": "grup01",
+      "source_id": "nota16_f2aa71",
+      "source_sha256": "f2aa7177ce32e3b2f3cbdcb09c5fe461933bc846ee612e18525229b54f948c9e",
+      "basic_pitch_notes": 169,
+      "yourmt3_notes": 62,
+      "yourmt3_programs": [
+        "0",
+        "2",
+        "16",
+        "24",
+        "30",
+        "33",
+        "65"
+      ]
+    },
+    {
+      "group": "grup02",
+      "source_id": "nota17_23fc9f",
+      "source_sha256": "23fc9f95e2f14586ba6c6b996faba10113f98f98251685f9e20200640ce08d14",
+      "basic_pitch_notes": 176,
+      "yourmt3_notes": 183,
+      "yourmt3_programs": [
+        "0",
+        "16",
+        "24",
+        "30",
+        "33",
+        "48",
+        "65"
+      ]
+    },
+    {
+      "group": "grup03",
+      "source_id": "nota18_e4d3b4",
+      "source_sha256": "e4d3b46cd832e1ae0d697b8349dc33ab20a1452e6d9d84f800be118008a7d322",
+      "basic_pitch_notes": 107,
+      "yourmt3_notes": 79,
+      "yourmt3_programs": [
+        "0"
+      ]
+    },
+    {
+      "group": "grup04",
+      "source_id": "nota06_dd8b62",
+      "source_sha256": "dd8b624f639816388db6466456945cbdc0518b030012af44514d4818ed36c0fb",
+      "basic_pitch_notes": 72,
+      "yourmt3_notes": 23,
+      "yourmt3_programs": [
+        "0",
+        "88"
+      ]
+    },
+    {
+      "group": "grup05",
+      "source_id": "nota07_e3c73b",
+      "source_sha256": "e3c73bd6796c64609cf1246c5158285e22d2295d6ede887964e886851e14ffa8",
+      "basic_pitch_notes": 230,
+      "yourmt3_notes": 380,
+      "yourmt3_programs": [
+        "0",
+        "48"
+      ]
+    },
+    {
+      "group": "grup06",
+      "source_id": "nota26_eed0b1",
+      "source_sha256": "eed0b1239dd6cfe40b8957324ae79db1bc64ef64746c02b93a3ace919700af73",
+      "basic_pitch_notes": 149,
+      "yourmt3_notes": 94,
+      "yourmt3_programs": [
+        "0"
+      ]
+    },
+    {
+      "group": "grup07",
+      "source_id": "nota10_27f232",
+      "source_sha256": "27f232639e586f6f542fd8af66b06ab0a9aaa98ed244b8fbe8ba437e7f2df7fc",
+      "basic_pitch_notes": 79,
+      "yourmt3_notes": 4,
+      "yourmt3_programs": [
+        "56",
+        "72"
+      ]
+    },
+    {
+      "group": "grup08",
+      "source_id": "nota32_173ab5",
+      "source_sha256": "173ab5d76c9ff6d05958e5f7db9f43cdd4f400f296da4588ad7160ffc2f23fee",
+      "basic_pitch_notes": 140,
+      "yourmt3_notes": 131,
+      "yourmt3_programs": [
+        "0",
+        "24",
+        "33"
+      ]
+    }
+  ],
+  "drum_events_excluded": true,
+  "pitched_tracks_combined": true
+}

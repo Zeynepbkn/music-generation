@@ -1,0 +1,10 @@
+{
+  "total": 36,
+  "answered": 4,
+  "line_match_confirmed": 0,
+  "needs_correction": 1,
+  "rejected": 3,
+  "initial_review_completed": true,
+  "individual_note_accuracy_measured": false,
+  "training_started": false
+}

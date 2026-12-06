@@ -1,0 +1,221 @@
+{
+  "config": {
+    "name": "harmonik_vurmali_olcum_transformer_main",
+    "source_experiment": "transformer_main",
+    "sampling": "cfg3_temp1_topk250",
+    "gen_seconds": 30,
+    "griffin_lim_iters": 64,
+    "seed": 0,
+    "hpss": {
+      "margin": 1.0,
+      "n_fft": 2048,
+      "hop_length": 512
+    },
+    "quiet_db": -30,
+    "pitch_change_seconds": 0.5
+  },
+  "lufs": -26.97,
+  "tracks": 10,
+  "per_condition": {
+    "orijinal": {
+      "harmonic_ratio": {
+        "mean": 0.8357853220482537,
+        "std": 0.1481236954920321
+      },
+      "chroma_clarity": {
+        "mean": 0.20296667097446103,
+        "std": 0.06828816076641997
+      },
+      "pitch_change": {
+        "mean": 0.24286423325538636,
+        "std": 0.06437235791038183
+      },
+      "flatness": {
+        "mean": 0.008073426162764009,
+        "std": 0.009689262187403222
+      },
+      "quiet_fraction": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "mel_griffinlim": {
+      "harmonic_ratio": {
+        "mean": 0.820752210440989,
+        "std": 0.15333093270400439
+      },
+      "chroma_clarity": {
+        "mean": 0.201396326441645,
+        "std": 0.06875628954423389
+      },
+      "pitch_change": {
+        "mean": 0.24377554655075073,
+        "std": 0.06415544512103524
+      },
+      "flatness": {
+        "mean": 0.00959870277997652,
+        "std": 0.011914788618253316
+      },
+      "quiet_fraction": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "gercek_tokenler": {
+      "harmonic_ratio": {
+        "mean": 0.8055180941925032,
+        "std": 0.16157279174952346
+      },
+      "chroma_clarity": {
+        "mean": 0.1996041482223872,
+        "std": 0.06399833629011738
+      },
+      "pitch_change": {
+        "mean": 0.24646510630846025,
+        "std": 0.06952088034267839
+      },
+      "flatness": {
+        "mean": 0.008789622647645956,
+        "std": 0.010073015830033897
+      },
+      "quiet_fraction": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "etiketli": {
+      "harmonic_ratio": {
+        "mean": 0.9099602921233998,
+        "std": 0.048200785246537106
+      },
+      "chroma_clarity": {
+        "mean": 0.13802667387785364,
+        "std": 0.09046656419021401
+      },
+      "pitch_change": {
+        "mean": 0.1500528521835804,
+        "std": 0.052409732440588545
+      },
+      "flatness": {
+        "mean": 0.007178849384217756,
+        "std": 0.00988155958792378
+      },
+      "quiet_fraction": {
+        "mean": 0.0030185758513931794,
+        "std": 0.003970989712759523
+      }
+    },
+    "etiketsiz": {
+      "harmonic_ratio": {
+        "mean": 0.8871401306033151,
+        "std": 0.1223509191589892
+      },
+      "chroma_clarity": {
+        "mean": 0.09761462068179731,
+        "std": 0.03614536238724717
+      },
+      "pitch_change": {
+        "mean": 0.13652897402644157,
+        "std": 0.04301064710795507
+      },
+      "flatness": {
+        "mean": 0.021958656050992433,
+        "std": 0.040523840813049446
+      },
+      "quiet_fraction": {
+        "mean": 0.0751547987616099,
+        "std": 0.11629466954049017
+      }
+    }
+  },
+  "chain_tests": {
+    "orijinal->mel_griffinlim": {
+      "harmonic_ratio": {
+        "mean_change": -0.0150331116072648,
+        "p": 0.001953125
+      },
+      "chroma_clarity": {
+        "mean_change": -0.0015703445328160426,
+        "p": 0.275390625
+      },
+      "pitch_change": {
+        "mean_change": 0.0009113132953643798,
+        "p": 0.431640625
+      },
+      "flatness": {
+        "mean_change": 0.001525276617212512,
+        "p": 0.00390625
+      },
+      "quiet_fraction": {
+        "mean_change": 0.0,
+        "p": 1.0
+      }
+    },
+    "mel_griffinlim->gercek_tokenler": {
+      "harmonic_ratio": {
+        "mean_change": -0.015234116248485719,
+        "p": 0.064453125
+      },
+      "chroma_clarity": {
+        "mean_change": -0.0017921782192578616,
+        "p": 0.76953125
+      },
+      "pitch_change": {
+        "mean_change": 0.002689559757709503,
+        "p": 0.556640625
+      },
+      "flatness": {
+        "mean_change": -0.000809080132330564,
+        "p": 0.4921875
+      },
+      "quiet_fraction": {
+        "mean_change": 0.0,
+        "p": 1.0
+      }
+    },
+    "gercek_tokenler->etiketli": {
+      "harmonic_ratio": {
+        "mean_change": 0.10444219793089667,
+        "p": 0.083984375
+      },
+      "chroma_clarity": {
+        "mean_change": -0.061577474344533534,
+        "p": 0.232421875
+      },
+      "pitch_change": {
+        "mean_change": -0.09641225412487983,
+        "p": 0.013671875
+      },
+      "flatness": {
+        "mean_change": -0.0016107732634282,
+        "p": 0.921875
+      },
+      "quiet_fraction": {
+        "mean_change": 0.0030185758513931794,
+        "p": 0.0625
+      }
+    },
+    "etiketli->etiketsiz": {
+      "harmonic_ratio": {
+        "mean_change": -0.022820161520084748,
+        "p": 0.921875
+      },
+      "chroma_clarity": {
+        "mean_change": -0.04041205319605633,
+        "p": 0.556640625
+      },
+      "pitch_change": {
+        "mean_change": -0.013523878157138824,
+        "p": 0.556640625
+      },
+      "flatness": {
+        "mean_change": 0.014779806666774675,
+        "p": 0.76953125
+      },
+      "quiet_fraction": {
+        "mean_change": 0.07213622291021672,
+        "p": 0.078125
+      }
+    }
+  }
+}

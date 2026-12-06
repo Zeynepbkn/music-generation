@@ -1,0 +1,72 @@
+{
+  "groups": 20,
+  "mean": {
+    "gercek": 4.2,
+    "S10": 1.2,
+    "S08": 1.05,
+    "S06": 1.15,
+    "S04": 1.2
+  },
+  "vs_S10": {
+    "S08": {
+      "mean_diff": -0.15,
+      "higher": 1,
+      "equal": 15,
+      "lower": 4,
+      "p": 0.17971249487899976,
+      "p_holm": 0.5391374846369993,
+      "significant_better": false
+    },
+    "S06": {
+      "mean_diff": -0.05,
+      "higher": 3,
+      "equal": 13,
+      "lower": 4,
+      "p": 0.7054569861112734,
+      "p_holm": 1.0,
+      "significant_better": false
+    },
+    "S04": {
+      "mean_diff": 0.0,
+      "higher": 2,
+      "equal": 14,
+      "lower": 4,
+      "p": 0.7388826803635273,
+      "p_holm": 1.0,
+      "significant_better": false
+    }
+  },
+  "vs_gercek": {
+    "S10": {
+      "mean_diff": -3.0,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 7.111313423609104e-05
+    },
+    "S08": {
+      "mean_diff": -3.15,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 6.96391490863707e-05
+    },
+    "S06": {
+      "mean_diff": -3.05,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 6.565638752022687e-05
+    },
+    "S04": {
+      "mean_diff": -3.0,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 7.336878605348575e-05
+    }
+  },
+  "chosen": "S10",
+  "chosen_fine_temperature": 1.0,
+  "decision": "hicbir aday anlamli iyi degil: bugunku ayar (1.0) kalir"
+}

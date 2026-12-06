@@ -1,0 +1,140 @@
+{
+  "preregistration_sha256": "fcdacc5ee3c72f846f9c19c4cc4d39b09721365af7e69860779b53a9183a65ab",
+  "listener": "zeynep",
+  "complete_groups": 20,
+  "groups": 20,
+  "mean": {
+    "gercek": {
+      "melodi": 4.85,
+      "kalite": 4.85,
+      "stil": 4.75
+    },
+    "sifirdan": {
+      "melodi": 1.9,
+      "kalite": 1.55,
+      "stil": 1.85
+    },
+    "hibrit": {
+      "melodi": 1.6,
+      "kalite": 1.8,
+      "stil": 1.7
+    },
+    "ace_sifir": {
+      "melodi": 3.45,
+      "kalite": 3.7,
+      "stil": 3.8
+    }
+  },
+  "H": {
+    "H1 hibrit - sifirdan kalite": {
+      "mean_diff": 0.25,
+      "higher": 6,
+      "equal": 10,
+      "lower": 4,
+      "p": 0.3464392615717198,
+      "p_holm": 0.6145958822531554
+    },
+    "H2 hibrit - sifirdan melodi": {
+      "mean_diff": -0.3,
+      "higher": 6,
+      "equal": 4,
+      "lower": 10,
+      "p": 0.3072979411265777,
+      "p_holm": 0.6145958822531554
+    }
+  },
+  "reported": {
+    "hibrit - sifirdan stil": {
+      "mean_diff": -0.15,
+      "higher": 5,
+      "equal": 6,
+      "lower": 9,
+      "p": 0.5495026223460344
+    },
+    "hibrit - ace_sifir melodi": {
+      "mean_diff": -1.85,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 6.89109985511154e-05
+    },
+    "hibrit - ace_sifir kalite": {
+      "mean_diff": -1.9,
+      "higher": 0,
+      "equal": 3,
+      "lower": 17,
+      "p": 0.0002594910484622024
+    },
+    "hibrit - ace_sifir stil": {
+      "mean_diff": -2.1,
+      "higher": 0,
+      "equal": 1,
+      "lower": 19,
+      "p": 0.00010923778239047233
+    },
+    "sifirdan - gercek melodi": {
+      "mean_diff": -2.95,
+      "higher": 0,
+      "equal": 1,
+      "lower": 19,
+      "p": 9.4913541577734e-05
+    },
+    "sifirdan - gercek kalite": {
+      "mean_diff": -3.3,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 6.387832506123258e-05
+    },
+    "sifirdan - gercek stil": {
+      "mean_diff": -2.9,
+      "higher": 0,
+      "equal": 1,
+      "lower": 19,
+      "p": 0.00010481477884768157
+    },
+    "hibrit - gercek melodi": {
+      "mean_diff": -3.25,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 6.52580161207408e-05
+    },
+    "hibrit - gercek kalite": {
+      "mean_diff": -3.05,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 7.175210879866833e-05
+    },
+    "hibrit - gercek stil": {
+      "mean_diff": -3.05,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 6.829152964949062e-05
+    },
+    "ace_sifir - gercek melodi": {
+      "mean_diff": -1.4,
+      "higher": 0,
+      "equal": 3,
+      "lower": 17,
+      "p": 0.00017123018639582884
+    },
+    "ace_sifir - gercek kalite": {
+      "mean_diff": -1.15,
+      "higher": 0,
+      "equal": 6,
+      "lower": 14,
+      "p": 0.0007456592780494699
+    },
+    "ace_sifir - gercek stil": {
+      "mean_diff": -0.95,
+      "higher": 1,
+      "equal": 7,
+      "lower": 12,
+      "p": 0.0021465288671257306
+    }
+  },
+  "decision": "Fark gösterilemedi (tablo dışı: anlamsız negatif ortalama): sıfırdan sistem olduğu gibi kalır"
+}

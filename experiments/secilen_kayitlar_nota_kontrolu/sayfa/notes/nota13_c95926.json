@@ -1,0 +1,52 @@
+{
+  "id": "nota13_c95926",
+  "source": {
+    "id": "aday17_b91138",
+    "track_id": "track_1155891",
+    "style": "other",
+    "artist": "artist_337939",
+    "source_path": "data/raw/jamendo/mixed/1155891.low.flac",
+    "source_split": "train",
+    "clean_start_seconds": "67.9415873015873",
+    "start_token": "1463",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\tur_basina_2\\sayfa\\audio\\aday17_b91138.wav",
+    "excerpt_sha256": "b91138b934381b32168067d069e2e57bfb279ac3bffb336d3c0b904f00152a31",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\tur_basina_2"
+  },
+  "style": "other",
+  "track_id": "track_1155891",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "c95926a80dbb09e892d2b893cbaaa302f566f4b0a9ad11796b39b8158a8fd7db",
+  "notes": 1,
+  "coverage": 0.008513881851054585,
+  "events": [
+    {
+      "start": 6.878912,
+      "end": 7.006621,
+      "midi": 72,
+      "note": "C5",
+      "voicing_probability": 0.9029857667188387,
+      "clean_source_start": 74.8204993015873,
+      "clean_source_end": 74.9482083015873,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 6.878912,
+      "label": "unknown"
+    },
+    {
+      "start": 7.006621,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

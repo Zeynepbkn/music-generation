@@ -1,0 +1,202 @@
+{
+  "ambient_01": {
+    "track_id": "track_1081690",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "ambient_02": {
+    "track_id": "track_1093426",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "ambient_03": {
+    "track_id": "track_0116600",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "ambient_04": {
+    "track_id": "track_1044811",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "chillout_01": {
+    "track_id": "track_1326630",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "chillout_02": {
+    "track_id": "track_1320946",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "chillout_03": {
+    "track_id": "track_1254633",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "chillout_04": {
+    "track_id": "track_1326651",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "classical_01": {
+    "track_id": "track_1396500",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "classical_02": {
+    "track_id": "track_1027959",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "classical_03": {
+    "track_id": "track_1162943",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "classical_04": {
+    "track_id": "track_1287604",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "easylistening_01": {
+    "track_id": "track_1046763",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "easylistening_02": {
+    "track_id": "track_1217717",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "easylistening_03": {
+    "track_id": "track_0319217",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "easylistening_04": {
+    "track_id": "track_1079635",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "electronic_01": {
+    "track_id": "track_1211802",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "electronic_02": {
+    "track_id": "track_0029869",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "electronic_03": {
+    "track_id": "track_1176652",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "electronic_04": {
+    "track_id": "track_0029870",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "jazz_01": {
+    "track_id": "track_1206775",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "jazz_02": {
+    "track_id": "track_0021502",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "jazz_03": {
+    "track_id": "track_1227376",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "jazz_04": {
+    "track_id": "track_1083515",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "lofi_01": {
+    "track_id": "lofi_8ba2a2ca5f",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "lofi_02": {
+    "track_id": "lofi_fc0df2a34f",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "lofi_03": {
+    "track_id": "lofi_e8702e1c2b",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "lofi_04": {
+    "track_id": "lofi_5083b7830e",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "newage_01": {
+    "track_id": "track_1089302",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "newage_02": {
+    "track_id": "track_1089301",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "newage_03": {
+    "track_id": "track_0250378",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "newage_04": {
+    "track_id": "track_1048090",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "other_01": {
+    "track_id": "track_0604698",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "other_02": {
+    "track_id": "track_0347653",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "other_03": {
+    "track_id": "track_0604699",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "other_04": {
+    "track_id": "track_1370658",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "soundtrack_01": {
+    "track_id": "track_1044816",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "soundtrack_02": {
+    "track_id": "track_1044818",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "soundtrack_03": {
+    "track_id": "track_1044813",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "soundtrack_04": {
+    "track_id": "track_0756960",
+    "A": "vocos",
+    "B": "griffinlim"
+  }
+}

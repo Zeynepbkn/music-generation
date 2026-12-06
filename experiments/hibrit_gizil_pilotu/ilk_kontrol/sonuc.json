@@ -1,0 +1,30 @@
+{
+  "clips": 40,
+  "PQ_gercek": 7.7197875,
+  "PQ_yeniden": 7.7808425,
+  "mel_l1_db": 2.8202249999999998,
+  "frames_per_second": 25.0,
+  "latent_channels": 64,
+  "latent_mean": -0.040179651230573654,
+  "latent_std": 0.9597555994987488,
+  "latent_channel_std_min_max": [
+    0.6197701692581177,
+    1.0550789833068848
+  ],
+  "encode_x_realtime": 42.37891271886217,
+  "decode_x_realtime": 46.28696015176797,
+  "PQ_fark": 0.061055000000000526,
+  "passes": true,
+  "per_style_PQ_fark": {
+    "ambient": -0.0490750000000002,
+    "chillout": 0.07857500000000006,
+    "classical": 0.16579999999999973,
+    "easylistening": 0.0007500000000000284,
+    "electronic": 0.06720000000000015,
+    "jazz": 0.06482499999999991,
+    "lofi": 0.2376999999999998,
+    "newage": -0.2640500000000001,
+    "other": 0.266575,
+    "soundtrack": 0.04225000000000012
+  }
+}

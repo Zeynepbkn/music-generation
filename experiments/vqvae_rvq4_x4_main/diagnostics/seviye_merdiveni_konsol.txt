@@ -1,0 +1,28 @@
+﻿50/299
+100/299
+150/299
+200/299
+250/299
+{
+  "checkpoint": "experiments/vqvae_rvq4_x4_main/checkpoints/best.pt",
+  "step": 150000,
+  "tracks": 299,
+  "level_dropout": 0,
+  "chroma_weight": 0,
+  "levels_0-0": {
+    "l1_db": 4.838020091870158,
+    "chroma_corr": 0.5789683999652371
+  },
+  "levels_0-1": {
+    "l1_db": 3.789770611153797,
+    "chroma_corr": 0.746434754037865
+  },
+  "levels_0-2": {
+    "l1_db": 3.260951355548208,
+    "chroma_corr": 0.8045097831650483
+  },
+  "levels_0-3": {
+    "l1_db": 3.001272529263959,
+    "chroma_corr": 0.8320660021527135
+  }
+}

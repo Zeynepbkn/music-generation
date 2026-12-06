@@ -1,0 +1,41 @@
+{
+  "systems": {
+    "referans": {
+      "nota_orani": 0.8959883720930233,
+      "baslangic_hizi": 14.11213073582105,
+      "perde_entropisi": 2.5844029842939706,
+      "ton_netligi": 0.8001045590797803
+    },
+    "gercek": {
+      "nota_orani": 0.8996006577401927,
+      "baslangic_hizi": 14.40162246547499,
+      "perde_entropisi": 2.402320484516794,
+      "ton_netligi": 0.8128302175048341
+    },
+    "seslestirici": {
+      "nota_orani": 0.9434695795160911,
+      "baslangic_hizi": 15.568538280976513,
+      "perde_entropisi": 2.5741210215423043,
+      "ton_netligi": 0.8232777196715115
+    },
+    "hibrit_v2": {
+      "nota_orani": 0.933267441860465,
+      "baslangic_hizi": 16.901334103296865,
+      "perde_entropisi": 2.5073066396531187,
+      "ton_netligi": 0.821313411594341
+    },
+    "sifirdan": {
+      "nota_orani": 0.7329476744186048,
+      "baslangic_hizi": 11.221748902930576,
+      "perde_entropisi": 2.454401574705918,
+      "ton_netligi": 0.7486718289309969
+    },
+    "zincir": {
+      "nota_orani": 0.8550622504110875,
+      "baslangic_hizi": 8.621957073402747,
+      "perde_entropisi": 2.52545230679974,
+      "ton_netligi": 0.7165575523457675
+    }
+  },
+  "_kaynak": "zincir computed here; the other systems copied from asama1_seslestirici/olcumler/melodi.json"
+}

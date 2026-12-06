@@ -1,0 +1,23 @@
+tracks=20 listen=6 seconds=30 shifts=(-2, 2) tools=('librosa', 'rubberband')
+measured ambient track_1420642
+measured ambient track_1108964
+measured chillout track_1301712
+measured chillout track_0127890
+measured classical track_0751964
+measured classical track_1170597
+measured easylistening track_1137266
+measured easylistening track_1056068
+measured electronic track_1149712
+measured electronic track_1283751
+measured jazz track_0873555
+measured jazz track_1195910
+measured lofi lofi_59ef1624e6
+measured lofi lofi_f5fb60ade4
+measured newage track_0812327
+measured newage track_1115659
+measured other track_0367763
+measured other track_0187471
+measured soundtrack track_1287797
+measured soundtrack track_1414468
+rendered 30 clips through renderer + Vocos
+listening groups=12 -> experiments/transformer_style10_ton_kaydirma/on_kontrol_pm2\dinleme\sayfa

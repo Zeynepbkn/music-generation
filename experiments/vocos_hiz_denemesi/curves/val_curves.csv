@@ -1,0 +1,3 @@
+run,step,val_mel_l1_db,val_stft_distance
+vocos_hiz_denemesi,300,6.481,1.3967
+vocos_hiz_denemesi,600,5.488,1.2709

@@ -1,0 +1,2 @@
+sifirdan_uret: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt step 100000, cfg 3.0 T 1.0 top_k 250, 20 groups
+sifirdan_uret: 20 clips (20 new) -> kesitler\dinleme\sifirdan

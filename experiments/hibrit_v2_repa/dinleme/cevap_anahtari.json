@@ -1,0 +1,562 @@
+{
+  "v2grup01_W": {
+    "condition": "hibrit_v2",
+    "group": "g06",
+    "track_id": "track_1221303",
+    "style": "classical",
+    "seed": 106
+  },
+  "v2grup01_X": {
+    "condition": "gercek",
+    "group": "g06",
+    "track_id": "track_1221303",
+    "style": "classical",
+    "seed": 106
+  },
+  "v2grup01_Y": {
+    "condition": "hibrit_v1",
+    "group": "g06",
+    "track_id": "track_1221303",
+    "style": "classical",
+    "seed": 106
+  },
+  "v2grup01_Z": {
+    "condition": "sifirdan",
+    "group": "g06",
+    "track_id": "track_1221303",
+    "style": "classical",
+    "seed": 106
+  },
+  "v2grup02_W": {
+    "condition": "hibrit_v1",
+    "group": "g02",
+    "track_id": "track_1135858",
+    "style": "ambient",
+    "seed": 102
+  },
+  "v2grup02_X": {
+    "condition": "hibrit_v2",
+    "group": "g02",
+    "track_id": "track_1135858",
+    "style": "ambient",
+    "seed": 102
+  },
+  "v2grup02_Y": {
+    "condition": "sifirdan",
+    "group": "g02",
+    "track_id": "track_1135858",
+    "style": "ambient",
+    "seed": 102
+  },
+  "v2grup02_Z": {
+    "condition": "gercek",
+    "group": "g02",
+    "track_id": "track_1135858",
+    "style": "ambient",
+    "seed": 102
+  },
+  "v2grup03_W": {
+    "condition": "hibrit_v2",
+    "group": "g09",
+    "track_id": "track_1211802",
+    "style": "electronic",
+    "seed": 109
+  },
+  "v2grup03_X": {
+    "condition": "gercek",
+    "group": "g09",
+    "track_id": "track_1211802",
+    "style": "electronic",
+    "seed": 109
+  },
+  "v2grup03_Y": {
+    "condition": "sifirdan",
+    "group": "g09",
+    "track_id": "track_1211802",
+    "style": "electronic",
+    "seed": 109
+  },
+  "v2grup03_Z": {
+    "condition": "hibrit_v1",
+    "group": "g09",
+    "track_id": "track_1211802",
+    "style": "electronic",
+    "seed": 109
+  },
+  "v2grup04_W": {
+    "condition": "sifirdan",
+    "group": "g19",
+    "track_id": "track_0481709",
+    "style": "soundtrack",
+    "seed": 119
+  },
+  "v2grup04_X": {
+    "condition": "hibrit_v1",
+    "group": "g19",
+    "track_id": "track_0481709",
+    "style": "soundtrack",
+    "seed": 119
+  },
+  "v2grup04_Y": {
+    "condition": "hibrit_v2",
+    "group": "g19",
+    "track_id": "track_0481709",
+    "style": "soundtrack",
+    "seed": 119
+  },
+  "v2grup04_Z": {
+    "condition": "gercek",
+    "group": "g19",
+    "track_id": "track_0481709",
+    "style": "soundtrack",
+    "seed": 119
+  },
+  "v2grup05_W": {
+    "condition": "hibrit_v2",
+    "group": "g18",
+    "track_id": "track_0604698",
+    "style": "other",
+    "seed": 118
+  },
+  "v2grup05_X": {
+    "condition": "hibrit_v1",
+    "group": "g18",
+    "track_id": "track_0604698",
+    "style": "other",
+    "seed": 118
+  },
+  "v2grup05_Y": {
+    "condition": "sifirdan",
+    "group": "g18",
+    "track_id": "track_0604698",
+    "style": "other",
+    "seed": 118
+  },
+  "v2grup05_Z": {
+    "condition": "gercek",
+    "group": "g18",
+    "track_id": "track_0604698",
+    "style": "other",
+    "seed": 118
+  },
+  "v2grup06_W": {
+    "condition": "sifirdan",
+    "group": "g07",
+    "track_id": "track_0450044",
+    "style": "easylistening",
+    "seed": 107
+  },
+  "v2grup06_X": {
+    "condition": "hibrit_v2",
+    "group": "g07",
+    "track_id": "track_0450044",
+    "style": "easylistening",
+    "seed": 107
+  },
+  "v2grup06_Y": {
+    "condition": "hibrit_v1",
+    "group": "g07",
+    "track_id": "track_0450044",
+    "style": "easylistening",
+    "seed": 107
+  },
+  "v2grup06_Z": {
+    "condition": "gercek",
+    "group": "g07",
+    "track_id": "track_0450044",
+    "style": "easylistening",
+    "seed": 107
+  },
+  "v2grup07_W": {
+    "condition": "sifirdan",
+    "group": "g04",
+    "track_id": "track_1323016",
+    "style": "chillout",
+    "seed": 104
+  },
+  "v2grup07_X": {
+    "condition": "gercek",
+    "group": "g04",
+    "track_id": "track_1323016",
+    "style": "chillout",
+    "seed": 104
+  },
+  "v2grup07_Y": {
+    "condition": "hibrit_v2",
+    "group": "g04",
+    "track_id": "track_1323016",
+    "style": "chillout",
+    "seed": 104
+  },
+  "v2grup07_Z": {
+    "condition": "hibrit_v1",
+    "group": "g04",
+    "track_id": "track_1323016",
+    "style": "chillout",
+    "seed": 104
+  },
+  "v2grup08_W": {
+    "condition": "sifirdan",
+    "group": "g20",
+    "track_id": "track_1044812",
+    "style": "soundtrack",
+    "seed": 120
+  },
+  "v2grup08_X": {
+    "condition": "hibrit_v1",
+    "group": "g20",
+    "track_id": "track_1044812",
+    "style": "soundtrack",
+    "seed": 120
+  },
+  "v2grup08_Y": {
+    "condition": "gercek",
+    "group": "g20",
+    "track_id": "track_1044812",
+    "style": "soundtrack",
+    "seed": 120
+  },
+  "v2grup08_Z": {
+    "condition": "hibrit_v2",
+    "group": "g20",
+    "track_id": "track_1044812",
+    "style": "soundtrack",
+    "seed": 120
+  },
+  "v2grup09_W": {
+    "condition": "hibrit_v1",
+    "group": "g13",
+    "track_id": "lofi_7b9e19650d",
+    "style": "lofi",
+    "seed": 113
+  },
+  "v2grup09_X": {
+    "condition": "gercek",
+    "group": "g13",
+    "track_id": "lofi_7b9e19650d",
+    "style": "lofi",
+    "seed": 113
+  },
+  "v2grup09_Y": {
+    "condition": "sifirdan",
+    "group": "g13",
+    "track_id": "lofi_7b9e19650d",
+    "style": "lofi",
+    "seed": 113
+  },
+  "v2grup09_Z": {
+    "condition": "hibrit_v2",
+    "group": "g13",
+    "track_id": "lofi_7b9e19650d",
+    "style": "lofi",
+    "seed": 113
+  },
+  "v2grup10_W": {
+    "condition": "gercek",
+    "group": "g10",
+    "track_id": "track_0029863",
+    "style": "electronic",
+    "seed": 110
+  },
+  "v2grup10_X": {
+    "condition": "sifirdan",
+    "group": "g10",
+    "track_id": "track_0029863",
+    "style": "electronic",
+    "seed": 110
+  },
+  "v2grup10_Y": {
+    "condition": "hibrit_v2",
+    "group": "g10",
+    "track_id": "track_0029863",
+    "style": "electronic",
+    "seed": 110
+  },
+  "v2grup10_Z": {
+    "condition": "hibrit_v1",
+    "group": "g10",
+    "track_id": "track_0029863",
+    "style": "electronic",
+    "seed": 110
+  },
+  "v2grup11_W": {
+    "condition": "sifirdan",
+    "group": "g11",
+    "track_id": "track_0118776",
+    "style": "jazz",
+    "seed": 111
+  },
+  "v2grup11_X": {
+    "condition": "gercek",
+    "group": "g11",
+    "track_id": "track_0118776",
+    "style": "jazz",
+    "seed": 111
+  },
+  "v2grup11_Y": {
+    "condition": "hibrit_v2",
+    "group": "g11",
+    "track_id": "track_0118776",
+    "style": "jazz",
+    "seed": 111
+  },
+  "v2grup11_Z": {
+    "condition": "hibrit_v1",
+    "group": "g11",
+    "track_id": "track_0118776",
+    "style": "jazz",
+    "seed": 111
+  },
+  "v2grup12_W": {
+    "condition": "hibrit_v2",
+    "group": "g17",
+    "track_id": "track_0347653",
+    "style": "other",
+    "seed": 117
+  },
+  "v2grup12_X": {
+    "condition": "sifirdan",
+    "group": "g17",
+    "track_id": "track_0347653",
+    "style": "other",
+    "seed": 117
+  },
+  "v2grup12_Y": {
+    "condition": "hibrit_v1",
+    "group": "g17",
+    "track_id": "track_0347653",
+    "style": "other",
+    "seed": 117
+  },
+  "v2grup12_Z": {
+    "condition": "gercek",
+    "group": "g17",
+    "track_id": "track_0347653",
+    "style": "other",
+    "seed": 117
+  },
+  "v2grup13_W": {
+    "condition": "gercek",
+    "group": "g12",
+    "track_id": "track_0661754",
+    "style": "jazz",
+    "seed": 112
+  },
+  "v2grup13_X": {
+    "condition": "sifirdan",
+    "group": "g12",
+    "track_id": "track_0661754",
+    "style": "jazz",
+    "seed": 112
+  },
+  "v2grup13_Y": {
+    "condition": "hibrit_v1",
+    "group": "g12",
+    "track_id": "track_0661754",
+    "style": "jazz",
+    "seed": 112
+  },
+  "v2grup13_Z": {
+    "condition": "hibrit_v2",
+    "group": "g12",
+    "track_id": "track_0661754",
+    "style": "jazz",
+    "seed": 112
+  },
+  "v2grup14_W": {
+    "condition": "hibrit_v2",
+    "group": "g16",
+    "track_id": "track_1089299",
+    "style": "newage",
+    "seed": 116
+  },
+  "v2grup14_X": {
+    "condition": "gercek",
+    "group": "g16",
+    "track_id": "track_1089299",
+    "style": "newage",
+    "seed": 116
+  },
+  "v2grup14_Y": {
+    "condition": "sifirdan",
+    "group": "g16",
+    "track_id": "track_1089299",
+    "style": "newage",
+    "seed": 116
+  },
+  "v2grup14_Z": {
+    "condition": "hibrit_v1",
+    "group": "g16",
+    "track_id": "track_1089299",
+    "style": "newage",
+    "seed": 116
+  },
+  "v2grup15_W": {
+    "condition": "hibrit_v1",
+    "group": "g14",
+    "track_id": "lofi_d137111a7e",
+    "style": "lofi",
+    "seed": 114
+  },
+  "v2grup15_X": {
+    "condition": "gercek",
+    "group": "g14",
+    "track_id": "lofi_d137111a7e",
+    "style": "lofi",
+    "seed": 114
+  },
+  "v2grup15_Y": {
+    "condition": "hibrit_v2",
+    "group": "g14",
+    "track_id": "lofi_d137111a7e",
+    "style": "lofi",
+    "seed": 114
+  },
+  "v2grup15_Z": {
+    "condition": "sifirdan",
+    "group": "g14",
+    "track_id": "lofi_d137111a7e",
+    "style": "lofi",
+    "seed": 114
+  },
+  "v2grup16_W": {
+    "condition": "gercek",
+    "group": "g05",
+    "track_id": "track_1172478",
+    "style": "classical",
+    "seed": 105
+  },
+  "v2grup16_X": {
+    "condition": "hibrit_v2",
+    "group": "g05",
+    "track_id": "track_1172478",
+    "style": "classical",
+    "seed": 105
+  },
+  "v2grup16_Y": {
+    "condition": "hibrit_v1",
+    "group": "g05",
+    "track_id": "track_1172478",
+    "style": "classical",
+    "seed": 105
+  },
+  "v2grup16_Z": {
+    "condition": "sifirdan",
+    "group": "g05",
+    "track_id": "track_1172478",
+    "style": "classical",
+    "seed": 105
+  },
+  "v2grup17_W": {
+    "condition": "gercek",
+    "group": "g01",
+    "track_id": "track_1081683",
+    "style": "ambient",
+    "seed": 101
+  },
+  "v2grup17_X": {
+    "condition": "hibrit_v2",
+    "group": "g01",
+    "track_id": "track_1081683",
+    "style": "ambient",
+    "seed": 101
+  },
+  "v2grup17_Y": {
+    "condition": "hibrit_v1",
+    "group": "g01",
+    "track_id": "track_1081683",
+    "style": "ambient",
+    "seed": 101
+  },
+  "v2grup17_Z": {
+    "condition": "sifirdan",
+    "group": "g01",
+    "track_id": "track_1081683",
+    "style": "ambient",
+    "seed": 101
+  },
+  "v2grup18_W": {
+    "condition": "gercek",
+    "group": "g15",
+    "track_id": "track_0725228",
+    "style": "newage",
+    "seed": 115
+  },
+  "v2grup18_X": {
+    "condition": "hibrit_v2",
+    "group": "g15",
+    "track_id": "track_0725228",
+    "style": "newage",
+    "seed": 115
+  },
+  "v2grup18_Y": {
+    "condition": "hibrit_v1",
+    "group": "g15",
+    "track_id": "track_0725228",
+    "style": "newage",
+    "seed": 115
+  },
+  "v2grup18_Z": {
+    "condition": "sifirdan",
+    "group": "g15",
+    "track_id": "track_0725228",
+    "style": "newage",
+    "seed": 115
+  },
+  "v2grup19_W": {
+    "condition": "hibrit_v1",
+    "group": "g03",
+    "track_id": "track_1320945",
+    "style": "chillout",
+    "seed": 103
+  },
+  "v2grup19_X": {
+    "condition": "hibrit_v2",
+    "group": "g03",
+    "track_id": "track_1320945",
+    "style": "chillout",
+    "seed": 103
+  },
+  "v2grup19_Y": {
+    "condition": "sifirdan",
+    "group": "g03",
+    "track_id": "track_1320945",
+    "style": "chillout",
+    "seed": 103
+  },
+  "v2grup19_Z": {
+    "condition": "gercek",
+    "group": "g03",
+    "track_id": "track_1320945",
+    "style": "chillout",
+    "seed": 103
+  },
+  "v2grup20_W": {
+    "condition": "gercek",
+    "group": "g08",
+    "track_id": "track_1044821",
+    "style": "easylistening",
+    "seed": 108
+  },
+  "v2grup20_X": {
+    "condition": "sifirdan",
+    "group": "g08",
+    "track_id": "track_1044821",
+    "style": "easylistening",
+    "seed": 108
+  },
+  "v2grup20_Y": {
+    "condition": "hibrit_v2",
+    "group": "g08",
+    "track_id": "track_1044821",
+    "style": "easylistening",
+    "seed": 108
+  },
+  "v2grup20_Z": {
+    "condition": "hibrit_v1",
+    "group": "g08",
+    "track_id": "track_1044821",
+    "style": "easylistening",
+    "seed": 108
+  }
+}

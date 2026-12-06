@@ -1,0 +1,59 @@
+base config: experiments/transformer_style10_ton_kaydirma\config.yaml
+[I 2026-11-19 07:06:37,539] A new study created in RDB with name: boyut_taramasi
+[I 2026-11-19 08:13:28,016] Trial 0 finished with value: 5.3031 and parameters: {'dim': 512, 'layers': 12, 'dropout': 0.1, 'lr': 0.0003}. Best is trial 0 with value: 5.3031.
+[I 2026-11-19 09:28:46,698] Trial 1 finished with value: 5.2144 and parameters: {'dim': 512, 'layers': 16, 'dropout': 0.0, 'lr': 0.0002}. Best is trial 1 with value: 5.2144.
+[I 2026-11-19 10:30:49,107] Trial 2 finished with value: 5.6171 and parameters: {'dim': 768, 'layers': 6, 'dropout': 0.3, 'lr': 0.0005}. Best is trial 1 with value: 5.2144.
+[I 2026-11-19 12:25:22,188] Trial 3 finished with value: 5.3827 and parameters: {'dim': 768, 'layers': 12, 'dropout': 0.2, 'lr': 0.0002}. Best is trial 1 with value: 5.2144.
+[I 2026-11-19 13:09:09,039] Trial 4 finished with value: 5.2044 and parameters: {'dim': 640, 'layers': 6, 'dropout': 0.0, 'lr': 0.0003}. Best is trial 4 with value: 5.2044.
+[W 2026-11-19 13:25:39,765] Trial 5 failed with parameters: {'dim': 640, 'layers': 12, 'dropout': 0.0, 'lr': 0.0003} because of the following error: RuntimeError('deneme_005 failed with exit code 1').
+Traceback (most recent call last):
+  File "C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\optuna\study\_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\zeyne\Desktop\music_creating_model_project\src\train\optuna_transformer.py", line 119, in objective
+    raise RuntimeError(f"{name} failed with exit code {proc.returncode}")
+RuntimeError: deneme_005 failed with exit code 1
+[W 2026-11-19 13:25:39,766] Trial 5 failed with value None.
+[I 2026-11-19 14:06:56,747] Trial 6 pruned. 
+[I 2026-11-19 14:50:58,842] Trial 7 finished with value: 5.1909 and parameters: {'dim': 640, 'layers': 6, 'dropout': 0.0, 'lr': 0.0003}. Best is trial 7 with value: 5.1909.
+[I 2026-11-19 15:01:14,483] Trial 8 pruned. 
+[I 2026-11-19 16:12:17,278] Trial 9 finished with value: 5.0587 and parameters: {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0003}. Best is trial 9 with value: 5.0587.
+[I 2026-11-19 17:32:20,394] Trial 10 finished with value: 5.1521 and parameters: {'dim': 768, 'layers': 8, 'dropout': 0.1, 'lr': 0.0003}. Best is trial 9 with value: 5.0587.
+[W 2026-11-19 18:03:06,791] Trial 11 failed with parameters: {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0005} because of the following error: RuntimeError('deneme_011 failed with exit code 1').
+Traceback (most recent call last):
+  File "C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\optuna\study\_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\zeyne\Desktop\music_creating_model_project\src\train\optuna_transformer.py", line 119, in objective
+    raise RuntimeError(f"{name} failed with exit code {proc.returncode}")
+RuntimeError: deneme_011 failed with exit code 1
+[W 2026-11-19 18:03:06,811] Trial 11 failed with value None.
+[W 2026-11-19 18:13:22,358] Trial 12 failed with parameters: {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0003} because of the following error: RuntimeError('deneme_012 failed with exit code 1').
+Traceback (most recent call last):
+  File "C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\optuna\study\_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\zeyne\Desktop\music_creating_model_project\src\train\optuna_transformer.py", line 119, in objective
+    raise RuntimeError(f"{name} failed with exit code {proc.returncode}")
+RuntimeError: deneme_012 failed with exit code 1
+[W 2026-11-19 18:13:22,359] Trial 12 failed with value None.
+[W 2026-11-19 18:28:23,026] Trial 13 failed with parameters: {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0005} because of the following error: RuntimeError('deneme_013 failed with exit code 1').
+Traceback (most recent call last):
+  File "C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\optuna\study\_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\zeyne\Desktop\music_creating_model_project\src\train\optuna_transformer.py", line 119, in objective
+    raise RuntimeError(f"{name} failed with exit code {proc.returncode}")
+RuntimeError: deneme_013 failed with exit code 1
+[W 2026-11-19 18:28:23,027] Trial 13 failed with value None.
+[I 2026-11-19 19:43:42,119] Trial 14 finished with value: 5.1636 and parameters: {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0002}. Best is trial 9 with value: 5.0587.
+[I 2026-11-19 20:55:00,681] Trial 15 finished with value: 5.0562 and parameters: {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0003}. Best is trial 15 with value: 5.0562.
+[I 2026-11-19 22:06:18,832] Trial 16 finished with value: 5.0554 and parameters: {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0003}. Best is trial 16 with value: 5.0554.
+[I 2026-11-19 22:28:05,009] Trial 17 pruned. 
+[I 2026-11-19 22:48:36,108] Trial 18 pruned. 
+[I 2026-11-19 23:00:06,832] Trial 19 pruned. 
+trial 16: 5.0554 {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0003} 65.0M
+trial 15: 5.0562 {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0003} 65.0M
+trial 9: 5.0587 {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0003} 65.0M
+trial 10: 5.1521 {'dim': 768, 'layers': 8, 'dropout': 0.1, 'lr': 0.0003} 65.0M
+trial 14: 5.1636 {'dim': 768, 'layers': 8, 'dropout': 0.0, 'lr': 0.0002} 65.0M

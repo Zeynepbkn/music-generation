@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nota çıkarımı karşılaştırması</title>
+<style>
+body { max-width: 820px; margin: auto; padding: 24px; font: 17px/1.5 system-ui; color: #20272a; background: #f6f7f4 }
+header { position: sticky; top: 0; background: #f6f7f4; padding: 10px 0; border-bottom: 1px solid #ccc }
+h1 { font-size: 25px; margin: 0 } h2 { font-size: 20px }
+section { background: white; padding: 18px; border: 1px solid #ddd; margin: 20px 0; border-radius: 10px }
+audio { display: block; width: 100%; margin-bottom: 10px }
+fieldset { border: 0; margin: 12px 0; padding: 0 } label { display: inline-block; margin-right: 15px }
+</style>
+<header><h1>Nota çıkarımı karşılaştırması</h1><span id="status"></span></header>
+<p>Orijinali dinle, sonra A ve B’de nota hareketini karşılaştır. İki çıkarım da aynı basit tınıyla çalınıyor.
+Çıktılar birden fazla enstrümanın notalarını içerebilir. Yöntemlerin sırası gruplar arasında değişebilir.</p>
+<main id="list"></main>
+<script>
+const items = [{"id": "grup01", "style": "Ambient", "original": "audio/grup01_orijinal.wav", "outputs": [{"letter": "A", "file": "audio/grup01_A.wav"}, {"letter": "B", "file": "audio/grup01_B.wav"}]}, {"id": "grup02", "style": "Chillout", "original": "audio/grup02_orijinal.wav", "outputs": [{"letter": "A", "file": "audio/grup02_A.wav"}, {"letter": "B", "file": "audio/grup02_B.wav"}]}, {"id": "grup03", "style": "Klasik", "original": "audio/grup03_orijinal.wav", "outputs": [{"letter": "A", "file": "audio/grup03_A.wav"}, {"letter": "B", "file": "audio/grup03_B.wav"}]}, {"id": "grup04", "style": "Hafif müzik", "original": "audio/grup04_orijinal.wav", "outputs": [{"letter": "A", "file": "audio/grup04_A.wav"}, {"letter": "B", "file": "audio/grup04_B.wav"}]}, {"id": "grup05", "style": "Elektronik", "original": "audio/grup05_orijinal.wav", "outputs": [{"letter": "A", "file": "audio/grup05_A.wav"}, {"letter": "B", "file": "audio/grup05_B.wav"}]}, {"id": "grup06", "style": "Caz", "original": "audio/grup06_orijinal.wav", "outputs": [{"letter": "A", "file": "audio/grup06_A.wav"}, {"letter": "B", "file": "audio/grup06_B.wav"}]}, {"id": "grup07", "style": "Lo-fi", "original": "audio/grup07_orijinal.wav", "outputs": [{"letter": "A", "file": "audio/grup07_A.wav"}, {"letter": "B", "file": "audio/grup07_B.wav"}]}, {"id": "grup08", "style": "Diğer", "original": "audio/grup08_orijinal.wav", "outputs": [{"letter": "A", "file": "audio/grup08_A.wav"}, {"letter": "B", "file": "audio/grup08_B.wav"}]}];
+const key = 'yourmt3-comparison-v1';
+const questions = [['melodi', 'Ana melodiyi hangisi daha iyi takip ediyor?'],
+                   ['zamanlama', 'Notalar hangisinde daha doğru zamanda geliyor?'],
+                   ['eslik', 'Hangisinde fazladan eşlik notaları daha az?']];
+const choices = [['A', 'A'], ['B', 'B'], ['esit', 'Benzer'], ['ikisi_de_zayif', 'İkisi de zayıf'], ['emin_degilim', 'Emin değilim']];
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch (_) {}
+let timer;
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const status = document.getElementById('status');
+    const rows = items.flatMap(it => questions.map(([q]) => `${it.id}_${q},${saved[it.id + '_' + q] || ''}`));
+    try {
+      const response = await fetch('kaydet', {method: 'POST', body: 'id,choice\n' + rows.join('\n') + '\n'});
+      if (!response.ok) throw new Error('save');
+      status.textContent = `${rows.filter(row => !row.endsWith(',')).length}/${rows.length} yanıt kaydedildi`;
+    } catch (_) { status.textContent = 'Sunucuya kaydedilemedi'; }
+  }, 250);
+}
+const list = document.getElementById('list');
+for (const it of items) {
+  const box = document.createElement('section');
+  const title = document.createElement('h2'); title.textContent = it.style; box.append(title);
+  for (const [name, path] of [['Orijinal', it.original], ...it.outputs.map(x => [x.letter, x.file])]) {
+    const label = document.createElement('div'); label.textContent = name;
+    const player = document.createElement('audio'); player.controls = true; player.preload = 'none'; player.src = path;
+    player.addEventListener('play', () => document.querySelectorAll('audio').forEach(a => { if (a !== player) a.pause(); }));
+    box.append(label, player);
+  }
+  for (const [id, title] of questions) {
+    const name = it.id + '_' + id;
+    const field = document.createElement('fieldset'); const legend = document.createElement('legend');
+    legend.textContent = title; field.append(legend);
+    for (const [value, text] of choices) {
+      const label = document.createElement('label'), input = document.createElement('input');
+      input.type = 'radio'; input.name = name; input.checked = saved[name] === value;
+      input.addEventListener('change', () => { saved[name] = value; save(); });
+      label.append(input, ' ' + text); field.append(label);
+    }
+    box.append(field);
+  }
+  list.append(box);
+}
+save();
+</script></html>

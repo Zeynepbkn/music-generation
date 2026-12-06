@@ -1,0 +1,12 @@
+[theme]
+base = "dark"
+primaryColor = "#ff61d8"
+backgroundColor = "#05040c"
+secondaryBackgroundColor = "#120d2e"
+textColor = "#ece9ff"
+
+[server]
+maxMessageSize = 400
+
+[client]
+toolbarMode = "minimal"

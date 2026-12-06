@@ -1,0 +1,722 @@
+{
+  "grup01_X": {
+    "version": "eski",
+    "clip": "jazz_04",
+    "track_id": "track_0179680",
+    "style": "jazz"
+  },
+  "grup01_Y": {
+    "version": "gercek",
+    "clip": "jazz_04",
+    "track_id": "track_0179680",
+    "style": "jazz"
+  },
+  "grup01_Z": {
+    "version": "yeni",
+    "clip": "jazz_04",
+    "track_id": "track_0179680",
+    "style": "jazz"
+  },
+  "grup02_X": {
+    "version": "yeni",
+    "clip": "ambient_03",
+    "track_id": "track_0116622",
+    "style": "ambient"
+  },
+  "grup02_Y": {
+    "version": "gercek",
+    "clip": "ambient_03",
+    "track_id": "track_0116622",
+    "style": "ambient"
+  },
+  "grup02_Z": {
+    "version": "eski",
+    "clip": "ambient_03",
+    "track_id": "track_0116622",
+    "style": "ambient"
+  },
+  "grup03_X": {
+    "version": "eski",
+    "clip": "classical_04",
+    "track_id": "track_1396500",
+    "style": "classical"
+  },
+  "grup03_Y": {
+    "version": "gercek",
+    "clip": "classical_04",
+    "track_id": "track_1396500",
+    "style": "classical"
+  },
+  "grup03_Z": {
+    "version": "yeni",
+    "clip": "classical_04",
+    "track_id": "track_1396500",
+    "style": "classical"
+  },
+  "grup04_X": {
+    "version": "gercek",
+    "clip": "ambient_02",
+    "track_id": "track_1212593",
+    "style": "ambient"
+  },
+  "grup04_Y": {
+    "version": "yeni",
+    "clip": "ambient_02",
+    "track_id": "track_1212593",
+    "style": "ambient"
+  },
+  "grup04_Z": {
+    "version": "eski",
+    "clip": "ambient_02",
+    "track_id": "track_1212593",
+    "style": "ambient"
+  },
+  "grup05_X": {
+    "version": "yeni",
+    "clip": "soundtrack_02",
+    "track_id": "track_1203194",
+    "style": "soundtrack"
+  },
+  "grup05_Y": {
+    "version": "eski",
+    "clip": "soundtrack_02",
+    "track_id": "track_1203194",
+    "style": "soundtrack"
+  },
+  "grup05_Z": {
+    "version": "gercek",
+    "clip": "soundtrack_02",
+    "track_id": "track_1203194",
+    "style": "soundtrack"
+  },
+  "grup06_X": {
+    "version": "eski",
+    "clip": "other_01",
+    "track_id": "track_0347653",
+    "style": "other"
+  },
+  "grup06_Y": {
+    "version": "gercek",
+    "clip": "other_01",
+    "track_id": "track_0347653",
+    "style": "other"
+  },
+  "grup06_Z": {
+    "version": "yeni",
+    "clip": "other_01",
+    "track_id": "track_0347653",
+    "style": "other"
+  },
+  "grup07_X": {
+    "version": "yeni",
+    "clip": "chillout_02",
+    "track_id": "track_1303064",
+    "style": "chillout"
+  },
+  "grup07_Y": {
+    "version": "eski",
+    "clip": "chillout_02",
+    "track_id": "track_1303064",
+    "style": "chillout"
+  },
+  "grup07_Z": {
+    "version": "gercek",
+    "clip": "chillout_02",
+    "track_id": "track_1303064",
+    "style": "chillout"
+  },
+  "grup08_X": {
+    "version": "yeni",
+    "clip": "classical_02",
+    "track_id": "track_1221303",
+    "style": "classical"
+  },
+  "grup08_Y": {
+    "version": "eski",
+    "clip": "classical_02",
+    "track_id": "track_1221303",
+    "style": "classical"
+  },
+  "grup08_Z": {
+    "version": "gercek",
+    "clip": "classical_02",
+    "track_id": "track_1221303",
+    "style": "classical"
+  },
+  "grup09_X": {
+    "version": "gercek",
+    "clip": "electronic_02",
+    "track_id": "track_1211802",
+    "style": "electronic"
+  },
+  "grup09_Y": {
+    "version": "eski",
+    "clip": "electronic_02",
+    "track_id": "track_1211802",
+    "style": "electronic"
+  },
+  "grup09_Z": {
+    "version": "yeni",
+    "clip": "electronic_02",
+    "track_id": "track_1211802",
+    "style": "electronic"
+  },
+  "grup10_X": {
+    "version": "eski",
+    "clip": "newage_02",
+    "track_id": "track_1089300",
+    "style": "newage"
+  },
+  "grup10_Y": {
+    "version": "gercek",
+    "clip": "newage_02",
+    "track_id": "track_1089300",
+    "style": "newage"
+  },
+  "grup10_Z": {
+    "version": "yeni",
+    "clip": "newage_02",
+    "track_id": "track_1089300",
+    "style": "newage"
+  },
+  "grup11_X": {
+    "version": "gercek",
+    "clip": "other_03",
+    "track_id": "track_0347557",
+    "style": "other"
+  },
+  "grup11_Y": {
+    "version": "yeni",
+    "clip": "other_03",
+    "track_id": "track_0347557",
+    "style": "other"
+  },
+  "grup11_Z": {
+    "version": "eski",
+    "clip": "other_03",
+    "track_id": "track_0347557",
+    "style": "other"
+  },
+  "grup12_X": {
+    "version": "gercek",
+    "clip": "jazz_01",
+    "track_id": "track_1227373",
+    "style": "jazz"
+  },
+  "grup12_Y": {
+    "version": "eski",
+    "clip": "jazz_01",
+    "track_id": "track_1227373",
+    "style": "jazz"
+  },
+  "grup12_Z": {
+    "version": "yeni",
+    "clip": "jazz_01",
+    "track_id": "track_1227373",
+    "style": "jazz"
+  },
+  "grup13_X": {
+    "version": "gercek",
+    "clip": "soundtrack_03",
+    "track_id": "track_1044817",
+    "style": "soundtrack"
+  },
+  "grup13_Y": {
+    "version": "eski",
+    "clip": "soundtrack_03",
+    "track_id": "track_1044817",
+    "style": "soundtrack"
+  },
+  "grup13_Z": {
+    "version": "yeni",
+    "clip": "soundtrack_03",
+    "track_id": "track_1044817",
+    "style": "soundtrack"
+  },
+  "grup14_X": {
+    "version": "eski",
+    "clip": "jazz_02",
+    "track_id": "track_1083509",
+    "style": "jazz"
+  },
+  "grup14_Y": {
+    "version": "gercek",
+    "clip": "jazz_02",
+    "track_id": "track_1083509",
+    "style": "jazz"
+  },
+  "grup14_Z": {
+    "version": "yeni",
+    "clip": "jazz_02",
+    "track_id": "track_1083509",
+    "style": "jazz"
+  },
+  "grup15_X": {
+    "version": "yeni",
+    "clip": "lofi_04",
+    "track_id": "lofi_f8ba45e30a",
+    "style": "lofi"
+  },
+  "grup15_Y": {
+    "version": "gercek",
+    "clip": "lofi_04",
+    "track_id": "lofi_f8ba45e30a",
+    "style": "lofi"
+  },
+  "grup15_Z": {
+    "version": "eski",
+    "clip": "lofi_04",
+    "track_id": "lofi_f8ba45e30a",
+    "style": "lofi"
+  },
+  "grup16_X": {
+    "version": "gercek",
+    "clip": "jazz_03",
+    "track_id": "track_1027606",
+    "style": "jazz"
+  },
+  "grup16_Y": {
+    "version": "eski",
+    "clip": "jazz_03",
+    "track_id": "track_1027606",
+    "style": "jazz"
+  },
+  "grup16_Z": {
+    "version": "yeni",
+    "clip": "jazz_03",
+    "track_id": "track_1027606",
+    "style": "jazz"
+  },
+  "grup17_X": {
+    "version": "yeni",
+    "clip": "classical_03",
+    "track_id": "track_0992151",
+    "style": "classical"
+  },
+  "grup17_Y": {
+    "version": "gercek",
+    "clip": "classical_03",
+    "track_id": "track_0992151",
+    "style": "classical"
+  },
+  "grup17_Z": {
+    "version": "eski",
+    "clip": "classical_03",
+    "track_id": "track_0992151",
+    "style": "classical"
+  },
+  "grup18_X": {
+    "version": "gercek",
+    "clip": "other_02",
+    "track_id": "track_0604698",
+    "style": "other"
+  },
+  "grup18_Y": {
+    "version": "yeni",
+    "clip": "other_02",
+    "track_id": "track_0604698",
+    "style": "other"
+  },
+  "grup18_Z": {
+    "version": "eski",
+    "clip": "other_02",
+    "track_id": "track_0604698",
+    "style": "other"
+  },
+  "grup19_X": {
+    "version": "yeni",
+    "clip": "electronic_03",
+    "track_id": "track_1176652",
+    "style": "electronic"
+  },
+  "grup19_Y": {
+    "version": "eski",
+    "clip": "electronic_03",
+    "track_id": "track_1176652",
+    "style": "electronic"
+  },
+  "grup19_Z": {
+    "version": "gercek",
+    "clip": "electronic_03",
+    "track_id": "track_1176652",
+    "style": "electronic"
+  },
+  "grup20_X": {
+    "version": "eski",
+    "clip": "other_04",
+    "track_id": "track_0347819",
+    "style": "other"
+  },
+  "grup20_Y": {
+    "version": "gercek",
+    "clip": "other_04",
+    "track_id": "track_0347819",
+    "style": "other"
+  },
+  "grup20_Z": {
+    "version": "yeni",
+    "clip": "other_04",
+    "track_id": "track_0347819",
+    "style": "other"
+  },
+  "grup21_X": {
+    "version": "yeni",
+    "clip": "soundtrack_04",
+    "track_id": "track_1045971",
+    "style": "soundtrack"
+  },
+  "grup21_Y": {
+    "version": "eski",
+    "clip": "soundtrack_04",
+    "track_id": "track_1045971",
+    "style": "soundtrack"
+  },
+  "grup21_Z": {
+    "version": "gercek",
+    "clip": "soundtrack_04",
+    "track_id": "track_1045971",
+    "style": "soundtrack"
+  },
+  "grup22_X": {
+    "version": "gercek",
+    "clip": "easylistening_03",
+    "track_id": "track_0479917",
+    "style": "easylistening"
+  },
+  "grup22_Y": {
+    "version": "yeni",
+    "clip": "easylistening_03",
+    "track_id": "track_0479917",
+    "style": "easylistening"
+  },
+  "grup22_Z": {
+    "version": "eski",
+    "clip": "easylistening_03",
+    "track_id": "track_0479917",
+    "style": "easylistening"
+  },
+  "grup23_X": {
+    "version": "eski",
+    "clip": "lofi_03",
+    "track_id": "lofi_fa108a43f4",
+    "style": "lofi"
+  },
+  "grup23_Y": {
+    "version": "gercek",
+    "clip": "lofi_03",
+    "track_id": "lofi_fa108a43f4",
+    "style": "lofi"
+  },
+  "grup23_Z": {
+    "version": "yeni",
+    "clip": "lofi_03",
+    "track_id": "lofi_fa108a43f4",
+    "style": "lofi"
+  },
+  "grup24_X": {
+    "version": "yeni",
+    "clip": "electronic_04",
+    "track_id": "track_0029862",
+    "style": "electronic"
+  },
+  "grup24_Y": {
+    "version": "gercek",
+    "clip": "electronic_04",
+    "track_id": "track_0029862",
+    "style": "electronic"
+  },
+  "grup24_Z": {
+    "version": "eski",
+    "clip": "electronic_04",
+    "track_id": "track_0029862",
+    "style": "electronic"
+  },
+  "grup25_X": {
+    "version": "gercek",
+    "clip": "easylistening_02",
+    "track_id": "track_0024999",
+    "style": "easylistening"
+  },
+  "grup25_Y": {
+    "version": "yeni",
+    "clip": "easylistening_02",
+    "track_id": "track_0024999",
+    "style": "easylistening"
+  },
+  "grup25_Z": {
+    "version": "eski",
+    "clip": "easylistening_02",
+    "track_id": "track_0024999",
+    "style": "easylistening"
+  },
+  "grup26_X": {
+    "version": "eski",
+    "clip": "easylistening_01",
+    "track_id": "track_0319217",
+    "style": "easylistening"
+  },
+  "grup26_Y": {
+    "version": "gercek",
+    "clip": "easylistening_01",
+    "track_id": "track_0319217",
+    "style": "easylistening"
+  },
+  "grup26_Z": {
+    "version": "yeni",
+    "clip": "easylistening_01",
+    "track_id": "track_0319217",
+    "style": "easylistening"
+  },
+  "grup27_X": {
+    "version": "eski",
+    "clip": "ambient_01",
+    "track_id": "track_0728923",
+    "style": "ambient"
+  },
+  "grup27_Y": {
+    "version": "yeni",
+    "clip": "ambient_01",
+    "track_id": "track_0728923",
+    "style": "ambient"
+  },
+  "grup27_Z": {
+    "version": "gercek",
+    "clip": "ambient_01",
+    "track_id": "track_0728923",
+    "style": "ambient"
+  },
+  "grup28_X": {
+    "version": "eski",
+    "clip": "easylistening_04",
+    "track_id": "track_0004559",
+    "style": "easylistening"
+  },
+  "grup28_Y": {
+    "version": "yeni",
+    "clip": "easylistening_04",
+    "track_id": "track_0004559",
+    "style": "easylistening"
+  },
+  "grup28_Z": {
+    "version": "gercek",
+    "clip": "easylistening_04",
+    "track_id": "track_0004559",
+    "style": "easylistening"
+  },
+  "grup29_X": {
+    "version": "eski",
+    "clip": "ambient_04",
+    "track_id": "track_1081683",
+    "style": "ambient"
+  },
+  "grup29_Y": {
+    "version": "gercek",
+    "clip": "ambient_04",
+    "track_id": "track_1081683",
+    "style": "ambient"
+  },
+  "grup29_Z": {
+    "version": "yeni",
+    "clip": "ambient_04",
+    "track_id": "track_1081683",
+    "style": "ambient"
+  },
+  "grup30_X": {
+    "version": "gercek",
+    "clip": "chillout_03",
+    "track_id": "track_1320973",
+    "style": "chillout"
+  },
+  "grup30_Y": {
+    "version": "yeni",
+    "clip": "chillout_03",
+    "track_id": "track_1320973",
+    "style": "chillout"
+  },
+  "grup30_Z": {
+    "version": "eski",
+    "clip": "chillout_03",
+    "track_id": "track_1320973",
+    "style": "chillout"
+  },
+  "grup31_X": {
+    "version": "gercek",
+    "clip": "lofi_02",
+    "track_id": "lofi_3031a8e349",
+    "style": "lofi"
+  },
+  "grup31_Y": {
+    "version": "eski",
+    "clip": "lofi_02",
+    "track_id": "lofi_3031a8e349",
+    "style": "lofi"
+  },
+  "grup31_Z": {
+    "version": "yeni",
+    "clip": "lofi_02",
+    "track_id": "lofi_3031a8e349",
+    "style": "lofi"
+  },
+  "grup32_X": {
+    "version": "gercek",
+    "clip": "lofi_01",
+    "track_id": "lofi_8ba2a2ca5f",
+    "style": "lofi"
+  },
+  "grup32_Y": {
+    "version": "yeni",
+    "clip": "lofi_01",
+    "track_id": "lofi_8ba2a2ca5f",
+    "style": "lofi"
+  },
+  "grup32_Z": {
+    "version": "eski",
+    "clip": "lofi_01",
+    "track_id": "lofi_8ba2a2ca5f",
+    "style": "lofi"
+  },
+  "grup33_X": {
+    "version": "eski",
+    "clip": "newage_03",
+    "track_id": "track_0021494",
+    "style": "newage"
+  },
+  "grup33_Y": {
+    "version": "gercek",
+    "clip": "newage_03",
+    "track_id": "track_0021494",
+    "style": "newage"
+  },
+  "grup33_Z": {
+    "version": "yeni",
+    "clip": "newage_03",
+    "track_id": "track_0021494",
+    "style": "newage"
+  },
+  "grup34_X": {
+    "version": "yeni",
+    "clip": "newage_01",
+    "track_id": "track_1089302",
+    "style": "newage"
+  },
+  "grup34_Y": {
+    "version": "gercek",
+    "clip": "newage_01",
+    "track_id": "track_1089302",
+    "style": "newage"
+  },
+  "grup34_Z": {
+    "version": "eski",
+    "clip": "newage_01",
+    "track_id": "track_1089302",
+    "style": "newage"
+  },
+  "grup35_X": {
+    "version": "eski",
+    "clip": "newage_04",
+    "track_id": "track_1048090",
+    "style": "newage"
+  },
+  "grup35_Y": {
+    "version": "gercek",
+    "clip": "newage_04",
+    "track_id": "track_1048090",
+    "style": "newage"
+  },
+  "grup35_Z": {
+    "version": "yeni",
+    "clip": "newage_04",
+    "track_id": "track_1048090",
+    "style": "newage"
+  },
+  "grup36_X": {
+    "version": "yeni",
+    "clip": "chillout_04",
+    "track_id": "track_1254634",
+    "style": "chillout"
+  },
+  "grup36_Y": {
+    "version": "gercek",
+    "clip": "chillout_04",
+    "track_id": "track_1254634",
+    "style": "chillout"
+  },
+  "grup36_Z": {
+    "version": "eski",
+    "clip": "chillout_04",
+    "track_id": "track_1254634",
+    "style": "chillout"
+  },
+  "grup37_X": {
+    "version": "gercek",
+    "clip": "electronic_01",
+    "track_id": "track_0029870",
+    "style": "electronic"
+  },
+  "grup37_Y": {
+    "version": "yeni",
+    "clip": "electronic_01",
+    "track_id": "track_0029870",
+    "style": "electronic"
+  },
+  "grup37_Z": {
+    "version": "eski",
+    "clip": "electronic_01",
+    "track_id": "track_0029870",
+    "style": "electronic"
+  },
+  "grup38_X": {
+    "version": "eski",
+    "clip": "chillout_01",
+    "track_id": "track_0728915",
+    "style": "chillout"
+  },
+  "grup38_Y": {
+    "version": "gercek",
+    "clip": "chillout_01",
+    "track_id": "track_0728915",
+    "style": "chillout"
+  },
+  "grup38_Z": {
+    "version": "yeni",
+    "clip": "chillout_01",
+    "track_id": "track_0728915",
+    "style": "chillout"
+  },
+  "grup39_X": {
+    "version": "gercek",
+    "clip": "soundtrack_01",
+    "track_id": "track_0756960",
+    "style": "soundtrack"
+  },
+  "grup39_Y": {
+    "version": "eski",
+    "clip": "soundtrack_01",
+    "track_id": "track_0756960",
+    "style": "soundtrack"
+  },
+  "grup39_Z": {
+    "version": "yeni",
+    "clip": "soundtrack_01",
+    "track_id": "track_0756960",
+    "style": "soundtrack"
+  },
+  "grup40_X": {
+    "version": "gercek",
+    "clip": "classical_01",
+    "track_id": "track_1069482",
+    "style": "classical"
+  },
+  "grup40_Y": {
+    "version": "yeni",
+    "clip": "classical_01",
+    "track_id": "track_1069482",
+    "style": "classical"
+  },
+  "grup40_Z": {
+    "version": "eski",
+    "clip": "classical_01",
+    "track_id": "track_1069482",
+    "style": "classical"
+  }
+}

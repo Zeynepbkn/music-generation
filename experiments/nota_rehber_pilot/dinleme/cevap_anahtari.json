@@ -1,0 +1,38 @@
+{
+  "grup01_X": {
+    "version": "no_guide",
+    "source": "nota14_a99362",
+    "conditioning_source": null,
+    "seed": 1
+  },
+  "grup01_Y": {
+    "version": "matched",
+    "source": "nota14_a99362",
+    "conditioning_source": "nota14_a99362",
+    "seed": 1
+  },
+  "grup01_Z": {
+    "version": "different",
+    "source": "nota14_a99362",
+    "conditioning_source": "nota31_449f0c",
+    "seed": 1
+  },
+  "grup02_X": {
+    "version": "no_guide",
+    "source": "nota31_449f0c",
+    "conditioning_source": null,
+    "seed": 2
+  },
+  "grup02_Y": {
+    "version": "different",
+    "source": "nota31_449f0c",
+    "conditioning_source": "nota14_a99362",
+    "seed": 2
+  },
+  "grup02_Z": {
+    "version": "matched",
+    "source": "nota31_449f0c",
+    "conditioning_source": "nota31_449f0c",
+    "seed": 2
+  }
+}

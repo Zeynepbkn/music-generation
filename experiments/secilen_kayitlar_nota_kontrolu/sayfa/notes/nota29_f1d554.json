@@ -1,0 +1,36 @@
+{
+  "id": "nota29_f1d554",
+  "source": {
+    "id": "aday19_5ae01f",
+    "track_id": "lofi_55c9e33b15",
+    "style": "lofi",
+    "artist": "Liberty Beats",
+    "source_path": "data/raw/lofi/Liberty Beats - Ancestral Flute.mp3",
+    "source_split": "train",
+    "clean_start_seconds": "63.80843537414966",
+    "start_token": "1374",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3\\sayfa\\audio\\aday19_5ae01f.wav",
+    "excerpt_sha256": "5ae01f0cd264c1c2b65dde4fa8139286d6e1960d97ac346806e4b3636c662e7e",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3"
+  },
+  "style": "lofi",
+  "track_id": "lofi_55c9e33b15",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "f1d554068517083eaf621dbafcad4583d9f7da6fc38da732ae4b11532ec82654",
+  "notes": 0,
+  "coverage": 0.0,
+  "events": [],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

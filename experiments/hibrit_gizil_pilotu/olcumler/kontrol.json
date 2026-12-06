@@ -1,0 +1,20 @@
+{
+  "sigma": 0.2572700083255768,
+  "E1_threshold": 0.9991577959060669,
+  "E1_limit": 8.0,
+  "train_windows": 18004,
+  "hibrit": {
+    "PQ": 7.1426245927810665,
+    "KAD": 28.6056477732064,
+    "E1_over": 0,
+    "train_max_cos_mean": 0.9959679707884789
+  },
+  "ace_sifir": {
+    "PQ": 8.11540755033493,
+    "KAD": 97.51031352701767,
+    "E1_over": 0,
+    "train_max_cos_mean": 0.998020252585411
+  },
+  "listening": true,
+  "decision": "E1 passed: listening"
+}

@@ -1,0 +1,30 @@
+{
+  "clips": 299,
+  "segment_s": 10.02,
+  "gl_iter": 64,
+  "renderer_vs_real_mel_l1_db": 4.248642256427369,
+  "real_stft": {
+    "vocos": 0.6658390156401439,
+    "griffinlim": 0.741936836819452,
+    "vocos_better_share": 0.8929765886287625,
+    "wilcoxon_p": 5.874841622138275e-45
+  },
+  "real_mel_l1_db": {
+    "vocos": 1.2461556351703147,
+    "griffinlim": 1.3669075355880635,
+    "vocos_better_share": 0.47491638795986624,
+    "wilcoxon_p": 0.07699043653326541
+  },
+  "renderer_stft": {
+    "vocos": 0.8582650107417749,
+    "griffinlim": 0.9227880414247248,
+    "vocos_better_share": 0.979933110367893,
+    "wilcoxon_p": 1.8644143972750539e-50
+  },
+  "renderer_mel_l1_db": {
+    "vocos": 4.313821369987666,
+    "griffinlim": 4.395918104560877,
+    "vocos_better_share": 0.411371237458194,
+    "wilcoxon_p": 0.9472461140300202
+  }
+}

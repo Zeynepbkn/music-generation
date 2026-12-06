@@ -1,0 +1,27 @@
+preregistration experiments/ince_seviye_sicaklik_testi_transformer_style10/on_kayit_karar_kurali.md sha256=a5780ac9fa60eaf08ca0a88c7e3eea633be3bc84f89ef92664d1278375f66cdc
+checkpoint=experiments/transformer_style10/checkpoints/best.pt step=44000 tracks=20 frames=431 cfg=3.0 level0_T=1.0 top_k=250 seed=5
+generated S10: levels 1-3 at T=1.0
+generated S08: levels 1-3 at T=0.8
+generated S06: levels 1-3 at T=0.6
+generated S04: levels 1-3 at T=0.4
+rendered ambient_01 track_1212588
+rendered ambient_02 track_1044811
+rendered chillout_01 track_1320946
+rendered chillout_02 track_1367652
+rendered classical_01 track_0183448
+rendered classical_02 track_1330503
+rendered easylistening_01 track_1205047
+rendered easylistening_02 track_0400873
+rendered electronic_01 track_0029863
+rendered electronic_02 track_1176656
+rendered jazz_01 track_0377215
+rendered jazz_02 track_0299483
+rendered lofi_01 lofi_d137111a7e
+rendered lofi_02 lofi_fa108a43f4
+rendered newage_01 track_0725228
+rendered newage_02 track_1089300
+rendered other_01 track_0604698
+rendered other_02 track_0347566
+rendered soundtrack_01 track_1044816
+rendered soundtrack_02 track_0025381
+listening groups=20 -> experiments/ince_seviye_sicaklik_testi_transformer_style10\dinleme\sayfa

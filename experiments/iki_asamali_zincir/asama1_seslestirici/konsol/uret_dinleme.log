@@ -1,0 +1,5 @@
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+uret: seslestirici 20 clips (20 new) -> kesitler\dinleme\seslestirici (seslestirici step 142248)
+uret: hibrit_v2 20 clips (20 new) -> kesitler\dinleme\hibrit_v2 (seslestirici step 142248)
+uret: gercek 20 clips (20 new) -> kesitler\dinleme\gercek (seslestirici step 142248)

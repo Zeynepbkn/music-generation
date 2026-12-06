@@ -1,0 +1,102 @@
+{
+  "ambient_01": {
+    "track_id": "track_1212588",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "ambient_02": {
+    "track_id": "track_1224892",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "chillout_01": {
+    "track_id": "track_1227367",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "chillout_02": {
+    "track_id": "track_1367652",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "classical_01": {
+    "track_id": "track_0992151",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "classical_02": {
+    "track_id": "track_1221303",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "easylistening_01": {
+    "track_id": "track_0400870",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "easylistening_02": {
+    "track_id": "track_1044821",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "electronic_01": {
+    "track_id": "track_1176656",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "electronic_02": {
+    "track_id": "track_0029865",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "jazz_01": {
+    "track_id": "track_1083519",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "jazz_02": {
+    "track_id": "track_1097062",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "lofi_01": {
+    "track_id": "lofi_8268a486b5",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "lofi_02": {
+    "track_id": "lofi_8ba2a2ca5f",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "newage_01": {
+    "track_id": "track_1089302",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "newage_02": {
+    "track_id": "track_1048090",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "other_01": {
+    "track_id": "track_1370658",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "other_02": {
+    "track_id": "track_0347557",
+    "A": "griffinlim",
+    "B": "vocos"
+  },
+  "soundtrack_01": {
+    "track_id": "track_1044814",
+    "A": "vocos",
+    "B": "griffinlim"
+  },
+  "soundtrack_02": {
+    "track_id": "track_1045971",
+    "A": "griffinlim",
+    "B": "vocos"
+  }
+}

@@ -1,0 +1,97 @@
+2026-12-03 01:31:40 nota_rulosu: shard 1/4: 825 tracks, 825 to do -> C:\Users\zeyne\Desktop\music_creating_model_project\data\cache\basic_pitch_roll_25fps_v2
+2026-12-03 01:31:40 nota_rulosu: shard 0/4: 825 tracks, 825 to do -> C:\Users\zeyne\Desktop\music_creating_model_project\data\cache\basic_pitch_roll_25fps_v2
+2026-12-03 01:31:40 nota_rulosu: shard 3/4: 825 tracks, 825 to do -> C:\Users\zeyne\Desktop\music_creating_model_project\data\cache\basic_pitch_roll_25fps_v2
+2026-12-03 01:31:40 nota_rulosu: shard 2/4: 825 tracks, 825 to do -> C:\Users\zeyne\Desktop\music_creating_model_project\data\cache\basic_pitch_roll_25fps_v2
+2026-12-03 01:50:39 nota_rulosu: shard 3: 200/825, 14.1 h audio in 0.32 h, ETA 0.99 h
+2026-12-03 01:50:41 nota_rulosu: shard 2: 200/825, 14.1 h audio in 0.32 h, ETA 0.99 h
+2026-12-03 01:51:34 nota_rulosu: shard 1: 200/825, 14.9 h audio in 0.33 h, ETA 1.04 h
+2026-12-03 01:51:54 nota_rulosu: shard 0: 200/825, 15.1 h audio in 0.34 h, ETA 1.05 h
+2026-12-03 02:04:31 nota_rulosu: shard 3: 400/825, 26.2 h audio in 0.55 h, ETA 0.58 h
+2026-12-03 02:05:40 nota_rulosu: shard 2: 400/825, 27.2 h audio in 0.57 h, ETA 0.60 h
+2026-12-03 02:06:33 nota_rulosu: shard 1: 400/825, 28.0 h audio in 0.58 h, ETA 0.62 h
+2026-12-03 02:06:53 nota_rulosu: shard 0: 400/825, 28.2 h audio in 0.59 h, ETA 0.62 h
+2026-12-03 02:20:01 nota_rulosu: shard 3: 600/825, 39.8 h audio in 0.81 h, ETA 0.30 h
+2026-12-03 02:21:27 nota_rulosu: shard 1: 600/825, 41.1 h audio in 0.83 h, ETA 0.31 h
+2026-12-03 02:22:07 nota_rulosu: shard 2: 600/825, 41.6 h audio in 0.84 h, ETA 0.32 h
+2026-12-03 02:22:56 nota_rulosu: shard 0: 600/825, 42.2 h audio in 0.85 h, ETA 0.32 h
+2026-12-03 02:34:34 nota_rulosu: shard 3: 800/825, 52.5 h audio in 1.05 h, ETA 0.03 h
+2026-12-03 02:36:19 nota_rulosu: shard 3: 825/825, 54.1 h audio in 1.08 h, ETA 0.00 h
+2026-12-03 02:36:25 nota_rulosu: shard 2: 800/825, 54.1 h audio in 1.08 h, ETA 0.03 h
+2026-12-03 02:36:56 nota_rulosu: shard 1: 800/825, 54.7 h audio in 1.09 h, ETA 0.03 h
+2026-12-03 02:37:29 nota_rulosu: shard 0: 800/825, 55.1 h audio in 1.10 h, ETA 0.03 h
+2026-12-03 02:37:46 nota_rulosu: shard 2: 825/825, 55.5 h audio in 1.10 h, ETA 0.00 h
+2026-12-03 02:38:30 nota_rulosu: shard 1: 825/825, 56.4 h audio in 1.11 h, ETA 0.00 h
+2026-12-03 02:39:18 nota_rulosu: shard 0: 825/825, 57.2 h audio in 1.13 h, ETA 0.00 h
+2026-12-03 02:39:41 calistir: note rolls ready (3300/3300)
+2026-12-03 02:39:41 calistir: 61,0 GB free on C:
+2026-12-03 02:40:21 egit: speed test 120.1M params, 0.607 s/step, GPU 12.6 GB -> max_steps = min(300000, floor(24 h / step)) = 142248
+2026-12-03 02:40:25 egit: preregistration sha256=5ecaacfddb3a12ac6245c5118715e892a236ddd1afb9824cd02d7bfdf60b2bc6; 120.1M params (random start), train 3001 val 299, max_steps 142248, val every 4000, patience 10
+2026-12-03 02:40:49 egit: step 0 val_flow 2.03946
+2026-12-03 03:20:43 egit: step 4000/142248 val_flow 1.57194 best 1.57194 NEW BEST (0.66 h)
+2026-12-03 04:00:31 egit: step 8000/142248 val_flow 1.31203 best 1.31203 NEW BEST (1.32 h)
+2026-12-03 04:40:16 egit: step 12000/142248 val_flow 1.16753 best 1.16753 NEW BEST (1.98 h)
+2026-12-03 05:20:00 egit: step 16000/142248 val_flow 1.09688 best 1.09688 NEW BEST (2.64 h)
+2026-12-03 05:20:58 egit: short-run gate: silent/NaN 0/10, PQ 7.780, noise 5.428 (needs >= 5.928) -> PASS
+2026-12-03 06:00:47 egit: step 20000/142248 val_flow 1.05953 best 1.05953 NEW BEST (3.29 h)
+2026-12-03 06:40:31 egit: step 24000/142248 val_flow 1.03677 best 1.03677 NEW BEST (3.95 h)
+2026-12-03 07:20:16 egit: step 28000/142248 val_flow 1.02115 best 1.02115 NEW BEST (4.61 h)
+2026-12-03 08:00:01 egit: step 32000/142248 val_flow 1.00954 best 1.00954 NEW BEST (5.27 h)
+2026-12-03 08:39:45 egit: step 36000/142248 val_flow 1.00062 best 1.00062 NEW BEST (5.93 h)
+2026-12-03 09:19:30 egit: step 40000/142248 val_flow 0.99308 best 0.99308 NEW BEST (6.59 h)
+2026-12-03 09:59:14 egit: step 44000/142248 val_flow 0.98704 best 0.98704 NEW BEST (7.24 h)
+2026-12-03 10:38:59 egit: step 48000/142248 val_flow 0.98193 best 0.98193 NEW BEST (7.90 h)
+2026-12-03 11:18:41 egit: step 52000/142248 val_flow 0.97759 best 0.97759 NEW BEST (8.56 h)
+2026-12-03 11:58:24 egit: step 56000/142248 val_flow 0.97388 best 0.97388 NEW BEST (9.22 h)
+2026-12-03 12:38:07 egit: step 60000/142248 val_flow 0.97064 best 0.97064 NEW BEST (9.88 h)
+2026-12-03 13:17:53 egit: step 64000/142248 val_flow 0.96777 best 0.96777 NEW BEST (10.53 h)
+2026-12-03 13:57:35 egit: step 68000/142248 val_flow 0.96547 best 0.96547 NEW BEST (11.19 h)
+2026-12-03 14:37:17 egit: step 72000/142248 val_flow 0.96328 best 0.96328 NEW BEST (11.85 h)
+2026-12-03 15:16:59 egit: step 76000/142248 val_flow 0.96148 best 0.96148 NEW BEST (12.51 h)
+2026-12-03 15:56:40 egit: step 80000/142248 val_flow 0.95992 best 0.95992 NEW BEST (13.16 h)
+2026-12-03 16:36:22 egit: step 84000/142248 val_flow 0.95851 best 0.95851 NEW BEST (13.82 h)
+2026-12-03 17:16:29 egit: step 88000/142248 val_flow 0.95733 best 0.95733 NEW BEST (14.49 h)
+2026-12-03 17:56:11 egit: step 92000/142248 val_flow 0.95633 best 0.95633 NEW BEST (15.14 h)
+2026-12-03 18:35:56 egit: step 96000/142248 val_flow 0.95548 best 0.95548 NEW BEST (15.80 h)
+2026-12-03 19:15:52 egit: step 100000/142248 val_flow 0.95471 best 0.95471 NEW BEST (16.46 h)
+2026-12-03 19:55:53 egit: step 104000/142248 val_flow 0.95396 best 0.95396 NEW BEST (17.12 h)
+2026-12-03 20:35:54 egit: step 108000/142248 val_flow 0.95340 best 0.95340 NEW BEST (17.79 h)
+2026-12-03 21:15:55 egit: step 112000/142248 val_flow 0.95290 best 0.95290 NEW BEST (18.45 h)
+2026-12-03 21:55:57 egit: step 116000/142248 val_flow 0.95247 best 0.95247 NEW BEST (19.11 h)
+2026-12-03 22:35:58 egit: step 120000/142248 val_flow 0.95217 best 0.95217 NEW BEST (19.78 h)
+2026-12-03 23:16:00 egit: step 124000/142248 val_flow 0.95187 best 0.95187 NEW BEST (20.44 h)
+2026-12-03 23:56:02 egit: step 128000/142248 val_flow 0.95153 best 0.95153 NEW BEST (21.10 h)
+2026-12-04 00:36:04 egit: step 132000/142248 val_flow 0.95127 best 0.95127 NEW BEST (21.76 h)
+2026-12-04 01:16:06 egit: step 136000/142248 val_flow 0.95115 best 0.95115 NEW BEST (22.43 h)
+2026-12-04 01:56:08 egit: step 140000/142248 val_flow 0.95096 best 0.95096 NEW BEST (23.09 h)
+2026-12-04 02:18:44 egit: step 142248/142248 val_flow 0.95090 best 0.95090 NEW BEST (23.46 h)
+2026-12-04 02:18:46 egit: done at step 142248, best val_flow 0.95090, rollbacks 0, max_steps reached
+2026-12-04 02:18:49 calistir: training finished -> measurement set (Â§6)
+2026-12-04 02:22:18 uret: seslestirici 99 clips (99 new) -> kesitler\olcum\seslestirici (seslestirici step 142248)
+2026-12-04 02:23:21 uret: vae_tavan 99 clips (99 new) -> kesitler\olcum\vae_tavan (seslestirici step 142248)
+2026-12-04 02:23:28 uret: gercek 99 clips (99 new) -> kesitler\olcum\gercek (seslestirici step 142248)
+2026-12-04 02:23:41 olc: referans 180 validation clips (listening and measurement tracks left out)
+2026-12-04 02:24:54 olc: referans: 180 clips embedded
+2026-12-04 02:25:17 olc: gercek: 99 clips embedded
+2026-12-04 02:25:39 olc: vae_tavan: 99 clips embedded
+2026-12-04 02:26:01 olc: seslestirici: 99 clips embedded
+2026-12-04 02:26:23 olc: hibrit_v2: 100 clips embedded
+2026-12-04 02:26:48 olc: sifirdan: 100 clips embedded
+2026-12-04 02:26:51 olc: referans: FAD 0.154 KAD 2.16 CLAP-stil 0.337 (0.36) KL 0.504 PQ 7.83 E1 2/180
+2026-12-04 02:26:51 olc: gercek: FAD 0.143 KAD 6.76 CLAP-stil 0.279 (0.19) KL 0.457 PQ 7.71 E1 2/99
+2026-12-04 02:26:51 olc: vae_tavan: FAD 0.201 KAD 10.02 CLAP-stil 0.273 (0.22) KL 0.358 PQ 7.77 E1 0/99
+2026-12-04 02:26:51 olc: seslestirici: FAD 0.389 KAD 26.13 CLAP-stil 0.251 (0.15) KL 0.402 PQ 7.87 E1 0/99
+2026-12-04 02:26:52 olc: hibrit_v2: FAD 0.331 KAD 25.91 CLAP-stil 0.299 (0.33) KL 0.392 PQ 7.50 E1 7/100
+2026-12-04 02:26:52 olc: sifirdan: FAD 0.724 KAD 161.32 CLAP-stil 0.242 (0.27) KL 0.579 PQ 6.88 E1 16/100
+2026-12-04 02:27:48 melodi_olc: referans (180): nota 0.896, baslangic/s 14.11, entropi 2.584, ton 0.800
+2026-12-04 02:28:46 melodi_olc: gercek (99): nota 0.900, baslangic/s 14.40, entropi 2.402, ton 0.813; nota takibi F1 0.953, kroma r 0.994
+2026-12-04 02:29:43 melodi_olc: vae_tavan (99): nota 0.952, baslangic/s 17.60, entropi 2.501, ton 0.825; nota takibi F1 0.749, kroma r 0.952
+2026-12-04 02:30:40 melodi_olc: seslestirici (99): nota 0.943, baslangic/s 15.57, entropi 2.574, ton 0.823; nota takibi F1 0.750, kroma r 0.945
+2026-12-04 02:31:09 melodi_olc: hibrit_v2 (100): nota 0.933, baslangic/s 16.90, entropi 2.507, ton 0.821
+2026-12-04 02:31:37 melodi_olc: sifirdan (100): nota 0.733, baslangic/s 11.22, entropi 2.454, ton 0.749
+2026-12-04 02:32:31 uret: seslestirici 20 clips (20 new) -> kesitler\dinleme\seslestirici (seslestirici step 142248)
+2026-12-04 02:33:06 uret: hibrit_v2 20 clips (20 new) -> kesitler\dinleme\hibrit_v2 (seslestirici step 142248)
+2026-12-04 02:33:08 uret: gercek 20 clips (20 new) -> kesitler\dinleme\gercek (seslestirici step 142248)
+2026-12-04 02:36:12 sifirdan_uret: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt step 100000: 20 clips (20 new) -> kesitler\dinleme\sifirdan
+2026-12-04 02:36:21 dinleme_sayfasi: 20 groups x 4 clips -> dinleme\sayfa
+2026-12-04 02:36:21 calistir: listening page ready: python src/eval/listening_server.py --page experiments\iki_asamali_zincir\asama1_seslestirici\dinleme\sayfa --out experiments\iki_asamali_zincir\asama1_seslestirici\dinleme\puanlar_zeynep.csv --port 8608
+2026-12-04 16:49:00 analiz: zeynep groups=20 -> Geçti: Aşama 2'nin (besteci) ön kaydı hazırlanır

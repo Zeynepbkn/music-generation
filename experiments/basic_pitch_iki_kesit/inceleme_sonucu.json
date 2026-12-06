@@ -1,0 +1,15 @@
+{
+  "total": 2,
+  "answered": 2,
+  "choices": {
+    "ornek01": "takip_ediyor",
+    "ornek02": "takip_ediyor"
+  },
+  "follows": 2,
+  "partial": 0,
+  "does_not_follow": 0,
+  "main_melody_separated": false,
+  "note_accuracy_measured": false,
+  "training_started": false,
+  "expanded_to_36": false
+}

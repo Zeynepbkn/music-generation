@@ -1,0 +1,18 @@
+{
+  "tags": [
+    "genre:chillout"
+  ],
+  "seconds": 60.0,
+  "frames": 1292,
+  "seed": 0,
+  "cfg_scale": 3.0,
+  "temperature": 1.0,
+  "top_k": 250,
+  "checkpoint": "experiments/transformer_style10/checkpoints/best.pt",
+  "checkpoint_step": 44000,
+  "griffin_lim_iters": 64,
+  "token_seconds": 16.9,
+  "render_seconds": {
+    "renderer": 19.7
+  }
+}

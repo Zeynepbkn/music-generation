@@ -1,0 +1,65 @@
+{
+  "step": 300,
+  "history": [
+    {
+      "step": 25,
+      "mean_training_loss": 4.693532238006592
+    },
+    {
+      "step": 50,
+      "mean_training_loss": 4.549478387832641
+    },
+    {
+      "step": 75,
+      "mean_training_loss": 4.292492122650146
+    },
+    {
+      "step": 100,
+      "mean_training_loss": 3.9626057815551756
+    },
+    {
+      "step": 125,
+      "mean_training_loss": 3.5851948642730713
+    },
+    {
+      "step": 150,
+      "mean_training_loss": 3.2841546630859373
+    },
+    {
+      "step": 175,
+      "mean_training_loss": 2.9738982582092284
+    },
+    {
+      "step": 200,
+      "mean_training_loss": 2.6823208951950073
+    },
+    {
+      "step": 225,
+      "mean_training_loss": 2.4195943450927735
+    },
+    {
+      "step": 250,
+      "mean_training_loss": 2.1495391511917115
+    },
+    {
+      "step": 275,
+      "mean_training_loss": 1.9840303707122802
+    },
+    {
+      "step": 300,
+      "mean_training_loss": 1.7829335308074952
+    }
+  ],
+  "heldout_teacher_forced_loss": {
+    "nota14_a99362": {
+      "matched": 4.925477504730225,
+      "different": 5.431896209716797,
+      "no_guide": 2.4611620903015137
+    },
+    "nota31_449f0c": {
+      "matched": 6.118213176727295,
+      "different": 5.867927074432373,
+      "no_guide": 4.0439605712890625
+    }
+  }
+}

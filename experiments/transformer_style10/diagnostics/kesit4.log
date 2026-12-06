@@ -1,0 +1,8 @@
+﻿cfg3_temp1_topk250 conditional: 40 x 30s generated
+cfg3_temp1_topk250 unconditional: 40 x 30s generated
+cfg3_temp1_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg3_temp1_topk250 conditional: style_acc=0.40 usage_l0=0.259 entropy_l0=0.732 repeat_l0=0.044 ngram4_repeat=0.025
+cfg3_temp1_topk250 unconditional: style_acc=0.03 usage_l0=0.234 entropy_l0=0.714 repeat_l0=0.024 ngram4_repeat=0.007
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.195  chroma_clarity=0.172  quiet_fraction=0.059
+audio unconditional pitch_change=0.177  chroma_clarity=0.176  quiet_fraction=0.039

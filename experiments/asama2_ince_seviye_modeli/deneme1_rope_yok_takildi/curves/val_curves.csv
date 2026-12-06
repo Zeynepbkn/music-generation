@@ -1,0 +1,2 @@
+run,step,val_loss_mean,level1_loss,level2_loss,level3_loss,level1_full_mask_loss,level2_full_mask_loss,level3_full_mask_loss,level1_accuracy,level2_accuracy,level3_accuracy
+asama2_ince_seviye_modeli,2000,6.9249,6.918,6.926,6.931,6.917,6.925,6.932,0.002,0.002,0.002

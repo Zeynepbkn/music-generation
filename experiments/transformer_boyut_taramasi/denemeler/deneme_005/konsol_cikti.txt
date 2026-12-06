@@ -1,0 +1,80 @@
+13:09:13 run=deneme_005 params=65.9M tags=10 context=47.6s train=3001 val=299 device=NVIDIA GeForce RTX 5060 Ti
+13:09:13 pitch_shift prob=0.5 copies=['data/cache/tokens/vqvae_rvq4_x4_main_ton-2', 'data/cache/tokens/vqvae_rvq4_x4_main_ton-1', 'data/cache/tokens/vqvae_rvq4_x4_main_ton+1', 'data/cache/tokens/vqvae_rvq4_x4_main_ton+2']
+13:09:36 [transformer] step 50/15000 | loss 7.0277 | 2.1 it/s | GPU 7.1 GB | ETA 1.9h
+13:09:51 [transformer] step 100/15000 | loss 6.9638 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:10:06 [transformer] step 150/15000 | loss 6.9283 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:10:21 [transformer] step 200/15000 | loss 6.9156 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:10:36 [transformer] step 250/15000 | loss 6.9163 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:10:51 [transformer] step 300/15000 | loss 6.9105 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:11:06 [transformer] step 350/15000 | loss 6.8989 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:11:22 [transformer] step 400/15000 | loss 6.8759 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:11:37 [transformer] step 450/15000 | loss 6.8532 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:11:52 [transformer] step 500/15000 | loss 6.8320 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:12:07 [transformer] step 550/15000 | loss 6.8106 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:12:22 [transformer] step 600/15000 | loss 6.7926 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:12:37 [transformer] step 650/15000 | loss 6.7748 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:12:52 [transformer] step 700/15000 | loss 6.7621 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:13:07 [transformer] step 750/15000 | loss 6.7467 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:13:22 [transformer] step 800/15000 | loss 6.7299 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:13:37 [transformer] step 850/15000 | loss 6.7219 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:13:52 [transformer] step 900/15000 | loss 6.7113 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:14:07 [transformer] step 950/15000 | loss 6.7022 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:14:22 [transformer] step 1000/15000 | loss 6.6998 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:14:36 [transformer] VAL step 1000 | loss 6.6965 | perplexity 810 | uncond 6.6967 | cond_gain 0.0002 | accuracy 0.007 | levels 6.33/6.76/6.83/6.86 | best 6.6965 | NEW BEST saved
+13:14:51 [transformer] step 1050/15000 | loss 6.6840 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:15:06 [transformer] step 1100/15000 | loss 6.6743 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:15:22 [transformer] step 1150/15000 | loss 6.6650 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:15:37 [transformer] step 1200/15000 | loss 6.6585 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:15:52 [transformer] step 1250/15000 | loss 6.6451 | 3.3 it/s | GPU 7.1 GB | ETA 1.2h
+13:16:07 [transformer] step 1300/15000 | loss 6.6314 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:16:22 [transformer] step 1350/15000 | loss 6.6338 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:16:37 [transformer] step 1400/15000 | loss 6.6091 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:16:52 [transformer] step 1450/15000 | loss 6.6132 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:17:07 [transformer] step 1500/15000 | loss 6.5927 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:17:22 [transformer] step 1550/15000 | loss 6.5905 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:17:37 [transformer] step 1600/15000 | loss 6.5754 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:17:52 [transformer] step 1650/15000 | loss 6.5773 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:18:07 [transformer] step 1700/15000 | loss 6.5582 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:18:23 [transformer] step 1750/15000 | loss 6.5597 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:18:38 [transformer] step 1800/15000 | loss 6.5441 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:18:53 [transformer] step 1850/15000 | loss 6.5353 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:19:08 [transformer] step 1900/15000 | loss 6.5304 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:19:23 [transformer] step 1950/15000 | loss 6.5171 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:19:38 [transformer] step 2000/15000 | loss 6.5122 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:19:52 [transformer] VAL step 2000 | loss 6.5273 | perplexity 684 | uncond 6.5279 | cond_gain 0.0006 | accuracy 0.012 | levels 6.04/6.53/6.73/6.81 | best 6.5273 | NEW BEST saved
+13:20:07 [transformer] step 2050/15000 | loss 6.5173 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:20:22 [transformer] step 2100/15000 | loss 6.4971 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:20:37 [transformer] step 2150/15000 | loss 6.4975 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:20:52 [transformer] step 2200/15000 | loss 6.4788 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:21:07 [transformer] step 2250/15000 | loss 6.4609 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:21:22 [transformer] step 2300/15000 | loss 6.4541 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:21:37 [transformer] step 2350/15000 | loss 6.4535 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:21:53 [transformer] step 2400/15000 | loss 6.4435 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:22:08 [transformer] step 2450/15000 | loss 6.4306 | 3.3 it/s | GPU 7.1 GB | ETA 1.1h
+13:22:23 [transformer] step 2500/15000 | loss 6.4228 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:22:38 [transformer] step 2550/15000 | loss 6.4062 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:22:53 [transformer] step 2600/15000 | loss 6.3977 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:23:08 [transformer] step 2650/15000 | loss 6.3850 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:23:23 [transformer] step 2700/15000 | loss 6.3612 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:23:38 [transformer] step 2750/15000 | loss 6.3668 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:23:53 [transformer] step 2800/15000 | loss 6.3348 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:24:08 [transformer] step 2850/15000 | loss 6.3449 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:24:23 [transformer] step 2900/15000 | loss 6.3145 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:24:39 [transformer] step 2950/15000 | loss 6.3215 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+13:24:54 [transformer] step 3000/15000 | loss 6.3003 | 3.3 it/s | GPU 7.1 GB | ETA 1.0h
+Traceback (most recent call last):
+  File "C:\Users\zeyne\Desktop\music_creating_model_project\src\train\train_transformer.py", line 216, in <module>
+    main()
+  File "C:\Users\zeyne\Desktop\music_creating_model_project\src\train\train_transformer.py", line 196, in main
+    checkpoint(last_path)
+  File "C:\Users\zeyne\Desktop\music_creating_model_project\src\train\train_transformer.py", line 150, in checkpoint
+    torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "step": step, "best": best,
+  File "C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\serialization.py", line 1003, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\serialization.py", line 865, in _open_zipfile_writer
+    return container(name_or_buffer)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\serialization.py", line 829, in __init__
+    torch._C.PyTorchFileWriter(
+RuntimeError: [enforce fail at inline_container.cc:745] . open file failed with error code: 1224

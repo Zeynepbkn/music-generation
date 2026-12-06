@@ -1,0 +1,14 @@
+{
+  "engine": "ace",
+  "model": "LoRA v3 · tam veri · yarım güç (v2'den farksız)",
+  "caption": "jazz, instrumental, piano, relaxing",
+  "seconds": 30.0,
+  "seed": 7,
+  "adapter": "experiments\\hazir_model_pilotu\\v3\\adaptor",
+  "scale": 0.5,
+  "steps": 8,
+  "shift": 3.0,
+  "sample_rate": 48000,
+  "load_seconds": 26.1,
+  "generate_seconds": 19.9
+}

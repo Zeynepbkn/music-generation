@@ -1,0 +1,98 @@
+{
+  "grup01_X": {
+    "version": "generated_tokens_renderer_vocos",
+    "style": "jazz",
+    "track_id": "track_0021502",
+    "start_token": 1016,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\jazz_tokens.npy"
+  },
+  "grup01_Y": {
+    "version": "real_mel_vocos",
+    "style": "jazz",
+    "track_id": "track_0021502",
+    "start_token": 1016,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\jazz_tokens.npy"
+  },
+  "grup01_Z": {
+    "version": "real_tokens_renderer_vocos",
+    "style": "jazz",
+    "track_id": "track_0021502",
+    "start_token": 1016,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\jazz_tokens.npy"
+  },
+  "grup02_X": {
+    "version": "generated_tokens_renderer_vocos",
+    "style": "ambient",
+    "track_id": "track_0087487",
+    "start_token": 1444,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\ambient_tokens.npy"
+  },
+  "grup02_Y": {
+    "version": "real_tokens_renderer_vocos",
+    "style": "ambient",
+    "track_id": "track_0087487",
+    "start_token": 1444,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\ambient_tokens.npy"
+  },
+  "grup02_Z": {
+    "version": "real_mel_vocos",
+    "style": "ambient",
+    "track_id": "track_0087487",
+    "start_token": 1444,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\ambient_tokens.npy"
+  },
+  "grup03_X": {
+    "version": "real_mel_vocos",
+    "style": "electronic",
+    "track_id": "track_0029862",
+    "start_token": 2072,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\electronic_tokens.npy"
+  },
+  "grup03_Y": {
+    "version": "real_tokens_renderer_vocos",
+    "style": "electronic",
+    "track_id": "track_0029862",
+    "start_token": 2072,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\electronic_tokens.npy"
+  },
+  "grup03_Z": {
+    "version": "generated_tokens_renderer_vocos",
+    "style": "electronic",
+    "track_id": "track_0029862",
+    "start_token": 2072,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\electronic_tokens.npy"
+  },
+  "grup04_X": {
+    "version": "generated_tokens_renderer_vocos",
+    "style": "classical",
+    "track_id": "track_0183448",
+    "start_token": 2240,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\classical_tokens.npy"
+  },
+  "grup04_Y": {
+    "version": "real_mel_vocos",
+    "style": "classical",
+    "track_id": "track_0183448",
+    "start_token": 2240,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\classical_tokens.npy"
+  },
+  "grup04_Z": {
+    "version": "real_tokens_renderer_vocos",
+    "style": "classical",
+    "track_id": "track_0183448",
+    "start_token": 2240,
+    "token_frames": 215,
+    "generated_source": "experiments\\transformer_style10_ton_kaydirma\\samples\\step_0100000\\classical_tokens.npy"
+  }
+}

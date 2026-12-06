@@ -1,0 +1,55 @@
+{
+  "S1": true,
+  "S2": false,
+  "spearman_pq_kalite": {
+    "rho": 0.4232670038238401,
+    "p": 9.16163818124536e-05,
+    "n": 80
+  },
+  "pilot": {
+    "gercek": {
+      "clips": 40,
+      "PQ": 7.791749942302704,
+      "KAD": 8.658169333971788,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    "sifirdan": {
+      "clips": 40,
+      "PQ": 7.0552814245224,
+      "KAD": 162.91640392539563,
+      "E1_over": 4,
+      "E1_fail": false
+    },
+    "ace_sifir": {
+      "clips": 40,
+      "PQ": 8.151617705821991,
+      "KAD": 99.35897859543897,
+      "E1_over": 1,
+      "E1_fail": false
+    },
+    "ace_lora": {
+      "clips": 40,
+      "PQ": 7.736705911159516,
+      "KAD": 59.52176669682818,
+      "E1_over": 0,
+      "E1_fail": false
+    }
+  },
+  "tani": {
+    "tani_yarim": {
+      "clips": 10,
+      "PQ": 8.166279602050782,
+      "KAD": 97.27300604838418,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    "tani_ep20": {
+      "clips": 10,
+      "PQ": 7.774903726577759,
+      "KAD": 50.83143094783682,
+      "E1_over": 0,
+      "E1_fail": false
+    }
+  }
+}

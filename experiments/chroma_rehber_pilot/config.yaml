@@ -1,0 +1,10 @@
+baseline: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt
+guide_dir: data/cache/chroma_wave_v1
+seed: 19
+adapter_width: 128
+window: 256
+steps: 2000
+batch_size: 4
+lr: 0.001
+warmup_steps: 100
+val_every: 500

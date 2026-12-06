@@ -1,0 +1,7 @@
+{
+  "params_M": 40.9232,
+  "step_seconds": 0.21049273666770507,
+  "max_steps": 100000,
+  "gpu_GB": 4.778713088,
+  "device": "NVIDIA GeForce RTX 5060 Ti"
+}

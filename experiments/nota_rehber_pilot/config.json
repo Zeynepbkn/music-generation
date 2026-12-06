@@ -1,0 +1,23 @@
+{
+  "steps": 300,
+  "seed": 19,
+  "lookahead_frames": 8,
+  "features": 177,
+  "adapter_lr": 0.001,
+  "baseline": "experiments\\transformer_style10_ton_kaydirma\\checkpoints\\best.pt",
+  "train_ids": [
+    "nota06_dd8b62",
+    "nota10_27f232",
+    "nota17_23fc9f",
+    "nota18_e4d3b4",
+    "nota32_173ab5"
+  ],
+  "holdout_ids": [
+    "nota14_a99362",
+    "nota31_449f0c"
+  ],
+  "manifest_sha256": "3aba963bed17ccea7e37846d81a5c3bc3ca1d713937396b9302cea3f45d485f9",
+  "review_sha256": "b5e9aba6f71449503187599ed80983cd5e01f319e9a08ed02afad4f66664b200",
+  "baseline_sha256": "4ab02419c2ea311caf805013f2144f89de4ab5cb77d075b9f9f4b0976809baa4",
+  "holdout_from_adapter_training_only": true
+}

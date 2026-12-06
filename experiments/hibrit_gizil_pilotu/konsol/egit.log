@@ -1,0 +1,33 @@
+egit: 40.9M params, train 3001 val 299, max_steps 100000, val every 2000, patience 8
+egit: step 0 val_loss 2.03946
+egit: step 2000/100000 val_loss 1.48515 best 1.48515 NEW BEST (0.12 h)
+egit: step 4000/100000 val_loss 1.44303 best 1.44303 NEW BEST (0.24 h)
+egit: step 6000/100000 val_loss 1.38319 best 1.38319 NEW BEST (0.36 h)
+egit: step 8000/100000 val_loss 1.33992 best 1.33992 NEW BEST (0.48 h)
+egit: step 10000/100000 val_loss 1.30494 best 1.30494 NEW BEST (0.60 h)
+egit: step 12000/100000 val_loss 1.26877 best 1.26877 NEW BEST (0.71 h)
+egit: step 14000/100000 val_loss 1.21238 best 1.21238 NEW BEST (0.83 h)
+egit: step 16000/100000 val_loss 1.19529 best 1.19529 NEW BEST (0.95 h)
+egit: step 18000/100000 val_loss 1.18458 best 1.18458 NEW BEST (1.07 h)
+egit: step 20000/100000 val_loss 1.17650 best 1.17650 NEW BEST (1.19 h)
+egit: step 22000/100000 val_loss 1.16974 best 1.16974 NEW BEST (1.30 h)
+egit: step 24000/100000 val_loss 1.16383 best 1.16383 NEW BEST (1.42 h)
+egit: step 26000/100000 val_loss 1.15973 best 1.15973 NEW BEST (1.54 h)
+egit: step 28000/100000 val_loss 1.15466 best 1.15466 NEW BEST (1.66 h)
+egit: step 30000/100000 val_loss 1.15154 best 1.15154 NEW BEST (1.78 h)
+egit: step 32000/100000 val_loss 1.14775 best 1.14775 NEW BEST (1.89 h)
+egit: step 34000/100000 val_loss 1.14572 best 1.14572 NEW BEST (2.01 h)
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+egit: short-run gate at best step 34000: silent/NaN 0/10, PQ 7.031, noise baseline 5.428 (needs >= 5.928) -> PASS
+egit: step 36000/100000 val_loss 2.05544 best 1.14572 no improvement 1/8 (2.13 h)
+egit: step 38000/100000 val_loss 2.03188 best 1.14572 no improvement 2/8 (2.25 h)
+egit: step 40000/100000 val_loss 2.02339 best 1.14572 no improvement 3/8 (2.37 h)
+egit: step 42000/100000 val_loss 2.02326 best 1.14572 no improvement 4/8 (2.48 h)
+egit: step 44000/100000 val_loss 2.00562 best 1.14572 no improvement 5/8 (2.60 h)
+egit: step 46000/100000 val_loss 2.01887 best 1.14572 no improvement 6/8 (2.72 h)
+egit: step 48000/100000 val_loss 2.01195 best 1.14572 no improvement 7/8 (2.84 h)
+egit: step 50000/100000 val_loss 2.02574 best 1.14572 no improvement 8/8 (2.96 h)
+egit: done at step 50000, best val_loss 1.14572, early stop

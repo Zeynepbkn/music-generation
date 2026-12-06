@@ -1,0 +1,52 @@
+{
+  "id": "nota30_a27dc7",
+  "source": {
+    "id": "aday20_42adbd",
+    "track_id": "lofi_f76b1feaf1",
+    "style": "lofi",
+    "artist": "Alex-Productions",
+    "source_path": "data/raw/lofi/Alex-Productions - Lo-Fi Hip Hop _ Mood.mp3",
+    "source_split": "train",
+    "clean_start_seconds": "56.33160997732426",
+    "start_token": "1213",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3\\sayfa\\audio\\aday20_42adbd.wav",
+    "excerpt_sha256": "42adbd24ba16aab8afe09af0830a1436a3c9f5514cfa426a94237ed320e92abf",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3"
+  },
+  "style": "lofi",
+  "track_id": "lofi_f76b1feaf1",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "a27dc7c578d669dfcafee20397cafc7c0004a2b4752a584e9e670162b90d2e1a",
+  "notes": 1,
+  "coverage": 0.00851394851731814,
+  "events": [
+    {
+      "start": 9.491156,
+      "end": 9.618866,
+      "midi": 65,
+      "note": "F4",
+      "voicing_probability": 0.8717982905260727,
+      "clean_source_start": 65.82276597732427,
+      "clean_source_end": 65.95047597732426,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 9.491156,
+      "label": "unknown"
+    },
+    {
+      "start": 9.618866,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

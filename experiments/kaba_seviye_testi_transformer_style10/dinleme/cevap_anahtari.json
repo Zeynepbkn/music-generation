@@ -1,0 +1,302 @@
+{
+  "grup01_X": {
+    "condition": "gercek",
+    "clip": "ambient_01",
+    "track_id": "track_1081690"
+  },
+  "grup01_Y": {
+    "condition": "kaba_gercek",
+    "clip": "ambient_01",
+    "track_id": "track_1081690"
+  },
+  "grup01_Z": {
+    "condition": "uretilen",
+    "clip": "ambient_01",
+    "track_id": "track_1081690"
+  },
+  "grup02_X": {
+    "condition": "kaba_gercek",
+    "clip": "ambient_02",
+    "track_id": "track_1093426"
+  },
+  "grup02_Y": {
+    "condition": "uretilen",
+    "clip": "ambient_02",
+    "track_id": "track_1093426"
+  },
+  "grup02_Z": {
+    "condition": "gercek",
+    "clip": "ambient_02",
+    "track_id": "track_1093426"
+  },
+  "grup03_X": {
+    "condition": "uretilen",
+    "clip": "chillout_01",
+    "track_id": "track_1326651"
+  },
+  "grup03_Y": {
+    "condition": "kaba_gercek",
+    "clip": "chillout_01",
+    "track_id": "track_1326651"
+  },
+  "grup03_Z": {
+    "condition": "gercek",
+    "clip": "chillout_01",
+    "track_id": "track_1326651"
+  },
+  "grup04_X": {
+    "condition": "kaba_gercek",
+    "clip": "chillout_02",
+    "track_id": "track_1326646"
+  },
+  "grup04_Y": {
+    "condition": "gercek",
+    "clip": "chillout_02",
+    "track_id": "track_1326646"
+  },
+  "grup04_Z": {
+    "condition": "uretilen",
+    "clip": "chillout_02",
+    "track_id": "track_1326646"
+  },
+  "grup05_X": {
+    "condition": "gercek",
+    "clip": "classical_01",
+    "track_id": "track_1396521"
+  },
+  "grup05_Y": {
+    "condition": "kaba_gercek",
+    "clip": "classical_01",
+    "track_id": "track_1396521"
+  },
+  "grup05_Z": {
+    "condition": "uretilen",
+    "clip": "classical_01",
+    "track_id": "track_1396521"
+  },
+  "grup06_X": {
+    "condition": "uretilen",
+    "clip": "classical_02",
+    "track_id": "track_1001062"
+  },
+  "grup06_Y": {
+    "condition": "gercek",
+    "clip": "classical_02",
+    "track_id": "track_1001062"
+  },
+  "grup06_Z": {
+    "condition": "kaba_gercek",
+    "clip": "classical_02",
+    "track_id": "track_1001062"
+  },
+  "grup07_X": {
+    "condition": "gercek",
+    "clip": "easylistening_01",
+    "track_id": "track_0400865"
+  },
+  "grup07_Y": {
+    "condition": "kaba_gercek",
+    "clip": "easylistening_01",
+    "track_id": "track_0400865"
+  },
+  "grup07_Z": {
+    "condition": "uretilen",
+    "clip": "easylistening_01",
+    "track_id": "track_0400865"
+  },
+  "grup08_X": {
+    "condition": "kaba_gercek",
+    "clip": "easylistening_02",
+    "track_id": "track_1359937"
+  },
+  "grup08_Y": {
+    "condition": "gercek",
+    "clip": "easylistening_02",
+    "track_id": "track_1359937"
+  },
+  "grup08_Z": {
+    "condition": "uretilen",
+    "clip": "easylistening_02",
+    "track_id": "track_1359937"
+  },
+  "grup09_X": {
+    "condition": "kaba_gercek",
+    "clip": "electronic_01",
+    "track_id": "track_0029866"
+  },
+  "grup09_Y": {
+    "condition": "uretilen",
+    "clip": "electronic_01",
+    "track_id": "track_0029866"
+  },
+  "grup09_Z": {
+    "condition": "gercek",
+    "clip": "electronic_01",
+    "track_id": "track_0029866"
+  },
+  "grup10_X": {
+    "condition": "kaba_gercek",
+    "clip": "electronic_02",
+    "track_id": "track_0728928"
+  },
+  "grup10_Y": {
+    "condition": "uretilen",
+    "clip": "electronic_02",
+    "track_id": "track_0728928"
+  },
+  "grup10_Z": {
+    "condition": "gercek",
+    "clip": "electronic_02",
+    "track_id": "track_0728928"
+  },
+  "grup11_X": {
+    "condition": "gercek",
+    "clip": "jazz_01",
+    "track_id": "track_1027608"
+  },
+  "grup11_Y": {
+    "condition": "kaba_gercek",
+    "clip": "jazz_01",
+    "track_id": "track_1027608"
+  },
+  "grup11_Z": {
+    "condition": "uretilen",
+    "clip": "jazz_01",
+    "track_id": "track_1027608"
+  },
+  "grup12_X": {
+    "condition": "kaba_gercek",
+    "clip": "jazz_02",
+    "track_id": "track_1316311"
+  },
+  "grup12_Y": {
+    "condition": "uretilen",
+    "clip": "jazz_02",
+    "track_id": "track_1316311"
+  },
+  "grup12_Z": {
+    "condition": "gercek",
+    "clip": "jazz_02",
+    "track_id": "track_1316311"
+  },
+  "grup13_X": {
+    "condition": "gercek",
+    "clip": "lofi_01",
+    "track_id": "lofi_a2cf96da00"
+  },
+  "grup13_Y": {
+    "condition": "uretilen",
+    "clip": "lofi_01",
+    "track_id": "lofi_a2cf96da00"
+  },
+  "grup13_Z": {
+    "condition": "kaba_gercek",
+    "clip": "lofi_01",
+    "track_id": "lofi_a2cf96da00"
+  },
+  "grup14_X": {
+    "condition": "uretilen",
+    "clip": "lofi_02",
+    "track_id": "lofi_6c970a22cf"
+  },
+  "grup14_Y": {
+    "condition": "kaba_gercek",
+    "clip": "lofi_02",
+    "track_id": "lofi_6c970a22cf"
+  },
+  "grup14_Z": {
+    "condition": "gercek",
+    "clip": "lofi_02",
+    "track_id": "lofi_6c970a22cf"
+  },
+  "grup15_X": {
+    "condition": "gercek",
+    "clip": "newage_01",
+    "track_id": "track_1099222"
+  },
+  "grup15_Y": {
+    "condition": "kaba_gercek",
+    "clip": "newage_01",
+    "track_id": "track_1099222"
+  },
+  "grup15_Z": {
+    "condition": "uretilen",
+    "clip": "newage_01",
+    "track_id": "track_1099222"
+  },
+  "grup16_X": {
+    "condition": "kaba_gercek",
+    "clip": "newage_02",
+    "track_id": "track_1089299"
+  },
+  "grup16_Y": {
+    "condition": "gercek",
+    "clip": "newage_02",
+    "track_id": "track_1089299"
+  },
+  "grup16_Z": {
+    "condition": "uretilen",
+    "clip": "newage_02",
+    "track_id": "track_1089299"
+  },
+  "grup17_X": {
+    "condition": "gercek",
+    "clip": "other_01",
+    "track_id": "track_0347841"
+  },
+  "grup17_Y": {
+    "condition": "kaba_gercek",
+    "clip": "other_01",
+    "track_id": "track_0347841"
+  },
+  "grup17_Z": {
+    "condition": "uretilen",
+    "clip": "other_01",
+    "track_id": "track_0347841"
+  },
+  "grup18_X": {
+    "condition": "kaba_gercek",
+    "clip": "other_02",
+    "track_id": "track_0347852"
+  },
+  "grup18_Y": {
+    "condition": "gercek",
+    "clip": "other_02",
+    "track_id": "track_0347852"
+  },
+  "grup18_Z": {
+    "condition": "uretilen",
+    "clip": "other_02",
+    "track_id": "track_0347852"
+  },
+  "grup19_X": {
+    "condition": "gercek",
+    "clip": "soundtrack_01",
+    "track_id": "track_1044814"
+  },
+  "grup19_Y": {
+    "condition": "kaba_gercek",
+    "clip": "soundtrack_01",
+    "track_id": "track_1044814"
+  },
+  "grup19_Z": {
+    "condition": "uretilen",
+    "clip": "soundtrack_01",
+    "track_id": "track_1044814"
+  },
+  "grup20_X": {
+    "condition": "uretilen",
+    "clip": "soundtrack_02",
+    "track_id": "track_1167893"
+  },
+  "grup20_Y": {
+    "condition": "gercek",
+    "clip": "soundtrack_02",
+    "track_id": "track_1167893"
+  },
+  "grup20_Z": {
+    "condition": "kaba_gercek",
+    "clip": "soundtrack_02",
+    "track_id": "track_1167893"
+  }
+}

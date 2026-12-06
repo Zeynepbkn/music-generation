@@ -1,0 +1,47 @@
+{
+  "checkpoint": "experiments/transformer_style10/checkpoints/best.pt",
+  "tracks": 40,
+  "seconds": 30,
+  "level_match_kaba_gercek": [
+    1.0,
+    0.0037151701515540482,
+    0.001934984466060996,
+    0.0017801857087761165
+  ],
+  "level_match_uretilen": [
+    0.001431888504885137,
+    0.0011609906796365976,
+    0.0009287925437092781,
+    0.001006191922351718
+  ],
+  "pitch_change": {
+    "mean": {
+      "gercek": 0.23185937479138374,
+      "kaba_gercek": 0.22595147006213664,
+      "uretilen": 0.2197683949023485
+    },
+    "p_kaba_vs_gercek": 0.23173732552095316,
+    "p_kaba_vs_uretilen": 0.5099141109240009,
+    "p_uretilen_vs_gercek": 0.3611039877814619
+  },
+  "chroma_clarity": {
+    "mean": {
+      "gercek": 0.1875310980808138,
+      "kaba_gercek": 0.16658054381811355,
+      "uretilen": 0.21007820067747662
+    },
+    "p_kaba_vs_gercek": 6.9107463787076995e-06,
+    "p_kaba_vs_uretilen": 0.03944668134499807,
+    "p_uretilen_vs_gercek": 0.30106151267864334
+  },
+  "quiet_fraction": {
+    "mean": {
+      "gercek": 0.00023219814241486335,
+      "kaba_gercek": 0.00021284829721362198,
+      "uretilen": 0.06348684210526316
+    },
+    "p_kaba_vs_gercek": 0.7054569861112734,
+    "p_kaba_vs_uretilen": 6.766424437962461e-07,
+    "p_uretilen_vs_gercek": 5.372005190565124e-07
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "verdict": "data_matters",
+  "reasons": [
+    "validation loss +0.6272 nats with less data (threshold 0.03)"
+  ],
+  "thresholds": {
+    "loss_gap": 0.03,
+    "audio_gap": 0.02,
+    "alpha": 0.05
+  },
+  "val_loss": {
+    "full": 5.3808,
+    "full_step": 44000,
+    "part": 6.008,
+    "part_step": 18000,
+    "gap": 0.6272000000000002
+  },
+  "audio_conditional": {
+    "pitch_change": {
+      "full": 0.19529681857675313,
+      "part": 0.20208466304466127,
+      "diff": 0.006787844467908144,
+      "p": 0.6850159026034817
+    },
+    "chroma_clarity": {
+      "full": 0.1717650279822455,
+      "part": 0.20275809923450624,
+      "diff": 0.03099307125226074,
+      "p": 0.11185002994352544
+    }
+  }
+}

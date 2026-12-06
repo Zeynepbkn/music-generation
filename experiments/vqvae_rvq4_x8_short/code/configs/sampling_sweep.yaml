@@ -1,0 +1,16 @@
+# Ç7 (docs/quality_issues_and_fixes.md): sampling settings tried with a trained Transformer, no retraining.
+# Every combination of the grid is generated; results/transformer/diagnostics/<run>/sampling/<settings>/ keeps each one
+# and sampling_sweep.csv collects them. Finished combinations are skipped on a rerun.
+checkpoint: outputs/runs/transformer_main/best.pt
+seed: 0
+per_style: 4          # validation tracks per style used as prompts (10 styles -> 40 prompts)
+gen_seconds: 30
+gen_batch: 10         # prompts generated together; CFG doubles the batch
+wavs_per_style: 1     # listening files per setting, rendered with the flow renderer
+unconditional: false  # the no-tag baseline is in the default-settings run of transformer_diagnostics.py
+# out_dir / wav_dir: optional; default results/transformer/diagnostics/<run> and outputs/diagnostics/<run>
+
+grid:
+  cfg_scale: [1.5, 3.0, 5.0]
+  temperature: [1.0, 1.1, 1.2]
+  top_k: [250, 0]     # 0 = off

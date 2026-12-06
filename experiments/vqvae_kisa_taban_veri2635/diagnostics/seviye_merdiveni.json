@@ -1,0 +1,23 @@
+{
+  "checkpoint": "experiments/vqvae_kisa_taban_veri2635/checkpoints/best.pt",
+  "step": 8000,
+  "tracks": 299,
+  "level_dropout": 0,
+  "chroma_weight": 0,
+  "levels_0-0": {
+    "l1_db": 4.989073428023221,
+    "chroma_corr": 0.4832665067992009
+  },
+  "levels_0-1": {
+    "l1_db": 4.226357371512066,
+    "chroma_corr": 0.6391634214975742
+  },
+  "levels_0-2": {
+    "l1_db": 3.9313044699538113,
+    "chroma_corr": 0.6876216764560313
+  },
+  "levels_0-3": {
+    "l1_db": 3.8196991327215595,
+    "chroma_corr": 0.7043490103384981
+  }
+}

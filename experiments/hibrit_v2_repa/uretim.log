@@ -1,0 +1,92 @@
+2026-12-01 16:48:41 nota_hedefi: shard 3/4: 825 tracks, 825 to do
+2026-12-01 16:48:41 nota_hedefi: shard 2/4: 825 tracks, 825 to do
+2026-12-01 16:48:41 nota_hedefi: shard 0/4: 825 tracks, 825 to do
+2026-12-01 16:48:41 nota_hedefi: shard 1/4: 825 tracks, 825 to do
+2026-12-01 17:06:55 nota_hedefi: shard 2: 200/825, 14.1 h audio in 0.30 h, ETA 0.95 h
+2026-12-01 17:07:01 nota_hedefi: shard 3: 200/825, 14.1 h audio in 0.31 h, ETA 0.96 h
+2026-12-01 17:08:06 nota_hedefi: shard 1: 200/825, 14.9 h audio in 0.32 h, ETA 1.01 h
+2026-12-01 17:08:19 nota_hedefi: shard 0: 200/825, 15.1 h audio in 0.33 h, ETA 1.02 h
+2026-12-01 17:24:33 nota_hedefi: shard 3: 400/825, 26.2 h audio in 0.60 h, ETA 0.64 h
+2026-12-01 17:25:46 nota_hedefi: shard 2: 400/825, 27.2 h audio in 0.62 h, ETA 0.66 h
+2026-12-01 17:27:04 nota_hedefi: shard 1: 400/825, 28.0 h audio in 0.64 h, ETA 0.68 h
+2026-12-01 17:27:06 nota_hedefi: shard 0: 400/825, 28.2 h audio in 0.64 h, ETA 0.68 h
+2026-12-01 17:42:35 nota_hedefi: shard 3: 600/825, 39.8 h audio in 0.90 h, ETA 0.34 h
+2026-12-01 17:44:13 nota_hedefi: shard 1: 600/825, 41.1 h audio in 0.93 h, ETA 0.35 h
+2026-12-01 17:44:48 nota_hedefi: shard 2: 600/825, 41.6 h audio in 0.94 h, ETA 0.35 h
+2026-12-01 17:45:37 nota_hedefi: shard 0: 600/825, 42.2 h audio in 0.95 h, ETA 0.36 h
+2026-12-01 17:54:11 calistir: chain started; preregistration sha256=2ab4b201c31b631feb5148c29277a3080bc12558e05803ec2312d2b10025c265 (code tests passed: training/resume/rollback/gate/generation/measures)
+2026-12-01 17:58:57 nota_hedefi: shard 3: 800/825, 52.5 h audio in 1.17 h, ETA 0.04 h
+2026-12-01 18:00:41 nota_hedefi: shard 2: 800/825, 54.1 h audio in 1.20 h, ETA 0.04 h
+2026-12-01 18:00:43 nota_hedefi: shard 3: 825/825, 54.1 h audio in 1.20 h, ETA 0.00 h
+2026-12-01 18:01:20 nota_hedefi: shard 1: 800/825, 54.7 h audio in 1.21 h, ETA 0.04 h
+2026-12-01 18:01:38 nota_hedefi: shard 0: 800/825, 55.1 h audio in 1.22 h, ETA 0.04 h
+2026-12-01 18:02:04 nota_hedefi: shard 2: 825/825, 55.5 h audio in 1.22 h, ETA 0.00 h
+2026-12-01 18:02:53 nota_hedefi: shard 1: 825/825, 56.4 h audio in 1.24 h, ETA 0.00 h
+2026-12-01 18:03:27 nota_hedefi: shard 0: 825/825, 57.2 h audio in 1.25 h, ETA 0.00 h
+2026-12-01 18:04:51 egit: speed test 120.7M params, 0.613 s/step, GPU 12.6 GB -> max_steps = min(300000, floor(24 h / step)) = 140969
+2026-12-01 18:04:55 egit: preregistration sha256=2ab4b201c31b631feb5148c29277a3080bc12558e05803ec2312d2b10025c265; 120.7M params, train 3001 val 299, max_steps 140969, val every 4000, patience 10
+2026-12-01 18:05:14 egit: step 0 val_flow 2.03946 val_repa 0.69440
+2026-12-01 18:45:36 egit: step 4000/140969 val_flow 1.66042 val_repa 0.37545 best 1.66042 NEW BEST (0.67 h)
+2026-12-01 19:25:42 egit: step 8000/140969 val_flow 1.44135 val_repa 0.36613 best 1.44135 NEW BEST (1.33 h)
+2026-12-01 20:05:46 egit: step 12000/140969 val_flow 1.39370 val_repa 0.36554 best 1.39370 NEW BEST (2.00 h)
+2026-12-01 20:45:50 egit: step 16000/140969 val_flow 1.32125 val_repa 0.36522 best 1.32125 NEW BEST (2.66 h)
+2026-12-01 20:46:26 egit: short-run gate: silent/NaN 0/10, PQ 5.955, noise 5.428 (needs >= 5.928) -> PASS
+2026-12-01 21:26:29 egit: step 20000/140969 val_flow 1.23098 val_repa 0.36490 best 1.23098 NEW BEST (3.32 h)
+2026-12-01 22:06:34 egit: step 24000/140969 val_flow 1.18462 val_repa 0.36457 best 1.18462 NEW BEST (3.99 h)
+2026-12-01 22:46:43 egit: step 28000/140969 val_flow 1.16478 val_repa 0.36428 best 1.16478 NEW BEST (4.65 h)
+2026-12-01 23:26:50 egit: step 32000/140969 val_flow 1.15098 val_repa 0.36403 best 1.15098 NEW BEST (5.32 h)
+2026-12-02 00:06:55 egit: step 36000/140969 val_flow 1.14071 val_repa 0.36383 best 1.14071 NEW BEST (5.98 h)
+2026-12-02 00:47:00 egit: step 40000/140969 val_flow 1.13249 val_repa 0.36370 best 1.13249 NEW BEST (6.64 h)
+2026-12-02 01:27:06 egit: step 44000/140969 val_flow 1.12581 val_repa 0.36359 best 1.12581 NEW BEST (7.31 h)
+2026-12-02 02:07:11 egit: step 48000/140969 val_flow 1.12000 val_repa 0.36350 best 1.12000 NEW BEST (7.97 h)
+2026-12-02 02:47:17 egit: step 52000/140969 val_flow 1.11531 val_repa 0.36342 best 1.11531 NEW BEST (8.64 h)
+2026-12-02 03:27:24 egit: step 56000/140969 val_flow 1.11127 val_repa 0.36335 best 1.11127 NEW BEST (9.30 h)
+2026-12-02 04:07:33 egit: step 60000/140969 val_flow 1.10787 val_repa 0.36329 best 1.10787 NEW BEST (9.96 h)
+2026-12-02 04:47:39 egit: step 64000/140969 val_flow 1.10486 val_repa 0.36324 best 1.10486 NEW BEST (10.63 h)
+2026-12-02 05:27:45 egit: step 68000/140969 val_flow 1.10226 val_repa 0.36319 best 1.10226 NEW BEST (11.29 h)
+2026-12-02 06:07:50 egit: step 72000/140969 val_flow 1.10007 val_repa 0.36317 best 1.10007 NEW BEST (11.96 h)
+2026-12-02 06:47:56 egit: step 76000/140969 val_flow 1.09801 val_repa 0.36313 best 1.09801 NEW BEST (12.62 h)
+2026-12-02 07:28:02 egit: step 80000/140969 val_flow 1.09638 val_repa 0.36311 best 1.09638 NEW BEST (13.28 h)
+2026-12-02 08:08:07 egit: step 84000/140969 val_flow 1.09495 val_repa 0.36308 best 1.09495 NEW BEST (13.95 h)
+2026-12-02 08:48:12 egit: step 88000/140969 val_flow 1.09389 val_repa 0.36306 best 1.09389 NEW BEST (14.61 h)
+2026-12-02 09:28:19 egit: step 92000/140969 val_flow 1.09281 val_repa 0.36305 best 1.09281 NEW BEST (15.28 h)
+2026-12-02 10:08:13 egit: step 96000/140969 val_flow 1.09190 val_repa 0.36303 best 1.09190 NEW BEST (15.94 h)
+2026-12-02 10:47:58 egit: step 100000/140969 val_flow 1.09104 val_repa 0.36302 best 1.09104 NEW BEST (16.60 h)
+2026-12-02 11:27:43 egit: step 104000/140969 val_flow 1.09035 val_repa 0.36301 best 1.09035 NEW BEST (17.25 h)
+2026-12-02 12:07:27 egit: step 108000/140969 val_flow 1.08980 val_repa 0.36300 best 1.08980 NEW BEST (17.91 h)
+2026-12-02 12:47:15 egit: step 112000/140969 val_flow 1.08907 val_repa 0.36299 best 1.08907 NEW BEST (18.57 h)
+2026-12-02 13:27:00 egit: step 116000/140969 val_flow 1.08875 val_repa 0.36298 best 1.08875 NEW BEST (19.23 h)
+2026-12-02 14:06:45 egit: step 120000/140969 val_flow 1.08834 val_repa 0.36297 best 1.08834 NEW BEST (19.89 h)
+2026-12-02 14:46:32 egit: step 124000/140969 val_flow 1.08805 val_repa 0.36297 best 1.08805 NEW BEST (20.55 h)
+2026-12-02 15:26:24 egit: step 128000/140969 val_flow 1.08775 val_repa 0.36297 best 1.08775 NEW BEST (21.20 h)
+2026-12-02 16:06:10 egit: step 132000/140969 val_flow 1.08751 val_repa 0.36296 best 1.08751 NEW BEST (21.86 h)
+2026-12-02 16:45:55 egit: step 136000/140969 val_flow 1.08726 val_repa 0.36296 best 1.08726 NEW BEST (22.52 h)
+2026-12-02 17:25:40 egit: step 140000/140969 val_flow 1.08707 val_repa 0.36295 best 1.08707 NEW BEST (23.18 h)
+2026-12-02 17:35:30 egit: step 140969/140969 val_flow 1.08708 val_repa 0.36295 best 1.08707 no improvement 1/10 (23.33 h)
+2026-12-02 17:35:32 egit: done at step 140969, best val_flow 1.08707, rollbacks 0, max_steps reached
+2026-12-02 17:39:04 uret: hibrit_v2 100 clips (100 new) -> kesitler\olcum\hibrit_v2 (step 140000)
+2026-12-02 17:41:04 uret: hibrit_v1 100 clips (100 new) -> kesitler\olcum\hibrit_v1 (step 34000)
+2026-12-02 17:44:03 v2_aday_uret: ace_sifir 100 clips (100 new) -> ..\..\hibrit_v2_repa\kesitler\olcum\ace_sifir
+2026-12-02 17:57:39 sifirdan_uret: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt step 100000: 100 clips (100 new) -> kesitler\olcum\sifirdan
+2026-12-02 17:58:06 olc: gercek 279 validation clips (listening tracks left out)
+2026-12-02 17:59:50 olc: gercek: 279 clips embedded
+2026-12-02 18:00:12 olc: hibrit_v2: 100 clips embedded
+2026-12-02 18:00:33 olc: hibrit_v1: 100 clips embedded
+2026-12-02 18:00:57 olc: sifirdan: 100 clips embedded
+2026-12-02 18:01:19 olc: ace_sifir: 100 clips embedded
+2026-12-02 18:01:22 olc: gercek: FAD 0.105 KAD 1.30 CLAP-stil 0.316 (0.30) KL 0.497 PQ 7.79 E1 3/279
+2026-12-02 18:01:22 olc: hibrit_v2: FAD 0.313 KAD 22.26 CLAP-stil 0.299 (0.33) KL 0.411 PQ 7.50 E1 7/100
+2026-12-02 18:01:23 olc: hibrit_v1: FAD 0.468 KAD 57.32 CLAP-stil 0.264 (0.23) KL 0.427 PQ 7.14 E1 2/100
+2026-12-02 18:01:23 olc: sifirdan: FAD 0.702 KAD 155.77 CLAP-stil 0.242 (0.27) KL 0.587 PQ 6.88 E1 16/100
+2026-12-02 18:01:23 olc: ace_sifir: FAD 0.481 KAD 149.18 CLAP-stil 0.266 (0.19) KL 0.446 PQ 8.30 E1 1/100
+2026-12-02 18:01:23 olc: E1 hibrit_v2 7/100 (limit > 20) -> E1 passed: listening
+2026-12-02 18:02:46 melodi_olc: gercek (279): nota 0.900, baslangic/s 14.23, entropi 2.517, ton 0.808
+2026-12-02 18:03:14 melodi_olc: hibrit_v2 (100): nota 0.933, baslangic/s 16.79, entropi 2.507, ton 0.821
+2026-12-02 18:03:42 melodi_olc: hibrit_v1 (100): nota 0.934, baslangic/s 22.73, entropi 2.523, ton 0.809
+2026-12-02 18:04:09 melodi_olc: sifirdan (100): nota 0.733, baslangic/s 11.15, entropi 2.454, ton 0.749
+2026-12-02 18:04:37 melodi_olc: ace_sifir (100): nota 0.822, baslangic/s 10.62, entropi 2.696, ton 0.819
+2026-12-02 18:05:33 uret: hibrit_v2 20 clips (20 new) -> kesitler\dinleme\hibrit_v2 (step 140000)
+2026-12-02 18:05:57 uret: hibrit_v1 20 clips (20 new) -> kesitler\dinleme\hibrit_v1 (step 34000)
+2026-12-02 18:08:53 sifirdan_uret: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt step 100000: 20 clips (20 new) -> kesitler\dinleme\sifirdan
+2026-12-02 18:09:01 dinleme_sayfasi: 20 groups x 4 clips -> dinleme\sayfa
+2026-12-02 23:46:33 analiz: zeynep groups=20 -> Fark gösterilemedi: ölçek + REPA bu veriyle yetmedi; sonraki aday veri büyütme

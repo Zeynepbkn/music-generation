@@ -1,0 +1,35 @@
+W1122 22:56:53.899000 1340 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+2026-11-22 22:56:54.126 +03:00 | WARNING  | acestep.training.trainer:<module>:40 - bitsandbytes not installed. Using standard AdamW.
+v2_egit: rank 64 alpha 64 lr 0.0001 max 100 epochs, checkpoint every 5, patience 3
+2026-11-22 22:56:57.529 +03:00 | INFO     | acestep.training.data_module:__init__:90 - PreprocessedTensorDataset: 30 samples from C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\v2\val_tensor
+2026-11-22 22:56:59.678 +03:00 | INFO     | acestep.training.lora_injection:inject_lora_into_dit:232 - LoRA injected into DiT decoder:
+2026-11-22 22:56:59.678 +03:00 | INFO     | acestep.training.lora_injection:inject_lora_into_dit:233 -   Total parameters: 2,437,912,710
+2026-11-22 22:56:59.678 +03:00 | INFO     | acestep.training.lora_injection:inject_lora_into_dit:234 -   Trainable parameters: 44,040,192 (1.81%)
+2026-11-22 22:56:59.678 +03:00 | INFO     | acestep.training.lora_injection:inject_lora_into_dit:237 -   LoRA rank: 64, alpha: 64
+2026-11-22 22:56:59.720 +03:00 | INFO     | acestep.training.data_module:__init__:90 - PreprocessedTensorDataset: 200 samples from C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora_tensor
+[INFO] Loading model from C:\Users\zeyne\Desktop\music_creating_model_project\tools\ACE-Step-1.5\checkpoints\acestep-v15-turbo (variant=turbo, dtype=torch.bfloat16)
+[OK] Model loaded with attn_implementation=sdpa
+v2_egit: epoch 0 val_loss 1.21464 (best 1.21464 @ 0, no improvement for 0)
+Using bfloat16 Automatic Mixed Precision (AMP)
+2026-11-22 22:57:33.217 +03:00 | INFO     | acestep.training.lora_injection:_safe_enable_input_require_grads:50 - Skipping enable_input_require_grads for decoder: get_input_embeddings is not implemented (expected for DiT)
+v2_egit: epoch 5 val_loss 0.77765 (best 0.77765 @ 5, no improvement for 0)
+v2_egit: epoch 10 val_loss 0.75935 (best 0.75935 @ 10, no improvement for 0)
+v2_egit: epoch 15 val_loss 0.75218 (best 0.75218 @ 15, no improvement for 0)
+v2_egit: epoch 20 val_loss 0.74817 (best 0.74817 @ 20, no improvement for 0)
+v2_egit: epoch 25 val_loss 0.74626 (best 0.74626 @ 25, no improvement for 0)
+v2_egit: epoch 30 val_loss 0.74358 (best 0.74358 @ 30, no improvement for 0)
+v2_egit: epoch 35 val_loss 0.74261 (best 0.74261 @ 35, no improvement for 0)
+v2_egit: epoch 40 val_loss 0.74099 (best 0.74099 @ 40, no improvement for 0)
+v2_egit: epoch 45 val_loss 0.74040 (best 0.74040 @ 45, no improvement for 0)
+v2_egit: epoch 50 val_loss 0.73999 (best 0.73999 @ 50, no improvement for 0)
+v2_egit: epoch 55 val_loss 0.73924 (best 0.73924 @ 55, no improvement for 0)
+v2_egit: epoch 60 val_loss 0.73892 (best 0.73892 @ 60, no improvement for 0)
+v2_egit: epoch 65 val_loss 0.73863 (best 0.73863 @ 65, no improvement for 0)
+v2_egit: epoch 70 val_loss 0.73856 (best 0.73856 @ 70, no improvement for 0)
+v2_egit: epoch 75 val_loss 0.73836 (best 0.73836 @ 75, no improvement for 0)
+v2_egit: epoch 80 val_loss 0.73830 (best 0.73830 @ 80, no improvement for 0)
+v2_egit: epoch 85 val_loss 0.73824 (best 0.73824 @ 85, no improvement for 0)
+v2_egit: epoch 90 val_loss 0.73824 (best 0.73824 @ 90, no improvement for 0)
+v2_egit: epoch 95 val_loss 0.73825 (best 0.73824 @ 90, no improvement for 1)
+v2_egit: epoch 100 val_loss 0.73824 (best 0.73824 @ 100, no improvement for 0)
+v2_egit: done, b = 100, last checkpoint epoch 100

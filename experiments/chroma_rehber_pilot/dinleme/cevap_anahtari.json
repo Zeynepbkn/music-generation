@@ -1,0 +1,602 @@
+{
+  "grup01_X": {
+    "group": "grup01",
+    "version": "guided",
+    "style": "lofi",
+    "track_id": "lofi_6c970a22cf",
+    "seed": 1,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup01_Y": {
+    "group": "grup01",
+    "version": "real",
+    "style": "lofi",
+    "track_id": "lofi_6c970a22cf",
+    "seed": 1,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup01_Z": {
+    "group": "grup01",
+    "version": "baseline",
+    "style": "lofi",
+    "track_id": "lofi_6c970a22cf",
+    "seed": 1,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup02_X": {
+    "group": "grup02",
+    "version": "baseline",
+    "style": "easylistening",
+    "track_id": "track_1079635",
+    "seed": 2,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup02_Y": {
+    "group": "grup02",
+    "version": "real",
+    "style": "easylistening",
+    "track_id": "track_1079635",
+    "seed": 2,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup02_Z": {
+    "group": "grup02",
+    "version": "guided",
+    "style": "easylistening",
+    "track_id": "track_1079635",
+    "seed": 2,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup03_X": {
+    "group": "grup03",
+    "version": "baseline",
+    "style": "ambient",
+    "track_id": "track_1224892",
+    "seed": 3,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup03_Y": {
+    "group": "grup03",
+    "version": "guided",
+    "style": "ambient",
+    "track_id": "track_1224892",
+    "seed": 3,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup03_Z": {
+    "group": "grup03",
+    "version": "real",
+    "style": "ambient",
+    "track_id": "track_1224892",
+    "seed": 3,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup04_X": {
+    "group": "grup04",
+    "version": "guided",
+    "style": "lofi",
+    "track_id": "lofi_9a5adfb384",
+    "seed": 4,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup04_Y": {
+    "group": "grup04",
+    "version": "baseline",
+    "style": "lofi",
+    "track_id": "lofi_9a5adfb384",
+    "seed": 4,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup04_Z": {
+    "group": "grup04",
+    "version": "real",
+    "style": "lofi",
+    "track_id": "lofi_9a5adfb384",
+    "seed": 4,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup05_X": {
+    "group": "grup05",
+    "version": "guided",
+    "style": "newage",
+    "track_id": "track_1048090",
+    "seed": 5,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup05_Y": {
+    "group": "grup05",
+    "version": "real",
+    "style": "newage",
+    "track_id": "track_1048090",
+    "seed": 5,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup05_Z": {
+    "group": "grup05",
+    "version": "baseline",
+    "style": "newage",
+    "track_id": "track_1048090",
+    "seed": 5,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup06_X": {
+    "group": "grup06",
+    "version": "guided",
+    "style": "other",
+    "track_id": "track_0347819",
+    "seed": 6,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup06_Y": {
+    "group": "grup06",
+    "version": "baseline",
+    "style": "other",
+    "track_id": "track_0347819",
+    "seed": 6,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup06_Z": {
+    "group": "grup06",
+    "version": "real",
+    "style": "other",
+    "track_id": "track_0347819",
+    "seed": 6,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup07_X": {
+    "group": "grup07",
+    "version": "baseline",
+    "style": "jazz",
+    "track_id": "track_0377213",
+    "seed": 7,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup07_Y": {
+    "group": "grup07",
+    "version": "guided",
+    "style": "jazz",
+    "track_id": "track_0377213",
+    "seed": 7,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup07_Z": {
+    "group": "grup07",
+    "version": "real",
+    "style": "jazz",
+    "track_id": "track_0377213",
+    "seed": 7,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup08_X": {
+    "group": "grup08",
+    "version": "real",
+    "style": "soundtrack",
+    "track_id": "track_1044819",
+    "seed": 8,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup08_Y": {
+    "group": "grup08",
+    "version": "baseline",
+    "style": "soundtrack",
+    "track_id": "track_1044819",
+    "seed": 8,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup08_Z": {
+    "group": "grup08",
+    "version": "guided",
+    "style": "soundtrack",
+    "track_id": "track_1044819",
+    "seed": 8,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup09_X": {
+    "group": "grup09",
+    "version": "real",
+    "style": "jazz",
+    "track_id": "track_1328152",
+    "seed": 9,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup09_Y": {
+    "group": "grup09",
+    "version": "guided",
+    "style": "jazz",
+    "track_id": "track_1328152",
+    "seed": 9,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup09_Z": {
+    "group": "grup09",
+    "version": "baseline",
+    "style": "jazz",
+    "track_id": "track_1328152",
+    "seed": 9,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup10_X": {
+    "group": "grup10",
+    "version": "real",
+    "style": "chillout",
+    "track_id": "track_1367652",
+    "seed": 10,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup10_Y": {
+    "group": "grup10",
+    "version": "baseline",
+    "style": "chillout",
+    "track_id": "track_1367652",
+    "seed": 10,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup10_Z": {
+    "group": "grup10",
+    "version": "guided",
+    "style": "chillout",
+    "track_id": "track_1367652",
+    "seed": 10,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup11_X": {
+    "group": "grup11",
+    "version": "baseline",
+    "style": "electronic",
+    "track_id": "track_1211802",
+    "seed": 11,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup11_Y": {
+    "group": "grup11",
+    "version": "real",
+    "style": "electronic",
+    "track_id": "track_1211802",
+    "seed": 11,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup11_Z": {
+    "group": "grup11",
+    "version": "guided",
+    "style": "electronic",
+    "track_id": "track_1211802",
+    "seed": 11,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup12_X": {
+    "group": "grup12",
+    "version": "real",
+    "style": "classical",
+    "track_id": "track_1001063",
+    "seed": 12,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup12_Y": {
+    "group": "grup12",
+    "version": "baseline",
+    "style": "classical",
+    "track_id": "track_1001063",
+    "seed": 12,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup12_Z": {
+    "group": "grup12",
+    "version": "guided",
+    "style": "classical",
+    "track_id": "track_1001063",
+    "seed": 12,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup13_X": {
+    "group": "grup13",
+    "version": "baseline",
+    "style": "electronic",
+    "track_id": "track_0029871",
+    "seed": 13,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup13_Y": {
+    "group": "grup13",
+    "version": "guided",
+    "style": "electronic",
+    "track_id": "track_0029871",
+    "seed": 13,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup13_Z": {
+    "group": "grup13",
+    "version": "real",
+    "style": "electronic",
+    "track_id": "track_0029871",
+    "seed": 13,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup14_X": {
+    "group": "grup14",
+    "version": "guided",
+    "style": "classical",
+    "track_id": "track_0356463",
+    "seed": 14,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup14_Y": {
+    "group": "grup14",
+    "version": "baseline",
+    "style": "classical",
+    "track_id": "track_0356463",
+    "seed": 14,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup14_Z": {
+    "group": "grup14",
+    "version": "real",
+    "style": "classical",
+    "track_id": "track_0356463",
+    "seed": 14,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup15_X": {
+    "group": "grup15",
+    "version": "baseline",
+    "style": "newage",
+    "track_id": "track_1089300",
+    "seed": 15,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup15_Y": {
+    "group": "grup15",
+    "version": "guided",
+    "style": "newage",
+    "track_id": "track_1089300",
+    "seed": 15,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup15_Z": {
+    "group": "grup15",
+    "version": "real",
+    "style": "newage",
+    "track_id": "track_1089300",
+    "seed": 15,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup16_X": {
+    "group": "grup16",
+    "version": "guided",
+    "style": "easylistening",
+    "track_id": "track_1100289",
+    "seed": 16,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup16_Y": {
+    "group": "grup16",
+    "version": "baseline",
+    "style": "easylistening",
+    "track_id": "track_1100289",
+    "seed": 16,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup16_Z": {
+    "group": "grup16",
+    "version": "real",
+    "style": "easylistening",
+    "track_id": "track_1100289",
+    "seed": 16,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup17_X": {
+    "group": "grup17",
+    "version": "guided",
+    "style": "soundtrack",
+    "track_id": "track_0756960",
+    "seed": 17,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup17_Y": {
+    "group": "grup17",
+    "version": "baseline",
+    "style": "soundtrack",
+    "track_id": "track_0756960",
+    "seed": 17,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup17_Z": {
+    "group": "grup17",
+    "version": "real",
+    "style": "soundtrack",
+    "track_id": "track_0756960",
+    "seed": 17,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup18_X": {
+    "group": "grup18",
+    "version": "guided",
+    "style": "chillout",
+    "track_id": "track_1167877",
+    "seed": 18,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup18_Y": {
+    "group": "grup18",
+    "version": "baseline",
+    "style": "chillout",
+    "track_id": "track_1167877",
+    "seed": 18,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup18_Z": {
+    "group": "grup18",
+    "version": "real",
+    "style": "chillout",
+    "track_id": "track_1167877",
+    "seed": 18,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup19_X": {
+    "group": "grup19",
+    "version": "guided",
+    "style": "other",
+    "track_id": "track_0347841",
+    "seed": 19,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup19_Y": {
+    "group": "grup19",
+    "version": "real",
+    "style": "other",
+    "track_id": "track_0347841",
+    "seed": 19,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup19_Z": {
+    "group": "grup19",
+    "version": "baseline",
+    "style": "other",
+    "track_id": "track_0347841",
+    "seed": 19,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup20_X": {
+    "group": "grup20",
+    "version": "real",
+    "style": "ambient",
+    "track_id": "track_0116600",
+    "seed": 20,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup20_Y": {
+    "group": "grup20",
+    "version": "baseline",
+    "style": "ambient",
+    "track_id": "track_0116600",
+    "seed": 20,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  },
+  "grup20_Z": {
+    "group": "grup20",
+    "version": "guided",
+    "style": "ambient",
+    "track_id": "track_0116600",
+    "seed": 20,
+    "frames": 215,
+    "source_start": 0,
+    "acoustic_teacher_forcing": false
+  }
+}

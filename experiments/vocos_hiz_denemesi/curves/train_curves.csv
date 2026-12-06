@@ -1,0 +1,7 @@
+run,step,mel_loss,gen_loss,feature_matching,disc_loss,steps_per_s
+vocos_hiz_denemesi,100,1.5631,1.307,0.432,1.939,1.69
+vocos_hiz_denemesi,200,1.0595,1.385,1.103,1.799,4.18
+vocos_hiz_denemesi,300,0.8532,1.961,2.863,1.412,4.18
+vocos_hiz_denemesi,400,0.7570,2.450,4.541,1.125,4.18
+vocos_hiz_denemesi,500,0.6853,2.664,5.404,0.838,4.18
+vocos_hiz_denemesi,600,0.6649,2.655,5.340,0.759,4.18

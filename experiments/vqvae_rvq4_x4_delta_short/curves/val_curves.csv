@@ -1,0 +1,5 @@
+run,step,val_loss,val_l1_db,perplexity,code_usage_pct
+vqvae_rvq4_x4_delta_short,2000,0.4242,4.58,979,100
+vqvae_rvq4_x4_delta_short,4000,0.3775,4.06,1004,100
+vqvae_rvq4_x4_delta_short,6000,0.3563,3.81,1008,100
+vqvae_rvq4_x4_delta_short,8000,0.3513,3.75,1009,100

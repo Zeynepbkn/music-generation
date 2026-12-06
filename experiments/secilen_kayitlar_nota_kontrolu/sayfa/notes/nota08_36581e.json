@@ -1,0 +1,97 @@
+{
+  "id": "nota08_36581e",
+  "source": {
+    "id": "aday12_fe68f1",
+    "track_id": "track_1270630",
+    "style": "jazz",
+    "artist": "artist_336871",
+    "source_path": "data/raw/jamendo/jazz/1270630.low.flac",
+    "source_split": "train",
+    "clean_start_seconds": "136.67265306122448",
+    "start_token": "2943",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\tur_basina_2\\sayfa\\audio\\aday12_fe68f1.wav",
+    "excerpt_sha256": "fe68f186c7c437ad8925633c87e1d6f8f50131a5ec6b1c05eb02f3ed2d54fc11",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\tur_basina_2"
+  },
+  "style": "jazz",
+  "track_id": "track_1270630",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "36581efaa7dd8241f9dcbaac4161c4d988d5b168e10184e544dcee076125bc16",
+  "notes": 4,
+  "coverage": 0.051857553091137876,
+  "events": [
+    {
+      "start": 8.980317,
+      "end": 9.096417,
+      "midi": 72,
+      "note": "C5",
+      "voicing_probability": 0.9187803784866606,
+      "clean_source_start": 145.6529700612245,
+      "clean_source_end": 145.76907006122448,
+      "human_verified": false
+    },
+    {
+      "start": 12.5678,
+      "end": 12.74195,
+      "midi": 81,
+      "note": "A5",
+      "voicing_probability": 0.8478250385359087,
+      "clean_source_start": 149.24045306122449,
+      "clean_source_end": 149.41460306122448,
+      "human_verified": false
+    },
+    {
+      "start": 14.053878,
+      "end": 14.158367,
+      "midi": 81,
+      "note": "A5",
+      "voicing_probability": 0.7571601330199091,
+      "clean_source_start": 150.72653106122448,
+      "clean_source_end": 150.83102006122448,
+      "human_verified": false
+    },
+    {
+      "start": 14.518277,
+      "end": 14.901406,
+      "midi": 83,
+      "note": "B5",
+      "voicing_probability": 0.9050920826719473,
+      "clean_source_start": 151.1909300612245,
+      "clean_source_end": 151.5740590612245,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 8.980317,
+      "label": "unknown"
+    },
+    {
+      "start": 9.096417,
+      "end": 12.5678,
+      "label": "unknown"
+    },
+    {
+      "start": 12.74195,
+      "end": 14.053878,
+      "label": "unknown"
+    },
+    {
+      "start": 14.158367,
+      "end": 14.518277,
+      "label": "unknown"
+    },
+    {
+      "start": 14.901406,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

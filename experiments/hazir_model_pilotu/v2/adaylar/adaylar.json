@@ -1,0 +1,75 @@
+{
+  "b": 100,
+  "epochs": [
+    25,
+    50,
+    100
+  ],
+  "candidates": [
+    {
+      "name": "ace_sifir",
+      "epoch": 0,
+      "scale": 0.0
+    },
+    {
+      "name": "ep025_g025",
+      "epoch": 25,
+      "scale": 0.25
+    },
+    {
+      "name": "ep025_g050",
+      "epoch": 25,
+      "scale": 0.5
+    },
+    {
+      "name": "ep025_g075",
+      "epoch": 25,
+      "scale": 0.75
+    },
+    {
+      "name": "ep025_g100",
+      "epoch": 25,
+      "scale": 1.0
+    },
+    {
+      "name": "ep050_g025",
+      "epoch": 50,
+      "scale": 0.25
+    },
+    {
+      "name": "ep050_g050",
+      "epoch": 50,
+      "scale": 0.5
+    },
+    {
+      "name": "ep050_g075",
+      "epoch": 50,
+      "scale": 0.75
+    },
+    {
+      "name": "ep050_g100",
+      "epoch": 50,
+      "scale": 1.0
+    },
+    {
+      "name": "ep100_g025",
+      "epoch": 100,
+      "scale": 0.25
+    },
+    {
+      "name": "ep100_g050",
+      "epoch": 100,
+      "scale": 0.5
+    },
+    {
+      "name": "ep100_g075",
+      "epoch": 100,
+      "scale": 0.75
+    },
+    {
+      "name": "ep100_g100",
+      "epoch": 100,
+      "scale": 1.0
+    }
+  ]
+}

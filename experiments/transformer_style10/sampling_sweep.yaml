@@ -1,0 +1,19 @@
+# Ç7 (docs/quality_issues_and_fixes.md) on transformer_style10: sampling settings, no retraining.
+# Run: python src/eval/sampling_sweep.py --config experiments/transformer_style10/sampling_sweep.yaml
+# Writes into diagnostics/kesit4/ next to the baseline setting measured there (40 prompts, 4 clips per style), so the
+# baseline is reused; sampling_sweep.csv collects every setting. Finished settings are skipped on a rerun.
+checkpoint: experiments/transformer_style10/checkpoints/best.pt
+out_dir: experiments/transformer_style10/diagnostics/kesit4
+seed: 0
+per_style: 4          # validation tracks per style used as prompts (10 styles -> 40 prompts)
+gen_seconds: 30
+gen_batch: 10         # prompts generated together; CFG doubles the batch
+wavs_per_style: 4     # every prompt is rendered and measured
+unconditional: false  # the no-tag run is already in the baseline folder
+audio: true
+baseline: {cfg_scale: 3.0, temperature: 1.0, top_k: 250}   # the setting of every earlier diagnostics run
+
+grid:
+  cfg_scale: [1.0, 1.5, 3.0, 5.0]   # 1.0 = tags given but no guidance; the no-tag clips sounded slightly better
+  temperature: [1.0, 1.1, 1.2]
+  top_k: [250, 0]                   # 0 = off

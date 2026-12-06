@@ -1,0 +1,265 @@
+{
+  "metadata": {
+    "id": "klasik_01",
+    "track_id": "track_0147595",
+    "source_path": "data/raw/jamendo/classical/147595.low.flac",
+    "tags": "genre:classical|instrument:flute",
+    "source_split": "train",
+    "instrument": "flute",
+    "clean_start_seconds": 143.2671201814059,
+    "start_token": 3085,
+    "duration": 11.981496598639456,
+    "mel_alignment_db": 0.03076934814453125,
+    "excerpt_sha256": "288985ffa45944b2fe0414547a82769b844a084908fca7a93bef8f991123cce7",
+    "notes": 16,
+    "voiced_fraction": 0.9690222652468539,
+    "retained_note_seconds": 4.109931000000003,
+    "mean_voicing_probability": 0.590379545148131,
+    "human_verified": false,
+    "transcription_accuracy_unknown": true
+  },
+  "events": [
+    {
+      "start": 0.017415,
+      "end": 0.249615,
+      "midi": 67,
+      "note": "G4",
+      "voicing_probability": 0.9165256037974127,
+      "clean_source_start": 143.284535,
+      "clean_source_end": 143.516735,
+      "human_verified": false
+    },
+    {
+      "start": 1.259683,
+      "end": 1.457052,
+      "midi": 83,
+      "note": "B5",
+      "voicing_probability": 0.836292537189332,
+      "clean_source_start": 144.526803,
+      "clean_source_end": 144.724172,
+      "human_verified": false
+    },
+    {
+      "start": 2.43229,
+      "end": 2.59483,
+      "midi": 76,
+      "note": "E5",
+      "voicing_probability": 0.8202658172824661,
+      "clean_source_start": 145.69941,
+      "clean_source_end": 145.86195,
+      "human_verified": false
+    },
+    {
+      "start": 2.75737,
+      "end": 2.873469,
+      "midi": 77,
+      "note": "F5",
+      "voicing_probability": 0.8251588121569087,
+      "clean_source_start": 146.02449,
+      "clean_source_end": 146.140589,
+      "human_verified": false
+    },
+    {
+      "start": 3.361088,
+      "end": 3.488798,
+      "midi": 62,
+      "note": "D4",
+      "voicing_probability": 0.8491993557905488,
+      "clean_source_start": 146.628208,
+      "clean_source_end": 146.755918,
+      "human_verified": false
+    },
+    {
+      "start": 3.883537,
+      "end": 3.976417,
+      "midi": 84,
+      "note": "C6",
+      "voicing_probability": 0.8006028995527782,
+      "clean_source_start": 147.150657,
+      "clean_source_end": 147.243537,
+      "human_verified": false
+    },
+    {
+      "start": 3.976417,
+      "end": 4.127347,
+      "midi": 83,
+      "note": "B5",
+      "voicing_probability": 0.819386183956158,
+      "clean_source_start": 147.243537,
+      "clean_source_end": 147.394467,
+      "human_verified": false
+    },
+    {
+      "start": 4.893605,
+      "end": 5.021315,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.8951088132346977,
+      "clean_source_start": 148.160725,
+      "clean_source_end": 148.288435,
+      "human_verified": false
+    },
+    {
+      "start": 5.032925,
+      "end": 5.334785,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.9095497488309687,
+      "clean_source_start": 148.300045,
+      "clean_source_end": 148.601905,
+      "human_verified": false
+    },
+    {
+      "start": 5.369615,
+      "end": 5.892063,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.9223973632743135,
+      "clean_source_start": 148.636735,
+      "clean_source_end": 149.159183,
+      "human_verified": false
+    },
+    {
+      "start": 9.003537,
+      "end": 9.224127,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.8865346660011945,
+      "clean_source_start": 152.270657,
+      "clean_source_end": 152.491247,
+      "human_verified": false
+    },
+    {
+      "start": 9.258957,
+      "end": 9.560816,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.8774692844010813,
+      "clean_source_start": 152.526077,
+      "clean_source_end": 152.827936,
+      "human_verified": false
+    },
+    {
+      "start": 9.584036,
+      "end": 9.943946,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.9211048120781266,
+      "clean_source_start": 152.851156,
+      "clean_source_end": 153.211066,
+      "human_verified": false
+    },
+    {
+      "start": 9.978776,
+      "end": 10.907574,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.9268023982462484,
+      "clean_source_start": 153.245896,
+      "clean_source_end": 154.174694,
+      "human_verified": false
+    },
+    {
+      "start": 10.954014,
+      "end": 11.035283,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.8344415528005971,
+      "clean_source_start": 154.221134,
+      "clean_source_end": 154.302403,
+      "human_verified": false
+    },
+    {
+      "start": 11.499683,
+      "end": 11.685442,
+      "midi": 76,
+      "note": "E5",
+      "voicing_probability": 0.7919143462462045,
+      "clean_source_start": 154.766803,
+      "clean_source_end": 154.952562,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 0.017415,
+      "label": "unknown"
+    },
+    {
+      "start": 0.249615,
+      "end": 1.259683,
+      "label": "unknown"
+    },
+    {
+      "start": 1.457052,
+      "end": 2.43229,
+      "label": "unknown"
+    },
+    {
+      "start": 2.59483,
+      "end": 2.75737,
+      "label": "unknown"
+    },
+    {
+      "start": 2.873469,
+      "end": 3.361088,
+      "label": "unknown"
+    },
+    {
+      "start": 3.488798,
+      "end": 3.883537,
+      "label": "unknown"
+    },
+    {
+      "start": 4.127347,
+      "end": 4.893605,
+      "label": "unknown"
+    },
+    {
+      "start": 5.021315,
+      "end": 5.032925,
+      "label": "unknown"
+    },
+    {
+      "start": 5.334785,
+      "end": 5.369615,
+      "label": "unknown"
+    },
+    {
+      "start": 5.892063,
+      "end": 9.003537,
+      "label": "unknown"
+    },
+    {
+      "start": 9.224127,
+      "end": 9.258957,
+      "label": "unknown"
+    },
+    {
+      "start": 9.560816,
+      "end": 9.584036,
+      "label": "unknown"
+    },
+    {
+      "start": 9.943946,
+      "end": 9.978776,
+      "label": "unknown"
+    },
+    {
+      "start": 10.907574,
+      "end": 10.954014,
+      "label": "unknown"
+    },
+    {
+      "start": 11.035283,
+      "end": 11.499683,
+      "label": "unknown"
+    },
+    {
+      "start": 11.685442,
+      "end": 11.981496598639456,
+      "label": "unknown"
+    }
+  ]
+}

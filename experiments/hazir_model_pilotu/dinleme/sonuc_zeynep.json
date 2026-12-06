@@ -1,0 +1,153 @@
+{
+  "preregistration_sha256": "7eb6edd9cd21484c6cf3fdee92b379e3b5da63d5725458e3206519a43b2ecca7",
+  "listener": "zeynep",
+  "complete_groups": 20,
+  "mean": {
+    "gercek": {
+      "melodi": 4.7,
+      "kalite": 4.75,
+      "stil": 4.65
+    },
+    "sifirdan": {
+      "melodi": 2.1,
+      "kalite": 1.9,
+      "stil": 2.1
+    },
+    "ace_sifir": {
+      "melodi": 4.15,
+      "kalite": 4.15,
+      "stil": 4.35
+    },
+    "ace_lora": {
+      "melodi": 2.45,
+      "kalite": 2.45,
+      "stil": 2.6
+    }
+  },
+  "main": {
+    "A1": {
+      "mean_diff": -1.75,
+      "higher": 0,
+      "equal": 3,
+      "lower": 17,
+      "p": 0.0002522007056320637,
+      "p_holm": 0.0007566021168961911,
+      "significant": true
+    },
+    "A2": {
+      "mean_diff": 0.35,
+      "higher": 12,
+      "equal": 3,
+      "lower": 5,
+      "p": 0.29305555521470084,
+      "p_holm": 0.29305555521470084,
+      "significant": false
+    },
+    "A3": {
+      "mean_diff": 0.55,
+      "higher": 11,
+      "equal": 5,
+      "lower": 4,
+      "p": 0.13721495159281394,
+      "p_holm": 0.2744299031856279,
+      "significant": false
+    }
+  },
+  "K1": {
+    "mean_diff": -1.7,
+    "higher": 0,
+    "equal": 5,
+    "lower": 15,
+    "p": 0.0005625731318205997,
+    "passes": false
+  },
+  "E1_memorisation": false,
+  "reported": {
+    "ace_sifir-sifirdan melodi": {
+      "mean_diff": 2.05,
+      "higher": 16,
+      "equal": 3,
+      "lower": 1,
+      "p": 0.000328989955820351
+    },
+    "ace_sifir-sifirdan kalite": {
+      "mean_diff": 2.25,
+      "higher": 19,
+      "equal": 1,
+      "lower": 0,
+      "p": 0.00011698354214179018
+    },
+    "ace_sifir-sifirdan stil": {
+      "mean_diff": 2.25,
+      "higher": 17,
+      "equal": 3,
+      "lower": 0,
+      "p": 0.00025686999957787
+    },
+    "ace_lora-gercek melodi": {
+      "mean_diff": -2.25,
+      "higher": 0,
+      "equal": 2,
+      "lower": 18,
+      "p": 0.0001703370845055328
+    },
+    "ace_lora-gercek kalite": {
+      "mean_diff": -2.3,
+      "higher": 0,
+      "equal": 3,
+      "lower": 17,
+      "p": 0.00025271644178277334
+    },
+    "ace_lora-gercek stil": {
+      "mean_diff": -2.05,
+      "higher": 0,
+      "equal": 5,
+      "lower": 15,
+      "p": 0.0005108953590690028
+    },
+    "ace_sifir-gercek melodi": {
+      "mean_diff": -0.55,
+      "higher": 3,
+      "equal": 5,
+      "lower": 12,
+      "p": 0.03966867046306649
+    },
+    "ace_sifir-gercek kalite": {
+      "mean_diff": -0.6,
+      "higher": 2,
+      "equal": 7,
+      "lower": 11,
+      "p": 0.03252418126532747
+    },
+    "ace_sifir-gercek stil": {
+      "mean_diff": -0.3,
+      "higher": 3,
+      "equal": 9,
+      "lower": 8,
+      "p": 0.19268475194899937
+    },
+    "sifirdan-gercek melodi": {
+      "mean_diff": -2.6,
+      "higher": 0,
+      "equal": 2,
+      "lower": 18,
+      "p": 0.00016910340231254874
+    },
+    "sifirdan-gercek kalite": {
+      "mean_diff": -2.85,
+      "higher": 0,
+      "equal": 1,
+      "lower": 19,
+      "p": 0.00010551320528344732
+    },
+    "sifirdan-gercek stil": {
+      "mean_diff": -2.55,
+      "higher": 0,
+      "equal": 2,
+      "lower": 18,
+      "p": 0.0001703370845055328
+    }
+  },
+  "decision": "Bozulma: ace_lora kalitesi ace_sifir'den 0,5'ten fazla dusuk; uyarlama iddia edilmez",
+  "track_comparison": "2. yol ile 1. yol arasinda fark gosterilemedi"
+}

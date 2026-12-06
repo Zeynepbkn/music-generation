@@ -1,0 +1,1 @@
+2026-11-19 07:06:36 taban 5.2236 aday 4.7916 fark -0.4320 -> experiments/transformer_style10_ton_kaydirma

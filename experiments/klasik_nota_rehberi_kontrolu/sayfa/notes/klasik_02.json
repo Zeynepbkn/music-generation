@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "id": "klasik_02",
+    "track_id": "fma_055952",
+    "source_path": "data/raw/fma/classical/055952.mp3",
+    "tags": "genre:classical|instrument:violin",
+    "source_split": "train",
+    "instrument": "violin",
+    "clean_start_seconds": 73.46793650793651,
+    "start_token": 1582,
+    "duration": 11.981496598639456,
+    "mel_alignment_db": 0.031097412109375,
+    "excerpt_sha256": "b9479845bcc851f7debf702598b6791a5ab6e9b84f4efb8c083276d8a1d30392",
+    "notes": 0,
+    "voiced_fraction": 0.5130687318489835,
+    "retained_note_seconds": 0.0,
+    "mean_voicing_probability": 0.04007574412224388,
+    "human_verified": false,
+    "transcription_accuracy_unknown": true
+  },
+  "events": [],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 11.981496598639456,
+      "label": "unknown"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "checkpoint": "outputs/runs/transformer_main/best.pt",
+  "step": 26000,
+  "sampling": {
+    "cfg_scale": 3.0,
+    "temperature": 1.0,
+    "top_k": 250
+  },
+  "total_seconds_condition": 180,
+  "prompts": 40,
+  "per_style": 4,
+  "gen_seconds": 30,
+  "seed": 0,
+  "chance_style_accuracy": 0.1,
+  "real": {
+    "usage_l0": 0.30673828125,
+    "entropy_l0": 0.7903986764620077,
+    "usage_l1": 0.39150390625,
+    "entropy_l1": 0.8403410669340697,
+    "usage_l2": 0.4005859375,
+    "entropy_l2": 0.8421168145051843,
+    "usage_l3": 0.3963134765625,
+    "entropy_l3": 0.8394699221783585,
+    "repeat_l0": 0.007945736434108527,
+    "ngram4_repeat_l0": 0.001827371695178845,
+    "style_correct": 0.375,
+    "js_own_style": 0.4843482111266798
+  },
+  "conditional": {
+    "usage_l0": 0.19814453125,
+    "entropy_l0": 0.6543648582837991,
+    "usage_l1": 0.2832763671875,
+    "entropy_l1": 0.7397754949691312,
+    "usage_l2": 0.3185546875,
+    "entropy_l2": 0.730025493812334,
+    "usage_l3": 0.333642578125,
+    "entropy_l3": 0.7716786779281053,
+    "repeat_l0": 0.05395348837209302,
+    "ngram4_repeat_l0": 0.04545101088646967,
+    "style_correct": 0.175,
+    "js_own_style": 0.6477502272766091
+  },
+  "unconditional": {
+    "usage_l0": 0.1935302734375,
+    "entropy_l0": 0.6476373220250355,
+    "usage_l1": 0.2770751953125,
+    "entropy_l1": 0.7357822564797584,
+    "usage_l2": 0.3171630859375,
+    "entropy_l2": 0.7438854353070468,
+    "usage_l3": 0.3408203125,
+    "entropy_l3": 0.7967623230786035,
+    "repeat_l0": 0.07023255813953488,
+    "ngram4_repeat_l0": 0.052410575427682723,
+    "style_correct": 0.075,
+    "js_own_style": 0.6684327891599354
+  },
+  "audio": {
+    "clips_per_kind": 10,
+    "measures": [
+      "pitch_change",
+      "chroma_clarity",
+      "quiet_fraction"
+    ],
+    "real": {
+      "pitch_change": 0.24646510630846025,
+      "chroma_clarity": 0.1996041482223872,
+      "quiet_fraction": 0.0,
+      "pitch_change_std": 0.06952088034267839,
+      "chroma_clarity_std": 0.06399833629011738,
+      "quiet_fraction_std": 0.0
+    },
+    "conditional": {
+      "pitch_change": 0.1500528521835804,
+      "chroma_clarity": 0.13802667387785364,
+      "quiet_fraction": 0.0030185758513931794,
+      "pitch_change_std": 0.052409732440588545,
+      "chroma_clarity_std": 0.09046656419021401,
+      "quiet_fraction_std": 0.003970989712759523
+    },
+    "unconditional": {
+      "pitch_change": 0.13652897402644157,
+      "chroma_clarity": 0.09761462068179731,
+      "quiet_fraction": 0.0751547987616099,
+      "pitch_change_std": 0.04301064710795507,
+      "chroma_clarity_std": 0.03614536238724717,
+      "quiet_fraction_std": 0.11629466954049017
+    }
+  }
+}

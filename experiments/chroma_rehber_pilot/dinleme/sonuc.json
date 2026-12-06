@@ -1,0 +1,14 @@
+{
+  "groups": 20,
+  "mean": {
+    "real": 4.0,
+    "baseline": 2.05,
+    "guided": 2.05
+  },
+  "guided_minus_baseline": 0.0,
+  "wilcoxon_p": 1.0,
+  "reference_valid": true,
+  "passed": false,
+  "decision": "pilot not confirmed",
+  "independent_composition_proven": false
+}

@@ -1,0 +1,31 @@
+# Listening experiment, no training and no new generation: are the best Ç7 sampling settings of transformer_style10
+# better by ear than the setting every earlier run used? Clips come from the sweep (diagnostics/kesit4/sampling/).
+# Run:    python src/eval/make_sampling_listening.py --config experiments/ornekleme_dinleme_transformer_style10/config.yaml
+# Review: python src/eval/review_harmonic_listening.py --config experiments/ornekleme_dinleme_transformer_style10/config.yaml --ratings <csv> --listener <name>
+name: ornekleme_dinleme_transformer_style10
+sampling_dir: experiments/transformer_style10/diagnostics/kesit4/sampling
+settings:                      # condition name -> sweep folder; the first one is the baseline
+  cfg3_topk250: cfg3_temp1_topk250
+  cfg3_topk0: cfg3_temp1_topk0
+  cfg5_topk0: cfg5_temp1_topk0
+tracks_per_style: 2            # of the sweep prompts, after leaving out the tracks already listened to
+exclude_listened:              # answer keys of earlier pages; their tracks are not used again
+  - experiments/harmonik_vurmali_olcum_transformer_main/dinleme/key.csv
+  - experiments/nota_degisimi_dogrulama_transformer_style10/dinleme/key.csv
+seed: 0                        # track choice and page order
+
+# for review_harmonic_listening.py: every condition is generated; each candidate is compared with the baseline
+conditions: [cfg3_topk250, cfg3_topk0, cfg5_topk0]
+generated: [cfg3_topk250, cfg3_topk0, cfg5_topk0]
+steps:
+  - [cfg3_topk250, cfg3_topk0]
+  - [cfg3_topk250, cfg5_topk0]
+  - [cfg3_topk0, cfg5_topk0]
+
+# measures: the same settings as the earlier listening experiments
+hpss:
+  margin: 1.0
+  n_fft: 2048
+  hop_length: 512
+quiet_db: -30
+pitch_change_seconds: 0.5

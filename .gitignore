@@ -1,0 +1,33 @@
+data/raw/
+data/cache/
+outputs/
+__pycache__/
+*.pyc
+.deps/
+.mt3_checkpoints/
+
+# experiments/<name>/ keeps everything on disk; only configs, logs, curves, metrics and notes go into git
+experiments/*/checkpoints/
+experiments/*/tensorboard/
+experiments/**/*.wav
+experiments/**/*.npy
+
+# Rubber Band command line tool (downloaded binary, see src/data/pitch_shift.py)
+tools/
+
+# pretrained-model pilot: audio excerpts, Side-Step tensors and adapter weights stay on disk only
+experiments/**/*.flac
+experiments/hazir_model_pilotu/lora_tensor/
+experiments/hazir_model_pilotu/lora/
+experiments/hazir_model_pilotu/olcumler/clap_gomme.npz
+models/*/*.pt
+models/*/*.npz
+
+# model weights and training states anywhere in the tree (too large for GitHub; they stay on disk)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npz
+*.onnx

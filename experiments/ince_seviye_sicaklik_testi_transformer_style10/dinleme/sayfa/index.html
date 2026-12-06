@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melodi Testi</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:28px 0 8px; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+.meta { color:var(--muted); font-size:13px; } audio { width:100%; } label { margin-right:10px; white-space:nowrap; display:inline-block; }
+.clip { margin:8px 0; }
+</style></head><body>
+<header><h1>Melodi Testi</h1><div><span id="progress"></span> <span id="autosave" class="meta"></span></div></header>
+<p class="meta">Her grupta aynı stilden üç kesit var (X, Y, Z); sıraları her grupta rastgele. Her birini ayrı ayrı puanla:
+<b>melodi ne kadar duyuluyor?</b> 1 = hiç melodi yok (uğultu, doku), 3 = parça parça melodi var, 5 = net, takip edilebilir
+bir melodi. Ses kalitesine değil, melodinin varlığına odaklan. Cevaplar otomatik olarak proje klasörüne kaydedilir.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "grup01", "style": "classical", "clips": [{"letter": "V", "file": "audio/grup01_V.wav"}, {"letter": "W", "file": "audio/grup01_W.wav"}, {"letter": "X", "file": "audio/grup01_X.wav"}, {"letter": "Y", "file": "audio/grup01_Y.wav"}, {"letter": "Z", "file": "audio/grup01_Z.wav"}]}, {"id": "grup02", "style": "electronic", "clips": [{"letter": "V", "file": "audio/grup02_V.wav"}, {"letter": "W", "file": "audio/grup02_W.wav"}, {"letter": "X", "file": "audio/grup02_X.wav"}, {"letter": "Y", "file": "audio/grup02_Y.wav"}, {"letter": "Z", "file": "audio/grup02_Z.wav"}]}, {"id": "grup03", "style": "easylistening", "clips": [{"letter": "V", "file": "audio/grup03_V.wav"}, {"letter": "W", "file": "audio/grup03_W.wav"}, {"letter": "X", "file": "audio/grup03_X.wav"}, {"letter": "Y", "file": "audio/grup03_Y.wav"}, {"letter": "Z", "file": "audio/grup03_Z.wav"}]}, {"id": "grup04", "style": "classical", "clips": [{"letter": "V", "file": "audio/grup04_V.wav"}, {"letter": "W", "file": "audio/grup04_W.wav"}, {"letter": "X", "file": "audio/grup04_X.wav"}, {"letter": "Y", "file": "audio/grup04_Y.wav"}, {"letter": "Z", "file": "audio/grup04_Z.wav"}]}, {"id": "grup05", "style": "newage", "clips": [{"letter": "V", "file": "audio/grup05_V.wav"}, {"letter": "W", "file": "audio/grup05_W.wav"}, {"letter": "X", "file": "audio/grup05_X.wav"}, {"letter": "Y", "file": "audio/grup05_Y.wav"}, {"letter": "Z", "file": "audio/grup05_Z.wav"}]}, {"id": "grup06", "style": "other", "clips": [{"letter": "V", "file": "audio/grup06_V.wav"}, {"letter": "W", "file": "audio/grup06_W.wav"}, {"letter": "X", "file": "audio/grup06_X.wav"}, {"letter": "Y", "file": "audio/grup06_Y.wav"}, {"letter": "Z", "file": "audio/grup06_Z.wav"}]}, {"id": "grup07", "style": "soundtrack", "clips": [{"letter": "V", "file": "audio/grup07_V.wav"}, {"letter": "W", "file": "audio/grup07_W.wav"}, {"letter": "X", "file": "audio/grup07_X.wav"}, {"letter": "Y", "file": "audio/grup07_Y.wav"}, {"letter": "Z", "file": "audio/grup07_Z.wav"}]}, {"id": "grup08", "style": "ambient", "clips": [{"letter": "V", "file": "audio/grup08_V.wav"}, {"letter": "W", "file": "audio/grup08_W.wav"}, {"letter": "X", "file": "audio/grup08_X.wav"}, {"letter": "Y", "file": "audio/grup08_Y.wav"}, {"letter": "Z", "file": "audio/grup08_Z.wav"}]}, {"id": "grup09", "style": "chillout", "clips": [{"letter": "V", "file": "audio/grup09_V.wav"}, {"letter": "W", "file": "audio/grup09_W.wav"}, {"letter": "X", "file": "audio/grup09_X.wav"}, {"letter": "Y", "file": "audio/grup09_Y.wav"}, {"letter": "Z", "file": "audio/grup09_Z.wav"}]}, {"id": "grup10", "style": "newage", "clips": [{"letter": "V", "file": "audio/grup10_V.wav"}, {"letter": "W", "file": "audio/grup10_W.wav"}, {"letter": "X", "file": "audio/grup10_X.wav"}, {"letter": "Y", "file": "audio/grup10_Y.wav"}, {"letter": "Z", "file": "audio/grup10_Z.wav"}]}, {"id": "grup11", "style": "jazz", "clips": [{"letter": "V", "file": "audio/grup11_V.wav"}, {"letter": "W", "file": "audio/grup11_W.wav"}, {"letter": "X", "file": "audio/grup11_X.wav"}, {"letter": "Y", "file": "audio/grup11_Y.wav"}, {"letter": "Z", "file": "audio/grup11_Z.wav"}]}, {"id": "grup12", "style": "chillout", "clips": [{"letter": "V", "file": "audio/grup12_V.wav"}, {"letter": "W", "file": "audio/grup12_W.wav"}, {"letter": "X", "file": "audio/grup12_X.wav"}, {"letter": "Y", "file": "audio/grup12_Y.wav"}, {"letter": "Z", "file": "audio/grup12_Z.wav"}]}, {"id": "grup13", "style": "lofi", "clips": [{"letter": "V", "file": "audio/grup13_V.wav"}, {"letter": "W", "file": "audio/grup13_W.wav"}, {"letter": "X", "file": "audio/grup13_X.wav"}, {"letter": "Y", "file": "audio/grup13_Y.wav"}, {"letter": "Z", "file": "audio/grup13_Z.wav"}]}, {"id": "grup14", "style": "easylistening", "clips": [{"letter": "V", "file": "audio/grup14_V.wav"}, {"letter": "W", "file": "audio/grup14_W.wav"}, {"letter": "X", "file": "audio/grup14_X.wav"}, {"letter": "Y", "file": "audio/grup14_Y.wav"}, {"letter": "Z", "file": "audio/grup14_Z.wav"}]}, {"id": "grup15", "style": "lofi", "clips": [{"letter": "V", "file": "audio/grup15_V.wav"}, {"letter": "W", "file": "audio/grup15_W.wav"}, {"letter": "X", "file": "audio/grup15_X.wav"}, {"letter": "Y", "file": "audio/grup15_Y.wav"}, {"letter": "Z", "file": "audio/grup15_Z.wav"}]}, {"id": "grup16", "style": "ambient", "clips": [{"letter": "V", "file": "audio/grup16_V.wav"}, {"letter": "W", "file": "audio/grup16_W.wav"}, {"letter": "X", "file": "audio/grup16_X.wav"}, {"letter": "Y", "file": "audio/grup16_Y.wav"}, {"letter": "Z", "file": "audio/grup16_Z.wav"}]}, {"id": "grup17", "style": "other", "clips": [{"letter": "V", "file": "audio/grup17_V.wav"}, {"letter": "W", "file": "audio/grup17_W.wav"}, {"letter": "X", "file": "audio/grup17_X.wav"}, {"letter": "Y", "file": "audio/grup17_Y.wav"}, {"letter": "Z", "file": "audio/grup17_Z.wav"}]}, {"id": "grup18", "style": "jazz", "clips": [{"letter": "V", "file": "audio/grup18_V.wav"}, {"letter": "W", "file": "audio/grup18_W.wav"}, {"letter": "X", "file": "audio/grup18_X.wav"}, {"letter": "Y", "file": "audio/grup18_Y.wav"}, {"letter": "Z", "file": "audio/grup18_Z.wav"}]}, {"id": "grup19", "style": "electronic", "clips": [{"letter": "V", "file": "audio/grup19_V.wav"}, {"letter": "W", "file": "audio/grup19_W.wav"}, {"letter": "X", "file": "audio/grup19_X.wav"}, {"letter": "Y", "file": "audio/grup19_Y.wav"}, {"letter": "Z", "file": "audio/grup19_Z.wav"}]}, {"id": "grup20", "style": "soundtrack", "clips": [{"letter": "V", "file": "audio/grup20_V.wav"}, {"letter": "W", "file": "audio/grup20_W.wav"}, {"letter": "X", "file": "audio/grup20_X.wav"}, {"letter": "Y", "file": "audio/grup20_Y.wav"}, {"letter": "Z", "file": "audio/grup20_Z.wav"}]}];
+const KEY = "ince-sicaklik";
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const clips = ITEMS.flatMap(i => i.clips.map(c => i.id + "_" + c.letter));
+function csvText() {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  return [["id","melodi"].join(",")].concat(clips.map(c => [c, saved[c]].map(esc).join(","))).join("\n");
+}
+let timer = null;
+function push() { clearTimeout(timer); timer = setTimeout(() => { const st = document.getElementById("autosave");
+  fetch("kaydet", {method:"POST", headers:{"Content-Type":"text/csv; charset=utf-8"}, body: csvText()})
+    .then(r => { st.textContent = r.ok ? "✓ proje klasörüne kaydedildi" : "otomatik kayıt yapılamadı"; })
+    .catch(() => { st.textContent = "otomatik kayıt yok"; }); }, 400); }
+const update = () => { document.getElementById("progress").textContent =
+  clips.filter(c => saved[c]).length + " / " + clips.length + " kesit puanlandı"; push(); };
+const list = document.getElementById("list");
+for (const it of ITEMS) {
+  const h = document.createElement("h2"); h.textContent = it.id + " · " + it.style; list.appendChild(h);
+  const d = document.createElement("div"); d.className = "item";
+  for (const c of it.clips) {
+    const key = it.id + "_" + c.letter, box = document.createElement("div"); box.className = "clip";
+    const l = document.createElement("div"); l.className = "meta"; l.textContent = c.letter;
+    const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = c.file;
+    au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+    const q = document.createElement("div"); q.append("Melodi: ");
+    for (const v of [1,2,3,4,5]) { const lab = document.createElement("label"); const r = document.createElement("input");
+      r.type = "radio"; r.name = key; r.checked = saved[key] === String(v);
+      r.addEventListener("change", () => { saved[key] = String(v); store(); update(); });
+      lab.append(r, " " + v); q.appendChild(lab); }
+    box.append(l, au, q); d.appendChild(box);
+  }
+  list.appendChild(d);
+}
+update();
+</script></body></html>

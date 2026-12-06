@@ -1,0 +1,84 @@
+{
+  "a": {
+    "name": "style10",
+    "file": "experiments/transformer_style10/diagnostics/kesit4/sampling/cfg3_temp1_topk250/audio.csv"
+  },
+  "b": {
+    "name": "yari_veri",
+    "file": "experiments/transformer_style10_yari_veri/diagnostics/kesit4/sampling/cfg3_temp1_topk250/audio.csv"
+  },
+  "kinds": {
+    "real": {
+      "pairs": 40,
+      "pitch_change": {
+        "style10": 0.25136465169489386,
+        "yari_veri": 0.2512888826429844,
+        "diff": -7.576905190944671e-05,
+        "yari_veri_higher": 19,
+        "p": 0.8057269839482615
+      },
+      "chroma_clarity": {
+        "style10": 0.19562147508534783,
+        "yari_veri": 0.19541026551134183,
+        "diff": -0.0002112095740059803,
+        "yari_veri_higher": 18,
+        "p": 0.12471638389069994
+      },
+      "quiet_fraction": {
+        "style10": 0.0038119195046439625,
+        "yari_veri": 0.003792569659442724,
+        "diff": -1.9349845201238615e-05,
+        "yari_veri_higher": 0,
+        "p": 0.31731050786291415
+      }
+    },
+    "conditional": {
+      "pairs": 40,
+      "pitch_change": {
+        "style10": 0.19529681857675313,
+        "yari_veri": 0.20208466304466127,
+        "diff": 0.006787844467908144,
+        "yari_veri_higher": 21,
+        "p": 0.6850159026034817
+      },
+      "chroma_clarity": {
+        "style10": 0.1717650279822455,
+        "yari_veri": 0.20275809923450624,
+        "diff": 0.03099307125226074,
+        "yari_veri_higher": 23,
+        "p": 0.11185002994352544
+      },
+      "quiet_fraction": {
+        "style10": 0.05944272445820433,
+        "yari_veri": 0.08299148606811145,
+        "diff": 0.02354876160990712,
+        "yari_veri_higher": 21,
+        "p": 0.2925055597630162
+      }
+    },
+    "unconditional": {
+      "pairs": 40,
+      "pitch_change": {
+        "style10": 0.1773374391719699,
+        "yari_veri": 0.20014733504503965,
+        "diff": 0.022809895873069762,
+        "yari_veri_higher": 23,
+        "p": 0.060269491961662425
+      },
+      "chroma_clarity": {
+        "style10": 0.17556063787938872,
+        "yari_veri": 0.17937853021353242,
+        "diff": 0.003817892334143716,
+        "yari_veri_higher": 19,
+        "p": 0.8575823361643415
+      },
+      "quiet_fraction": {
+        "style10": 0.03914473684210526,
+        "yari_veri": 0.08796439628482974,
+        "diff": 0.04881965944272446,
+        "yari_veri_higher": 27,
+        "p": 0.03203224798499199
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "best_epoch": 100,
+  "b": 100,
+  "best_val_loss": 0.7382417966922125,
+  "stopped_early": false,
+  "last_epoch": 100,
+  "curve": [
+    {
+      "epoch": 0,
+      "train_loss": "",
+      "val_loss": 1.214645,
+      "val_seconds": 33.5,
+      "checkpoint": ""
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.736514,
+      "val_loss": 0.777647,
+      "val_seconds": 13.6,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_5_loss_0.7365"
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.728533,
+      "val_loss": 0.759347,
+      "val_seconds": 12.9,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_10_loss_0.7285"
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.713854,
+      "val_loss": 0.752176,
+      "val_seconds": 13.5,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_15_loss_0.7139"
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.710018,
+      "val_loss": 0.748168,
+      "val_seconds": 13.5,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_20_loss_0.7100"
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.705975,
+      "val_loss": 0.746263,
+      "val_seconds": 14.0,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_25_loss_0.7060"
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.708246,
+      "val_loss": 0.74358,
+      "val_seconds": 13.1,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_30_loss_0.7082"
+    },
+    {
+      "epoch": 35,
+      "train_loss": 0.70311,
+      "val_loss": 0.742609,
+      "val_seconds": 13.0,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_35_loss_0.7031"
+    },
+    {
+      "epoch": 40,
+      "train_loss": 0.70769,
+      "val_loss": 0.740987,
+      "val_seconds": 13.6,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_40_loss_0.7077"
+    },
+    {
+      "epoch": 45,
+      "train_loss": 0.695936,
+      "val_loss": 0.740397,
+      "val_seconds": 13.5,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_45_loss_0.6959"
+    },
+    {
+      "epoch": 50,
+      "train_loss": 0.698315,
+      "val_loss": 0.739987,
+      "val_seconds": 13.0,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_50_loss_0.6983"
+    },
+    {
+      "epoch": 55,
+      "train_loss": 0.698939,
+      "val_loss": 0.739243,
+      "val_seconds": 13.1,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_55_loss_0.6989"
+    },
+    {
+      "epoch": 60,
+      "train_loss": 0.701991,
+      "val_loss": 0.738919,
+      "val_seconds": 13.2,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_60_loss_0.7020"
+    },
+    {
+      "epoch": 65,
+      "train_loss": 0.694457,
+      "val_loss": 0.738625,
+      "val_seconds": 13.3,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_65_loss_0.6945"
+    },
+    {
+      "epoch": 70,
+      "train_loss": 0.700173,
+      "val_loss": 0.738564,
+      "val_seconds": 13.8,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_70_loss_0.7002"
+    },
+    {
+      "epoch": 75,
+      "train_loss": 0.695204,
+      "val_loss": 0.73836,
+      "val_seconds": 13.7,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_75_loss_0.6952"
+    },
+    {
+      "epoch": 80,
+      "train_loss": 0.70404,
+      "val_loss": 0.738305,
+      "val_seconds": 13.5,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_80_loss_0.7040"
+    },
+    {
+      "epoch": 85,
+      "train_loss": 0.693497,
+      "val_loss": 0.738243,
+      "val_seconds": 13.6,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_85_loss_0.6935"
+    },
+    {
+      "epoch": 90,
+      "train_loss": 0.69032,
+      "val_loss": 0.738242,
+      "val_seconds": 13.7,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_90_loss_0.6903"
+    },
+    {
+      "epoch": 95,
+      "train_loss": 0.704271,
+      "val_loss": 0.738246,
+      "val_seconds": 13.5,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_95_loss_0.7043"
+    },
+    {
+      "epoch": 100,
+      "train_loss": 0.697233,
+      "val_loss": 0.738242,
+      "val_seconds": 13.7,
+      "checkpoint": "experiments\\hazir_model_pilotu\\v2\\lora\\checkpoints\\epoch_100_loss_0.6972"
+    }
+  ]
+}

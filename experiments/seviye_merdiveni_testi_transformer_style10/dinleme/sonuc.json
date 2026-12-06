@@ -1,0 +1,54 @@
+{
+  "groups": 20,
+  "mean": {
+    "G": 3.35,
+    "C": 3.6,
+    "B": 3.1,
+    "A": 2.15,
+    "E": 1.45
+  },
+  "validity_G_vs_A": {
+    "mean_diff": 1.2,
+    "higher": 14,
+    "equal": 5,
+    "lower": 1,
+    "p": 0.0032349119169146935,
+    "significant": true
+  },
+  "steps": {
+    "A->B (1. seviye)": {
+      "mean_diff": 0.95,
+      "higher": 12,
+      "equal": 7,
+      "lower": 1,
+      "p": 0.0030619018355758205,
+      "significant": true
+    },
+    "B->C (2. seviye)": {
+      "mean_diff": 0.5,
+      "higher": 8,
+      "equal": 12,
+      "lower": 0,
+      "p": 0.00829921599528076,
+      "significant": true
+    },
+    "C->G (3. seviye)": {
+      "mean_diff": -0.25,
+      "higher": 1,
+      "equal": 15,
+      "lower": 4,
+      "p": 0.15729920705028516,
+      "significant": false
+    }
+  },
+  "E_vs_A": {
+    "mean_diff": -0.7,
+    "higher": 2,
+    "equal": 7,
+    "lower": 11,
+    "p": 0.008392008880030348,
+    "significant": true
+  },
+  "decision_1": "kayip daha ince seviyelerde de var (A->B (1. seviye), B->C (2. seviye)): renderer gereken seviyeye kadar gercek token'la egitilir",
+  "decision_2": "bu renderer ince seviyeler olmadan calisamiyor: renderer yeniden egitilmeden hukum verilemez"
+}

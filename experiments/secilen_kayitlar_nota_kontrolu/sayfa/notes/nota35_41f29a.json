@@ -1,0 +1,52 @@
+{
+  "id": "nota35_41f29a",
+  "source": {
+    "id": "aday29_43bf75",
+    "track_id": "track_1134467",
+    "style": "soundtrack",
+    "artist": "artist_338779",
+    "source_path": "data/raw/jamendo/soundtrack/1134467.low.flac",
+    "source_split": "train",
+    "clean_start_seconds": "90.88290249433106",
+    "start_token": "1957",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3\\sayfa\\audio\\aday29_43bf75.wav",
+    "excerpt_sha256": "43bf7534424957c2bd1f670380670b6f96ca638074a3cf27d10d150ad0b2b72a",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3"
+  },
+  "style": "soundtrack",
+  "track_id": "track_1134467",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "41f29a10cfe1116d77ee46aab9b97d9bac88b9a3c3a116cb960168b5311c4028",
+  "notes": 1,
+  "coverage": 0.020123878313660963,
+  "events": [
+    {
+      "start": 11.569342,
+      "end": 11.871202,
+      "midi": 56,
+      "note": "G#3",
+      "voicing_probability": 0.880092603899194,
+      "clean_source_start": 102.45224449433107,
+      "clean_source_end": 102.75410449433106,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 11.569342,
+      "label": "unknown"
+    },
+    {
+      "start": 11.871202,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

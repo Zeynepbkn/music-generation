@@ -1,0 +1,937 @@
+﻿python.exe : W1122 20:50:48.374000 14456 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting 
+will not work for triton kernels
+At line:1 char:836
++ ... TEXITCODE"; & $py experiments/hazir_model_pilotu/kod/acestep_uret.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (W1122 20:50:48.... triton kernels:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-11-22 20:50:48.575 +03:00 | WARNING  | acestep.training.trainer:<module>:40 - bitsandbytes not installed. Using st
+andard AdamW.
+2026-11-22 20:50:48.644 +03:00 | INFO     | acestep.gpu_config:get_gpu_memory_gb:578 - CUDA GPU detected: NVIDIA GeForc
+e RTX 5060 Ti (15.9 GB)
+2026-11-22 20:50:48.644 +03:00 | INFO     | acestep.gpu_config:get_gpu_tier:769 - Detected 15.90GB VRAM — treating as 1
+6GB class GPU
+2026-11-22 20:50:48.725 +03:00 | INFO     | acestep.core.generation.handler.init_service_loader:_load_main_model_from_c
+heckpoint:174 - [initialize_service] Attempting to load model with attention implementation: sdpa
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to in
+consistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+2026-11-22 20:51:03.575 +03:00 | INFO     | acestep.core.generation.handler.lora.lifecycle:add_lora:250 - VRAM before L
+oRA load: 5.89GB
+2026-11-22 20:51:04.548 +03:00 | INFO     | acestep.core.generation.handler.lora.lifecycle:add_lora:260 - Base decoder 
+state_dict backed up to CPU (3004.9MB)
+2026-11-22 20:51:04.548 +03:00 | INFO     | acestep.core.generation.handler.lora.lifecycle:add_lora:268 - Loading LoRA 
+adapter from C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final as 'final'
+2026-11-22 20:51:05.411 +03:00 | INFO     | acestep.core.generation.handler.lora.lifecycle:add_lora:286 - VRAM after Lo
+RA load: 5.97GB
+2026-11-22 20:51:05.424 +03:00 | INFO     | acestep.core.generation.handler.lora.lifecycle:add_lora:304 - LoRA adapter 
+'final' loaded from C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final (adap
+ters=['final'], targets=192)
+ace_lora: ✅ LoRA 'final' loaded from C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final
+2026-11-22 20:51:05.425 +03:00 | INFO     | acestep.core.generation.handler.lora.controls:set_lora_scale:169 - LoRA sca
+le for 'final' set to 0.50 (modified=192, by_kind={'set_scale_factor': 192}, skipped={})
+ace_lora: ✅ LoRA scale (final): 0.50
+ace_lora: start prompts=10 out=kesitler\tani_yarim steps=8 shift=3.0 seconds=30.0 lora=C:\Users\zeyne\Desktop\music_creating_model_project\experiments\hazir_model_pilotu\lora\final scale=0.5
+2026-11-22 20:51:05.425 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:05.425 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:05.433 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:05.433 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:05.574 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.82 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:05.768 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:05.768 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:05.768 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:05.768 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+ambient, instrumental, electronic, soundtrack, piano, dream, emotional, inspiring
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:05.768 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:05.769 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:05.769 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:05.864 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:11.559 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:11.796 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:15.849 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:15.958 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:16.648 +03:00 | INFO     | acestep.models.common.dcw_loader:get:84 - [DCW] Built DWT1D for wavelet='ha
+ar' (low-pass filter taps=2, device=cuda:0, dtype=torch.bfloat16).
+2026-11-22 20:51:18.015 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:18.017 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:18.017 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.033370256423950195, 'diffusion_time_cost': 2.
+131776809692383, 'diffusion_per_step_time_cost': 0.26647210121154785, 'total_time_cost': 2.165147066116333, 'offload_ti
+me_cost': 0.0}
+2026-11-22 20:51:18.025 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:18.025 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=5.99GB, max=6.04GB
+2026-11-22 20:51:18.026 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.79 GB
+2026-11-22 20:51:18.026 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:18.026 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.79 GB
+2026-11-22 20:51:18.026 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.79 GB
+2026-11-22 20:51:18.026 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:18.026 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:22.928 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:23.050 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:23.050 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:23.249 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:23.255 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: ambient_01 seed=1000 17.83s vram=6.47GB
+2026-11-22 20:51:23.309 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:23.309 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:23.318 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:23.318 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:23.445 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.63 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:23.459 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:23.460 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:23.460 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:23.460 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+chillout, instrumental, hip hop, lounge
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:23.460 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:23.460 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:23.460 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:23.463 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:23.530 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:23.530 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:23.564 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:23.603 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:24.326 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:24.328 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:24.328 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.03466534614562988, 'diffusion_time_cost': 0.7
+268352508544922, 'diffusion_per_step_time_cost': 0.09085440635681152, 'total_time_cost': 0.7615005970001221, 'offload_t
+ime_cost': 0.0}
+2026-11-22 20:51:24.329 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:24.329 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=6.15GB, max=6.20GB
+2026-11-22 20:51:24.330 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.62 GB
+2026-11-22 20:51:24.330 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:24.330 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.62 GB
+2026-11-22 20:51:24.330 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.62 GB
+2026-11-22 20:51:24.330 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:24.330 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:24.930 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:25.057 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:25.057 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:25.255 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:25.260 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: chillout_01 seed=1004 1.95s vram=6.47GB
+2026-11-22 20:51:25.331 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:25.331 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:25.340 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:25.341 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:25.472 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.63 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:25.488 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:25.488 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:25.488 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:25.488 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+classical, instrumental, piano, dream, nature
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:25.488 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:25.488 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:25.488 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:25.491 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:25.544 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:25.544 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:25.578 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:25.616 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:26.313 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:26.314 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:26.314 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.03166484832763672, 'diffusion_time_cost': 0.7
+0229172706604, 'diffusion_per_step_time_cost': 0.087786465883255, 'total_time_cost': 0.7339565753936768, 'offload_time_
+cost': 0.0}
+2026-11-22 20:51:26.315 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:26.316 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=6.15GB, max=6.20GB
+2026-11-22 20:51:26.316 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.63 GB
+2026-11-22 20:51:26.316 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:26.316 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:26.316 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:26.317 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:26.317 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:26.915 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:27.034 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:27.034 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:27.274 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:27.279 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: classical_01 seed=1008 1.95s vram=6.47GB
+2026-11-22 20:51:27.366 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:27.366 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:27.373 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:27.373 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:27.492 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.63 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:27.503 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:27.503 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:27.503 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:27.503 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+easy listening, instrumental, electronic
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:27.503 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:27.503 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:27.503 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:27.507 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:27.557 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:27.558 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:27.594 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:27.632 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:28.325 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:28.326 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:28.326 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.03200578689575195, 'diffusion_time_cost': 0.6
+999483108520508, 'diffusion_per_step_time_cost': 0.08749353885650635, 'total_time_cost': 0.7319540977478027, 'offload_t
+ime_cost': 0.0}
+2026-11-22 20:51:28.327 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:28.328 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=6.15GB, max=6.20GB
+2026-11-22 20:51:28.328 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.62 GB
+2026-11-22 20:51:28.328 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:28.329 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.62 GB
+2026-11-22 20:51:28.329 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.62 GB
+2026-11-22 20:51:28.329 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:28.329 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:28.930 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:29.055 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:29.055 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:29.264 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:29.269 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: easylistening_01 seed=1012 1.9s vram=6.47GB
+2026-11-22 20:51:29.319 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:29.320 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:29.327 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:29.327 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:29.445 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.63 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:29.458 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:29.458 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:29.458 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:29.458 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+electronic, instrumental, atmospheric, deep, mellow
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:29.458 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:29.458 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:29.458 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:29.462 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:29.512 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:29.512 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:29.546 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:29.584 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:30.251 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:30.251 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:30.252 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.03300166130065918, 'diffusion_time_cost': 0.6
+709625720977783, 'diffusion_per_step_time_cost': 0.08387032151222229, 'total_time_cost': 0.7039642333984375, 'offload_t
+ime_cost': 0.0}
+2026-11-22 20:51:30.252 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:30.254 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=6.15GB, max=6.20GB
+2026-11-22 20:51:30.254 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.63 GB
+2026-11-22 20:51:30.254 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:30.254 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:30.255 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:30.255 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:30.255 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:30.853 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:30.973 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:30.973 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:31.169 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:31.172 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: electronic_01 seed=1016 1.85s vram=6.47GB
+2026-11-22 20:51:31.220 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:31.220 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:31.227 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:31.227 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:31.356 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.63 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:31.370 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:31.370 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:31.370 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:31.370 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+jazz, instrumental, electronic, pop, drums, electric piano, synthesizer
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:31.370 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:31.370 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:31.370 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:31.373 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:31.427 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:31.428 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:31.463 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:31.499 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:32.132 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:32.134 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:32.134 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.03150749206542969, 'diffusion_time_cost': 0.6
+380159854888916, 'diffusion_per_step_time_cost': 0.07975199818611145, 'total_time_cost': 0.6695234775543213, 'offload_t
+ime_cost': 0.0}
+2026-11-22 20:51:32.135 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:32.136 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=6.15GB, max=6.20GB
+2026-11-22 20:51:32.137 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.63 GB
+2026-11-22 20:51:32.137 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:32.137 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:32.138 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:32.138 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:32.138 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:32.738 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:32.860 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:32.860 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:33.058 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:33.062 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: jazz_01 seed=1020 1.84s vram=6.47GB
+2026-11-22 20:51:33.107 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:33.107 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:33.114 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:33.114 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:33.235 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.63 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:33.246 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:33.246 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:33.246 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:33.246 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+lofi hip hop, instrumental
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:33.246 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:33.246 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:33.246 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:33.249 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:33.300 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:33.300 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:33.333 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:33.372 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:34.019 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:34.021 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:34.021 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.03350567817687988, 'diffusion_time_cost': 0.6
+531450748443604, 'diffusion_per_step_time_cost': 0.08164313435554504, 'total_time_cost': 0.6866507530212402, 'offload_t
+ime_cost': 0.0}
+2026-11-22 20:51:34.022 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:34.022 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=6.15GB, max=6.20GB
+2026-11-22 20:51:34.023 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.63 GB
+2026-11-22 20:51:34.023 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:34.023 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:34.023 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:34.023 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:34.023 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:34.621 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:34.744 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:34.744 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:34.945 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:34.949 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: lofi_01 seed=1024 1.84s vram=6.47GB
+2026-11-22 20:51:34.996 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:34.996 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:35.003 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:35.003 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:35.126 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.63 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:35.138 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:35.138 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:35.138 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:35.138 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+new age, instrumental, symphonic, meditative, soundscape
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:35.138 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:35.139 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:35.139 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:35.142 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:35.194 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:35.194 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:35.229 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:35.267 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:35.907 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:35.908 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:35.908 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.03325486183166504, 'diffusion_time_cost': 0.6
+453001499176025, 'diffusion_per_step_time_cost': 0.08066251873970032, 'total_time_cost': 0.6785550117492676, 'offload_t
+ime_cost': 0.0}
+2026-11-22 20:51:35.909 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:35.910 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=6.15GB, max=6.20GB
+2026-11-22 20:51:35.910 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.63 GB
+2026-11-22 20:51:35.910 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:35.911 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:35.911 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:35.911 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:35.911 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:36.511 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:36.631 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:36.631 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:36.824 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:36.829 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: newage_01 seed=1028 1.83s vram=6.47GB
+2026-11-22 20:51:36.870 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:36.870 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:36.877 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:36.878 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:37.001 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.63 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:37.012 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:37.012 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:37.012 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:37.012 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+instrumental, folk, pop, popfolk, acoustic bass guitar, acoustic guitar, drums, emotional, soft
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:37.012 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:37.012 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:37.012 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:37.015 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:37.067 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:37.067 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:37.101 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:37.140 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:37.799 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:37.801 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:37.801 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.03600430488586426, 'diffusion_time_cost': 0.6
+627111434936523, 'diffusion_per_step_time_cost': 0.08283889293670654, 'total_time_cost': 0.6987154483795166, 'offload_t
+ime_cost': 0.0}
+2026-11-22 20:51:37.801 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:37.803 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=6.15GB, max=6.20GB
+2026-11-22 20:51:37.803 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.63 GB
+2026-11-22 20:51:37.803 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:37.803 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:37.804 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:37.804 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:37.804 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:38.401 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:38.520 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:38.520 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:38.716 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:38.721 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: other_01 seed=1032 1.85s vram=6.47GB
+2026-11-22 20:51:38.763 +03:00 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision:
+ thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initial
+ized=False, use_lm=False
+2026-11-22 20:51:38.763 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:313 - [genera
+te_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).
+2026-11-22 20:51:38.770 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [genera
+te_music] Starting generation...
+2026-11-22 20:51:38.770 +03:00 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [genera
+te_music] Preparing inputs...
+2026-11-22 20:51:38.893 +03:00 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - 
+[generate_music] VRAM pre-flight: 8.63 GB free, ~0.80 GB needed (batch=1, duration=30s, mode=turbo).
+2026-11-22 20:51:38.907 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:119 - 
+======================================================================
+2026-11-22 20:51:38.907 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-22 20:51:38.907 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:121 - ======================================================================
+2026-11-22 20:51:38.907 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:122 - text_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+soundtrack, instrumental, orchestral, inspiring, uplifting
+
+# Metas
+- bpm: N/A
+- timesignature: N/A
+- keyscale: N/A
+- duration: 30 seconds
+<|endoftext|>
+
+2026-11-22 20:51:38.907 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:123 - ======================================================================
+2026-11-22 20:51:38.907 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:124 - lyrics_text:
+# Languages
+unknown
+
+# Lyric
+[Instrumental]<|endoftext|>
+2026-11-22 20:51:38.907 +03:00 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditionin
+g_inputs:125 - ======================================================================
+
+2026-11-22 20:51:38.910 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [
+preprocess_batch] Inferring prompt embeddings...
+2026-11-22 20:51:38.963 +03:00 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [
+preprocess_batch] Inferring lyric embeddings...
+2026-11-22 20:51:38.963 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+2026-11-22 20:51:38.999 +03:00 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_g
+enerate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+2026-11-22 20:51:39.038 +03:00 | INFO     | acestep.models.common.dcw_correction:__init__:98 - [DCW] Active — mode=doub
+le, scaler=0.0500, high_scaler=0.0200, wavelet='haar'
+2026-11-22 20:51:39.710 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-22 20:51:39.712 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 750, 64]), dtype=torch.bfloat16
+2026-11-22 20:51:39.712 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_mus
+ic_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.03351593017578125, 'diffusion_time_cost': 0.6
+77882194519043, 'diffusion_per_step_time_cost': 0.08473527431488037, 'total_time_cost': 0.7113981246948242, 'offload_ti
+me_cost': 0.0}
+2026-11-22 20:51:39.713 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-22 20:51:39.714 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:136 - [generate_music] Before VAE decode: allocated=6.15GB, max=6.20GB
+2026-11-22 20:51:39.714 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.63 GB
+2026-11-22 20:51:39.714 +03:00 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-22 20:51:39.715 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:10
+8 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:39.715 +03:00 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131
+ - [_should_offload_wav_to_cpu] Effective free VRAM: 8.63 GB
+2026-11-22 20:51:39.715 +03:00 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode]
+ chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 750])
+2026-11-22 20:51:39.715 +03:00 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - 
+[tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-22 20:51:40.316 +03:00 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_musi
+c_pred_latents:193 - [generate_music] After VAE decode: allocated=6.15GB, max=6.47GB
+2026-11-22 20:51:40.437 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-22 20:51:40.437 +03:00 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_musi
+c_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-22 20:51:40.631 +03:00 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Pea
+k=1.0000, Target=-1.0dB
+2026-11-22 20:51:40.635 +03:00 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak
+=0.8913
+ace_lora: soundtrack_01 seed=1036 1.87s vram=6.47GB
+ace_lora: done 10 clips, mean 3.5s per clip

@@ -1,0 +1,22 @@
+22:23:52 EXTRACT 1/5 track_0147595 flute
+22:23:55 READY klasik_01: 16 notes, voiced=0.97; correctness needs human review
+22:23:55 EXTRACT 2/5 fma_055952 violin
+22:23:56 READY klasik_02: 0 notes, voiced=0.51; correctness needs human review
+22:23:56 EXTRACT 3/5 track_1086642 violin
+22:23:57 READY klasik_03: 3 notes, voiced=0.85; correctness needs human review
+22:23:57 EXTRACT 4/5 track_1086690 violin
+22:23:58 READY klasik_04: 10 notes, voiced=0.89; correctness needs human review
+22:23:58 EXTRACT 5/5 track_1047977 classicalguitar
+22:23:59 READY klasik_05: 5 notes, voiced=0.84; correctness needs human review
+22:23:59 READY: five excerpts, fifteen audio files; no model training started
+22:26:07 EXTRACT 1/5 track_0147595 flute
+22:26:10 READY klasik_01: 16 notes, voiced=0.97; correctness needs human review
+22:26:10 EXTRACT 2/5 fma_055952 violin
+22:26:11 READY klasik_02: 0 notes, voiced=0.51; correctness needs human review
+22:26:11 EXTRACT 3/5 track_1086642 violin
+22:26:12 READY klasik_03: 3 notes, voiced=0.85; correctness needs human review
+22:26:12 EXTRACT 4/5 track_1086690 violin
+22:26:13 READY klasik_04: 10 notes, voiced=0.89; correctness needs human review
+22:26:13 EXTRACT 5/5 track_1047977 classicalguitar
+22:26:14 READY klasik_05: 5 notes, voiced=0.84; correctness needs human review
+22:26:14 READY: five excerpts, fifteen audio files; no model training started

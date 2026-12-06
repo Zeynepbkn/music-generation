@@ -1,0 +1,1 @@
+http://localhost:8614/  answers -> experiments/asama2_nedensel_ince_seviye_modeli/dinleme/puanlar.csv

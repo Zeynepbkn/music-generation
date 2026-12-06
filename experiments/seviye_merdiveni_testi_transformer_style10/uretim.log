@@ -1,0 +1,26 @@
+2026-11-16 16:44:24 preregistration experiments/seviye_merdiveni_testi_transformer_style10/on_kayit_karar_kurali.md sha256=2c45dd9416e24f2c6ccb8fcd7a0705a8ddc8a92a7b9a9e54b0b4dafe06afef1d
+2026-11-16 16:44:27 checkpoint=experiments/transformer_style10/checkpoints/best.pt step=44000 tracks=20 excluded=83 frames=646 cfg=3.0 T=1.0 top_k=250 seed=2
+2026-11-16 16:45:04 generated C: levels 0-2 real
+2026-11-16 16:45:34 generated B: levels 0-1 real
+2026-11-16 16:46:03 generated A: levels 0-0 real
+2026-11-16 16:46:26 rendered ambient_01 track_0116618
+2026-11-16 16:46:40 rendered ambient_02 track_0369922
+2026-11-16 16:46:53 rendered chillout_01 track_0599963
+2026-11-16 16:47:06 rendered chillout_02 track_1227367
+2026-11-16 16:47:20 rendered classical_01 track_0356463
+2026-11-16 16:47:33 rendered classical_02 track_1374308
+2026-11-16 16:47:46 rendered easylistening_01 track_0400870
+2026-11-16 16:48:00 rendered easylistening_02 track_0400863
+2026-11-16 16:48:13 rendered electronic_01 track_0029868
+2026-11-16 16:48:26 rendered electronic_02 track_0029869
+2026-11-16 16:48:40 rendered jazz_01 track_0118773
+2026-11-16 16:48:53 rendered jazz_02 track_0428528
+2026-11-16 16:49:06 rendered lofi_01 lofi_e8da22749d
+2026-11-16 16:49:19 rendered lofi_02 lofi_e8702e1c2b
+2026-11-16 16:49:32 rendered newage_01 track_0725228
+2026-11-16 16:49:46 rendered newage_02 track_1089303
+2026-11-16 16:49:59 rendered other_01 track_0604701
+2026-11-16 16:50:12 rendered other_02 track_0604700
+2026-11-16 16:50:25 rendered soundtrack_01 track_1044822
+2026-11-16 16:50:39 rendered soundtrack_02 track_1044813
+2026-11-16 16:50:42 listening groups=20 -> experiments/seviye_merdiveni_testi_transformer_style10\dinleme\sayfa

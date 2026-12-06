@@ -1,0 +1,2 @@
+75/75 {'downloaded': 75, 'moved': 0, 'skipped': 0} failed=0
+verified_ok=75 bad=0

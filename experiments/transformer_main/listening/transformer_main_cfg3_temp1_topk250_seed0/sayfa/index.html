@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kör Dinleme Testi</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --accent:#2f6f5e; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --accent:#6fc2a9; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; }
+.intro { color:var(--muted); font-size:14px; margin:12px 0; }
+button { font:inherit; padding:6px 12px; border:1px solid var(--accent); background:transparent; color:var(--accent); border-radius:6px; cursor:pointer; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:10px 0; }
+.item h2 { font-size:16px; margin:0; }
+.row { margin:6px 0; } .q { color:var(--muted); font-size:14px; margin-right:8px; }
+audio { width:100%; margin:6px 0; }
+label { margin-right:12px; white-space:nowrap; }
+select, input[type=text] { font:inherit; padding:3px 6px; background:transparent; color:inherit; border:1px solid var(--line); border-radius:4px; }
+input[type=text] { width:100%; box-sizing:border-box; }
+</style></head><body>
+<header><h1>Kör Dinleme Testi</h1><div><span id="progress"></span> <button id="save">Sonuçları CSV indir</button></div></header>
+<p class="intro">Her parça 30 saniye. Bazıları gerçek parçalardan, bazıları modelin bestelediği müziklerden; hepsi aynı renderer ile
+sese çevrildi ve aynı ses seviyesine getirildi, yani ses kalitesi (buğu, sis) ipucu değildir. Müziğin kendisine odaklan.
+Cevaplar bu tarayıcıda otomatik saklanır; bitince "Sonuçları CSV indir"e bas.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "parca_01", "file": "audio/parca_01.wav"}, {"id": "parca_02", "file": "audio/parca_02.wav"}, {"id": "parca_03", "file": "audio/parca_03.wav"}, {"id": "parca_04", "file": "audio/parca_04.wav"}, {"id": "parca_05", "file": "audio/parca_05.wav"}, {"id": "parca_06", "file": "audio/parca_06.wav"}, {"id": "parca_07", "file": "audio/parca_07.wav"}, {"id": "parca_08", "file": "audio/parca_08.wav"}, {"id": "parca_09", "file": "audio/parca_09.wav"}, {"id": "parca_10", "file": "audio/parca_10.wav"}, {"id": "parca_11", "file": "audio/parca_11.wav"}, {"id": "parca_12", "file": "audio/parca_12.wav"}, {"id": "parca_13", "file": "audio/parca_13.wav"}, {"id": "parca_14", "file": "audio/parca_14.wav"}, {"id": "parca_15", "file": "audio/parca_15.wav"}, {"id": "parca_16", "file": "audio/parca_16.wav"}, {"id": "parca_17", "file": "audio/parca_17.wav"}, {"id": "parca_18", "file": "audio/parca_18.wav"}, {"id": "parca_19", "file": "audio/parca_19.wav"}, {"id": "parca_20", "file": "audio/parca_20.wav"}, {"id": "parca_21", "file": "audio/parca_21.wav"}, {"id": "parca_22", "file": "audio/parca_22.wav"}, {"id": "parca_23", "file": "audio/parca_23.wav"}, {"id": "parca_24", "file": "audio/parca_24.wav"}, {"id": "parca_25", "file": "audio/parca_25.wav"}, {"id": "parca_26", "file": "audio/parca_26.wav"}, {"id": "parca_27", "file": "audio/parca_27.wav"}, {"id": "parca_28", "file": "audio/parca_28.wav"}, {"id": "parca_29", "file": "audio/parca_29.wav"}, {"id": "parca_30", "file": "audio/parca_30.wav"}], STYLES = ["ambient", "chillout", "classical", "easylistening", "electronic", "jazz", "lofi", "newage", "other", "soundtrack"], KEY = "blind-listening-transformer_main_cfg3_temp1_topk250_seed0";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const set = (id, field, value) => { saved[id] = {...(saved[id] || {}), [field]: value}; store(); update(); };
+const list = document.getElementById("list"), progress = document.getElementById("progress");
+const complete = s => s && s.source && s.style && s.musicality;
+const update = () => { progress.textContent = ITEMS.filter(i => complete(saved[i.id])).length + " / " + ITEMS.length + " tamamlandı"; };
+function radios(it, field, options) {
+  const box = document.createElement("span");
+  options.forEach(([v, t]) => {
+    const l = document.createElement("label"), r = document.createElement("input");
+    r.type = "radio"; r.name = it.id + field; r.checked = (saved[it.id] || {})[field] === v;
+    r.addEventListener("change", () => set(it.id, field, v));
+    l.append(r, " " + t); box.appendChild(l);
+  });
+  return box;
+}
+function row(question, control) {
+  const d = document.createElement("div"); d.className = "row";
+  const q = document.createElement("span"); q.className = "q"; q.textContent = question;
+  d.append(q, control); return d;
+}
+ITEMS.forEach((it, n) => {
+  const cur = saved[it.id] || {};
+  const d = document.createElement("div"); d.className = "item";
+  const h = document.createElement("h2"); h.textContent = "Parça " + (n + 1);
+  const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = it.file;
+  au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+  const style = document.createElement("select");
+  [["", "seç…"], ...STYLES.map(s => [s, s]), ["emin_degilim", "emin değilim"]].forEach(([v, t]) => {
+    const o = document.createElement("option"); o.value = v; o.textContent = t; o.selected = cur.style === v; style.appendChild(o);
+  });
+  style.addEventListener("change", () => set(it.id, "style", style.value));
+  const rep = document.createElement("label"), box = document.createElement("input");
+  box.type = "checkbox"; box.checked = !!cur.repetitive;
+  box.addEventListener("change", () => set(it.id, "repetitive", box.checked ? 1 : 0));
+  rep.append(box, " kısa bir döngüyü tekrarlıyor");
+  const note = document.createElement("input"); note.type = "text"; note.placeholder = "Not (isteğe bağlı)"; note.value = cur.note || "";
+  note.addEventListener("input", () => set(it.id, "note", note.value));
+  d.append(h, au,
+    row("Kaynak:", radios(it, "source", [["gercek", "gerçek parça"], ["uretilen", "model üretimi"]])),
+    row("Stil:", style),
+    row("Müzikalite:", radios(it, "musicality", [["1", "1 müzik değil"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5 tamamen müzik"]])),
+    row("", rep), note);
+  list.appendChild(d);
+});
+update();
+document.getElementById("save").addEventListener("click", () => {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  const rows = [["id", "source", "style", "musicality", "repetitive", "note"].join(",")].concat(ITEMS.map(i => {
+    const s = saved[i.id] || {}; return [i.id, s.source, s.style, s.musicality, s.repetitive || 0, s.note].map(esc).join(",");
+  }));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.join("\n")], {type: "text/csv;charset=utf-8"}));
+  a.download = "kor_dinleme_transformer_main_cfg3_temp1_topk250_seed0.csv"; a.click();
+});
+</script></body></html>
