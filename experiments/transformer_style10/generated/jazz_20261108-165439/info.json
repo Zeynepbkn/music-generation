@@ -1,0 +1,19 @@
+{
+  "tags": [
+    "genre:jazz"
+  ],
+  "seconds": 35.0,
+  "frames": 754,
+  "seed": 42,
+  "cfg_scale": 3.0,
+  "temperature": 1.0,
+  "top_k": 250,
+  "checkpoint": "experiments/transformer_style10/checkpoints/best.pt",
+  "checkpoint_step": 44000,
+  "vocoder": "vocos",
+  "griffin_lim_iters": 64,
+  "token_seconds": 8.4,
+  "render_seconds": {
+    "renderer": 2.1
+  }
+}

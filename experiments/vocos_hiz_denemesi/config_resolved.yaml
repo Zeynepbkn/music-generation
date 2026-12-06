@@ -1,0 +1,47 @@
+seed: 0
+run_name: vocos_main
+out_dir: experiments
+data_config: configs/data.yaml
+data:
+  manifest: data/manifests/tracks.csv
+  audio_dir: data/cache/vocoder_audio
+  stats_path: data/cache/mel_stats.npz
+  segment_samples: 16384
+  batch_size: 16
+  workers: 4
+  style_balance_power: 0.5
+  artist_balance_power: 0.5
+model:
+  dim: 512
+  hidden: 1536
+  layers: 8
+train:
+  lr: 0.0005
+  min_lr_ratio: 0.02
+  warmup_steps: 1000
+  max_steps: 600
+  gan_start_step: 0
+  mel_weight: 45.0
+  mrd_weight: 0.1
+  grad_clip: 1000.0
+  log_every: 100
+  val_every: 300
+  patience: 10
+audio:
+  sample_rate: 22050
+  target_lufs: -20
+  max_peak: 0.99
+  silence_top_db: 60
+  min_duration_s: 10
+  n_fft: 1024
+  hop_length: 256
+  win_length: 1024
+  n_mels: 128
+  fmin: 0
+  fmax: 11025
+  db_floor: -100
+  mel_dir: data/cache/mel
+  report: data/manifests/preprocess_report.csv
+  workers: 7
+git_hash: no commit
+torch: 2.11.0+cu130

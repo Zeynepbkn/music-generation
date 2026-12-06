@@ -1,0 +1,162 @@
+[
+  {
+    "group": 1,
+    "name": "g01",
+    "seed": 101,
+    "style": "ambient",
+    "track_id": "track_1212608",
+    "path": "data/raw/jamendo/ambient/1212608.low.flac"
+  },
+  {
+    "group": 2,
+    "name": "g02",
+    "seed": 102,
+    "style": "ambient",
+    "track_id": "track_1044810",
+    "path": "data/raw/jamendo/mixed/1044810.low.flac"
+  },
+  {
+    "group": 3,
+    "name": "g03",
+    "seed": 103,
+    "style": "chillout",
+    "track_id": "track_1320948",
+    "path": "data/raw/jamendo/chillout/1320948.low.flac"
+  },
+  {
+    "group": 4,
+    "name": "g04",
+    "seed": 104,
+    "style": "chillout",
+    "track_id": "track_1167877",
+    "path": "data/raw/jamendo/chillout/1167877.low.flac"
+  },
+  {
+    "group": 5,
+    "name": "g05",
+    "seed": 105,
+    "style": "classical",
+    "track_id": "track_1027959",
+    "path": "data/raw/jamendo/classical/1027959.low.flac"
+  },
+  {
+    "group": 6,
+    "name": "g06",
+    "seed": 106,
+    "style": "classical",
+    "track_id": "track_1001062",
+    "path": "data/raw/jamendo/classical/1001062.low.flac"
+  },
+  {
+    "group": 7,
+    "name": "g07",
+    "seed": 107,
+    "style": "easylistening",
+    "track_id": "track_0400865",
+    "path": "data/raw/jamendo/easylistening/400865.low.flac"
+  },
+  {
+    "group": 8,
+    "name": "g08",
+    "seed": 108,
+    "style": "easylistening",
+    "track_id": "track_0021506",
+    "path": "data/raw/jamendo/easylistening/21506.low.flac"
+  },
+  {
+    "group": 9,
+    "name": "g09",
+    "seed": 109,
+    "style": "electronic",
+    "track_id": "track_1176652",
+    "path": "data/raw/jamendo/electronic/1176652.low.flac"
+  },
+  {
+    "group": 10,
+    "name": "g10",
+    "seed": 110,
+    "style": "electronic",
+    "track_id": "track_0029871",
+    "path": "data/raw/jamendo/electronic/29871.low.flac"
+  },
+  {
+    "group": 11,
+    "name": "g11",
+    "seed": 111,
+    "style": "jazz",
+    "track_id": "track_1227362",
+    "path": "data/raw/jamendo/mixed/1227362.low.flac"
+  },
+  {
+    "group": 12,
+    "name": "g12",
+    "seed": 112,
+    "style": "jazz",
+    "track_id": "track_0161541",
+    "path": "data/raw/jamendo/jazz/161541.low.flac"
+  },
+  {
+    "group": 13,
+    "name": "g13",
+    "seed": 113,
+    "style": "lofi",
+    "track_id": "lofi_ba7eb31197",
+    "path": "data/raw/lofi/legacyAlli - Lo-Fi High Five - AM.mp3"
+  },
+  {
+    "group": 14,
+    "name": "g14",
+    "seed": 114,
+    "style": "lofi",
+    "track_id": "lofi_fa108a43f4",
+    "path": "data/raw/lofi/Music for Creators - Lo Fi Deep Sleep.mp3"
+  },
+  {
+    "group": 15,
+    "name": "g15",
+    "seed": 115,
+    "style": "newage",
+    "track_id": "track_0725225",
+    "path": "data/raw/jamendo/newage/725225.low.flac"
+  },
+  {
+    "group": 16,
+    "name": "g16",
+    "seed": 116,
+    "style": "newage",
+    "track_id": "track_0250378",
+    "path": "data/raw/jamendo/newage/250378.low.flac"
+  },
+  {
+    "group": 17,
+    "name": "g17",
+    "seed": 117,
+    "style": "other",
+    "track_id": "track_0347852",
+    "path": "data/raw/jamendo/mixed/347852.low.flac"
+  },
+  {
+    "group": 18,
+    "name": "g18",
+    "seed": 118,
+    "style": "other",
+    "track_id": "track_0347841",
+    "path": "data/raw/jamendo/mixed/347841.low.flac"
+  },
+  {
+    "group": 19,
+    "name": "g19",
+    "seed": 119,
+    "style": "soundtrack",
+    "track_id": "track_1088807",
+    "path": "data/raw/jamendo/soundtrack/1088807.low.flac"
+  },
+  {
+    "group": 20,
+    "name": "g20",
+    "seed": 120,
+    "style": "soundtrack",
+    "track_id": "track_0756960",
+    "path": "data/raw/jamendo/soundtrack/756960.low.flac"
+  }
+]

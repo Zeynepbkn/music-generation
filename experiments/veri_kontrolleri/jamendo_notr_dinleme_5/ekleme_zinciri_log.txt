@@ -1,0 +1,7 @@
+tracks=3345 done=3231 pending=114
+100/114 elapsed=19s
+114/114 elapsed=21s
+statuses={'ok': 3345}
+sealed splits kept; other tracks: {'train': 2749}
+not written: the new manifest would break the seal (1 problems):
+  style jazz: 23.7% of train tracks, sealed splits have 25.8% (allowed ±2%); add new data in proportion to the styles

@@ -1,0 +1,10 @@
+23:48:37 run=vocos_hiz_denemesi gen=13.6M disc=41.3M train=2426 val_clips=897 device=NVIDIA GeForce RTX 5060 Ti
+23:49:37 [vocos] step 100/600 | mel 1.5631 | g 1.307 | fm 0.432 | d 1.939 | 1.69 it/s | GPU 3.8 GB | ETA 0.1h
+23:50:01 [vocos] step 200/600 | mel 1.0595 | g 1.385 | fm 1.103 | d 1.799 | 4.18 it/s | GPU 3.8 GB | ETA 0.0h
+23:50:25 [vocos] step 300/600 | mel 0.8532 | g 1.961 | fm 2.863 | d 1.412 | 4.18 it/s | GPU 3.8 GB | ETA 0.0h
+23:50:29 [vocos] VAL step 300 | mel_l1 6.481 dB | stft 1.3967 | best 6.481 | NEW BEST saved
+23:50:53 [vocos] step 400/600 | mel 0.7570 | g 2.450 | fm 4.541 | d 1.125 | 4.18 it/s | GPU 3.8 GB | ETA 0.0h
+23:51:16 [vocos] step 500/600 | mel 0.6853 | g 2.664 | fm 5.404 | d 0.838 | 4.18 it/s | GPU 3.8 GB | ETA 0.0h
+23:51:40 [vocos] step 600/600 | mel 0.6649 | g 2.655 | fm 5.340 | d 0.759 | 4.18 it/s | GPU 3.8 GB | ETA 0.0h
+23:51:44 [vocos] VAL step 600 | mel_l1 5.488 dB | stft 1.2709 | best 5.488 | NEW BEST saved
+23:51:45 finished at step 600, best val mel L1 5.488 dB

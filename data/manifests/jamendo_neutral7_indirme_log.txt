@@ -1,0 +1,2 @@
+100/100 {'downloaded': 100, 'moved': 0, 'skipped': 0} failed=0
+verified_ok=100 bad=0

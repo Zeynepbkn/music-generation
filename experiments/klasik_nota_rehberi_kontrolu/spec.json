@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "method": "pYIN",
+  "rate": 11025,
+  "hop": 128,
+  "frame": 1024,
+  "resolution": 0.2,
+  "fmin": "C2",
+  "fmax": "C7",
+  "voicing_threshold": 0.7,
+  "min_note_seconds": 0.07,
+  "source_split": "train",
+  "source_style": "classical",
+  "selection": "metadata only, not verified solo",
+  "selected_ids": [
+    "track_0147595",
+    "fma_055952",
+    "track_1086642",
+    "track_1086690",
+    "track_1047977"
+  ],
+  "extractor_sha256": "a323f6dc101490629131d7645b0a13e101d40b099061bddebcf7216e579e65bb"
+}

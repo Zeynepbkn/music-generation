@@ -1,0 +1,4 @@
+rulo_olc: E1_rulo bank 671123 train windows from 3001 tracks
+rulo_olc: referans (180): sureklilik 0.942, nota 0.33 s, aktif 0.898, cok_ses 2.78, baslangic/s 9.05, perde 53.3, entropi 2.583, ton 0.800, train max r 0.615, E1_rulo 0/180
+rulo_olc: gercek (99): sureklilik 0.943, nota 0.33 s, aktif 0.901, cok_ses 2.73, baslangic/s 8.55, perde 54.4, entropi 2.397, ton 0.813, train max r 0.659, E1_rulo 3/99
+rulo_olc: besteci (99): sureklilik 0.949, nota 0.35 s, aktif 0.765, cok_ses 1.93, baslangic/s 5.70, perde 54.5, entropi 2.243, ton 0.704, train max r 0.636, E1_rulo 3/99

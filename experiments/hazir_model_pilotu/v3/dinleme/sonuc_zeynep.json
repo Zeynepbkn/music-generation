@@ -1,0 +1,111 @@
+{
+  "preregistration_sha256": "04203d36ee0afacb88b4c4777112875cd0ec8bd958e77c9bc3faec5d7c617d6f",
+  "listener": "zeynep",
+  "complete_groups": 20,
+  "groups": 20,
+  "mean": {
+    "gercek": {
+      "kalite": 4.5,
+      "stil": 4.25
+    },
+    "ace_sifir": {
+      "kalite": 3.35,
+      "stil": 3.45
+    },
+    "v2": {
+      "kalite": 3.75,
+      "stil": 3.9
+    },
+    "v3": {
+      "kalite": 3.85,
+      "stil": 3.85
+    }
+  },
+  "B": {
+    "B1 v3 - ace_sifir": {
+      "mean_diff": 0.4,
+      "higher": 10,
+      "equal": 4,
+      "lower": 6,
+      "p": 0.22195031026129852,
+      "p_holm": 0.44390062052259704,
+      "significant": false
+    },
+    "B2 v3 - v2": {
+      "mean_diff": -0.05,
+      "higher": 3,
+      "equal": 13,
+      "lower": 4,
+      "p": 0.7054569861112734,
+      "p_holm": 0.7054569861112734,
+      "significant": false
+    }
+  },
+  "K": {
+    "mean_diff": 0.5,
+    "higher": 13,
+    "equal": 1,
+    "lower": 6,
+    "p": 0.12274776735690397,
+    "passes": true
+  },
+  "reported": {
+    "v2 - ace_sifir kalite": {
+      "mean_diff": 0.4,
+      "higher": 11,
+      "equal": 4,
+      "lower": 5,
+      "p": 0.1341279362124907
+    },
+    "v2 - ace_sifir stil": {
+      "mean_diff": 0.45,
+      "higher": 10,
+      "equal": 6,
+      "lower": 4,
+      "p": 0.11558942362652867
+    },
+    "ace_sifir - gercek kalite": {
+      "mean_diff": -1.15,
+      "higher": 1,
+      "equal": 3,
+      "lower": 16,
+      "p": 0.0005415786779034416
+    },
+    "ace_sifir - gercek stil": {
+      "mean_diff": -0.8,
+      "higher": 2,
+      "equal": 5,
+      "lower": 13,
+      "p": 0.017333222162928503
+    },
+    "v2 - gercek kalite": {
+      "mean_diff": -0.75,
+      "higher": 1,
+      "equal": 8,
+      "lower": 11,
+      "p": 0.004660881188373498
+    },
+    "v2 - gercek stil": {
+      "mean_diff": -0.35,
+      "higher": 4,
+      "equal": 6,
+      "lower": 10,
+      "p": 0.23314036693355622
+    },
+    "v3 - gercek kalite": {
+      "mean_diff": -0.65,
+      "higher": 2,
+      "equal": 8,
+      "lower": 10,
+      "p": 0.012203606552241814
+    },
+    "v3 - gercek stil": {
+      "mean_diff": -0.4,
+      "higher": 4,
+      "equal": 6,
+      "lower": 10,
+      "p": 0.19891331141167634
+    }
+  },
+  "decision": "Tam veri kazanc getirmedi: arayuzde varsayilan v2"
+}

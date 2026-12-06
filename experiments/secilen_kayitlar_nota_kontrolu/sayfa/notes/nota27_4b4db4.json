@@ -1,0 +1,36 @@
+{
+  "id": "nota27_4b4db4",
+  "source": {
+    "id": "aday17_956116",
+    "track_id": "track_1315246",
+    "style": "jazz",
+    "artist": "artist_438966",
+    "source_path": "data/raw/jamendo/jazz/1315246.low.flac",
+    "source_split": "train",
+    "clean_start_seconds": "183.99492063492065",
+    "start_token": "3962",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3\\sayfa\\audio\\aday17_956116.wav",
+    "excerpt_sha256": "956116a6caf1b44cfe286e770645a49e8b96000fb34bb05cd84e58edee878731",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3"
+  },
+  "style": "jazz",
+  "track_id": "track_1315246",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "4b4db433054d495a9eb6418b8289f6c54ab437181196edf57610e7a183fb4f52",
+  "notes": 0,
+  "coverage": 0.0,
+  "events": [],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

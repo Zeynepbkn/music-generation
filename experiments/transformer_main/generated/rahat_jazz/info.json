@@ -1,0 +1,20 @@
+{
+  "tags": [
+    "genre:jazz",
+    "mood:relaxing"
+  ],
+  "seconds": 180.0,
+  "frames": 3876,
+  "seed": 0,
+  "cfg_scale": 3.0,
+  "temperature": 1.0,
+  "top_k": 250,
+  "checkpoint": "experiments/transformer_main/checkpoints/best.pt",
+  "checkpoint_step": 26000,
+  "griffin_lim_iters": 64,
+  "token_seconds": 32.9,
+  "render_seconds": {
+    "renderer": 52.5,
+    "decoder": 42.0
+  }
+}

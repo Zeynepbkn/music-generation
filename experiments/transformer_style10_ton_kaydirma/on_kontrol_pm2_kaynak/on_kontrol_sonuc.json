@@ -1,0 +1,57 @@
+{
+  "reference_unshifted": {
+    "vq_chroma": 0.8506374303426375,
+    "vq_l1_db": 3.0504013025754375
+  },
+  "measures": {
+    "librosa": {
+      "-2": {
+        "shift_corr": 0.8337260605181755,
+        "vq_chroma_drop": 0.009188469928297893,
+        "vq_l1_rise_db": 0.07597959335914836,
+        "shift_seconds_per_30s": 2.21795
+      },
+      "+2": {
+        "shift_corr": 0.8435732973432527,
+        "vq_chroma_drop": -0.0053340651408919915,
+        "vq_l1_rise_db": 0.22956931034857103,
+        "shift_seconds_per_30s": 2.21795
+      }
+    },
+    "rubberband": {
+      "-2": {
+        "shift_corr": 0.9385379379252061,
+        "vq_chroma_drop": 0.006059738205474063,
+        "vq_l1_rise_db": 0.10064165078508107,
+        "shift_seconds_per_30s": 17.7397
+      },
+      "+2": {
+        "shift_corr": 0.9338818209576359,
+        "vq_chroma_drop": -0.0076279039150203174,
+        "vq_l1_rise_db": 0.3154963670469052,
+        "shift_seconds_per_30s": 17.7397
+      }
+    }
+  },
+  "ear": {
+    "groups": 12,
+    "mean": {
+      "orijinal": 4.25,
+      "librosa": 3.5,
+      "rubberband": 3.5833333333333335
+    },
+    "rubberband_minus_librosa": {
+      "mean": 0.08333333333333333,
+      "higher": 6,
+      "equal": 1,
+      "lower": 5,
+      "p": 0.96484375
+    }
+  },
+  "rubberband_not_worse_in_measures": true,
+  "tool": "librosa",
+  "chosen_tool_ear_loss_vs_original": 0.75,
+  "measures_pass": true,
+  "gate": true,
+  "decision": "kapi gecildi: librosa, kaydirmalar [-2, 2]"
+}

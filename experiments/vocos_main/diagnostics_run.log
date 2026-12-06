@@ -1,0 +1,47 @@
+clips=897 step=190000
+griffin-lim done
+brightness done
+{
+  "mel_l1_db": {
+    "vocos": 1.303433478210815,
+    "griffinlim": 1.3448769583085443,
+    "vocos_better_share": 0.4180602006688963,
+    "wilcoxon_p": 0.11243783038963388
+  },
+  "stft": {
+    "vocos": 0.6852280619595407,
+    "griffinlim": 0.7373350005484743,
+    "vocos_better_share": 0.7212931995540691,
+    "wilcoxon_p": 2.075479068661265e-69
+  },
+  "brightness": {
+    "centroid_hz": {
+      "reference": 1647.1502832497663,
+      "vocos": 1733.229871945452,
+      "griffinlim": 1704.2071541272603,
+      "vocos_vs_reference_pct": 6.239137569184354,
+      "griffinlim_vs_reference_pct": 3.795538177000778,
+      "vocos_closer_share": 0.24749163879598662,
+      "closeness_wilcoxon_p": 1.4114512786668682e-58
+    },
+    "rolloff_hz": {
+      "reference": 3538.5998621859653,
+      "vocos": 3719.4534441564197,
+      "griffinlim": 3656.8303542868784,
+      "vocos_vs_reference_pct": 5.761878316294059,
+      "griffinlim_vs_reference_pct": 4.249640852148461,
+      "vocos_closer_share": 0.29988851727982163,
+      "closeness_wilcoxon_p": 2.756715828302155e-37
+    },
+    "zcr": {
+      "reference": 0.06454140957416525,
+      "vocos": 0.07121380762439132,
+      "griffinlim": 0.06582399955711332,
+      "vocos_vs_reference_pct": 13.905696260966971,
+      "griffinlim_vs_reference_pct": 2.2444445599236147,
+      "vocos_closer_share": 0.1616499442586399,
+      "closeness_wilcoxon_p": 3.1900839395652187e-105
+    }
+  }
+}
+listening items=40 -> C:\Users\zeyne\Desktop\music_creating_model_project\experiments\vocos_main\diagnostics\dinleme\sayfa

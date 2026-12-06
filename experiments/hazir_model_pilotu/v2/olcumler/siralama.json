@@ -1,0 +1,215 @@
+{
+  "reference_windows": 438,
+  "sigma": 0.2572700083255768,
+  "E1_threshold": 0.9988872408866882,
+  "S1": true,
+  "S2": false,
+  "spearman_pq_kalite": {
+    "rho": 0.4232670038238401,
+    "p": 9.16163818124536e-05,
+    "n": 80
+  },
+  "pilot": {
+    "gercek": {
+      "clips": 40,
+      "PQ": 7.791749942302704,
+      "KAD": 8.658169333971788,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    "sifirdan": {
+      "clips": 40,
+      "PQ": 7.0552814245224,
+      "KAD": 162.91640392539563,
+      "E1_over": 4,
+      "E1_fail": false
+    },
+    "ace_sifir": {
+      "clips": 40,
+      "PQ": 8.151617705821991,
+      "KAD": 99.35897859543897,
+      "E1_over": 1,
+      "E1_fail": false
+    },
+    "ace_lora": {
+      "clips": 40,
+      "PQ": 7.736705911159516,
+      "KAD": 59.52176669682818,
+      "E1_over": 0,
+      "E1_fail": false
+    }
+  },
+  "tani": {
+    "tani_yarim": {
+      "clips": 10,
+      "PQ": 8.166279602050782,
+      "KAD": 97.27300604838418,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    "tani_ep20": {
+      "clips": 10,
+      "PQ": 7.774903726577759,
+      "KAD": 50.83143094783682,
+      "E1_over": 0,
+      "E1_fail": false
+    }
+  },
+  "ace_sifir": {
+    "name": "ace_sifir",
+    "epoch": 0,
+    "scale": 0.0,
+    "clips": 40,
+    "PQ": 8.11540755033493,
+    "KAD": 97.51031352701767,
+    "E1_over": 0,
+    "E1_fail": false
+  },
+  "candidates": [
+    {
+      "name": "ep025_g025",
+      "epoch": 25,
+      "scale": 0.25,
+      "clips": 40,
+      "PQ": 8.151284849643707,
+      "KAD": 91.51650847465875,
+      "E1_over": 2,
+      "E1_fail": false
+    },
+    {
+      "name": "ep025_g050",
+      "epoch": 25,
+      "scale": 0.5,
+      "clips": 40,
+      "PQ": 8.179235517978668,
+      "KAD": 74.35701450922005,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    {
+      "name": "ep025_g075",
+      "epoch": 25,
+      "scale": 0.75,
+      "clips": 40,
+      "PQ": 8.109961020946503,
+      "KAD": 65.85533089982488,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    {
+      "name": "ep025_g100",
+      "epoch": 25,
+      "scale": 1.0,
+      "clips": 40,
+      "PQ": 7.881584632396698,
+      "KAD": 61.117498927002686,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    {
+      "name": "ep050_g025",
+      "epoch": 50,
+      "scale": 0.25,
+      "clips": 40,
+      "PQ": 8.173599696159362,
+      "KAD": 100.59198321373341,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    {
+      "name": "ep050_g050",
+      "epoch": 50,
+      "scale": 0.5,
+      "clips": 40,
+      "PQ": 8.164650189876557,
+      "KAD": 85.80360064730553,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    {
+      "name": "ep050_g075",
+      "epoch": 50,
+      "scale": 0.75,
+      "clips": 40,
+      "PQ": 8.113516628742218,
+      "KAD": 73.95606055242298,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    {
+      "name": "ep050_g100",
+      "epoch": 50,
+      "scale": 1.0,
+      "clips": 40,
+      "PQ": 7.6773650527000425,
+      "KAD": 69.38616398721508,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    {
+      "name": "ep100_g025",
+      "epoch": 100,
+      "scale": 0.25,
+      "clips": 40,
+      "PQ": 8.167033684253692,
+      "KAD": 99.32860406846133,
+      "E1_over": 1,
+      "E1_fail": false
+    },
+    {
+      "name": "ep100_g050",
+      "epoch": 100,
+      "scale": 0.5,
+      "clips": 40,
+      "PQ": 8.18455537557602,
+      "KAD": 81.92751965143196,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    {
+      "name": "ep100_g075",
+      "epoch": 100,
+      "scale": 0.75,
+      "clips": 40,
+      "PQ": 8.129058229923249,
+      "KAD": 73.76142588549727,
+      "E1_over": 0,
+      "E1_fail": false
+    },
+    {
+      "name": "ep100_g100",
+      "epoch": 100,
+      "scale": 1.0,
+      "clips": 40,
+      "PQ": 7.7051239013671875,
+      "KAD": 69.45586007559545,
+      "E1_over": 0,
+      "E1_fail": false
+    }
+  ],
+  "eligible": [
+    "ep025_g025",
+    "ep025_g050",
+    "ep025_g075",
+    "ep025_g100",
+    "ep050_g025",
+    "ep050_g050",
+    "ep050_g075",
+    "ep100_g025",
+    "ep100_g050",
+    "ep100_g075"
+  ],
+  "rule": "S2 failed: eligible candidates by PQ (descending)",
+  "chosen": [
+    {
+      "name": "ep100_g050",
+      "epoch": 100,
+      "scale": 0.5
+    },
+    {
+      "name": "ep025_g050",
+      "epoch": 25,
+      "scale": 0.5
+    }
+  ]
+}

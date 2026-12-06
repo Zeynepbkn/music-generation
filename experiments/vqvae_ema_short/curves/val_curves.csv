@@ -1,0 +1,5 @@
+run,step,val_loss,val_l1_db,perplexity,code_usage_pct
+vqvae_ema_short,2000,0.4093,5.67,855,100
+vqvae_ema_short,4000,0.3784,5.32,923,100
+vqvae_ema_short,6000,0.3609,5.14,909,100
+vqvae_ema_short,8000,0.3560,5.08,899,100

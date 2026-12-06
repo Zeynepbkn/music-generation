@@ -1,0 +1,14 @@
+Initial guided and baseline loss match. Training 5 excerpts for 300 steps.
+Step 25/300 | train loss 4.6935
+Step 50/300 | train loss 4.5495
+Step 75/300 | train loss 4.2925
+Step 100/300 | train loss 3.9626
+Step 125/300 | train loss 3.5852
+Step 150/300 | train loss 3.2842
+Step 175/300 | train loss 2.9739
+Step 200/300 | train loss 2.6823
+Step 225/300 | train loss 2.4196
+Step 250/300 | train loss 2.1495
+Step 275/300 | train loss 1.9840
+Step 300/300 | train loss 1.7829
+{"nota14_a99362": {"matched": 4.925477504730225, "different": 5.431896209716797, "no_guide": 2.4611620903015137}, "nota31_449f0c": {"matched": 6.118213176727295, "different": 5.867927074432373, "no_guide": 4.0439605712890625}}

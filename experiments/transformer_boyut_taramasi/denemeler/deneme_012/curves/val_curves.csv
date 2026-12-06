@@ -1,0 +1,2 @@
+run,step,val_loss,perplexity,uncond_loss,cond_gain,accuracy,level0_loss,level1_loss,level2_loss,level3_loss
+deneme_012,1000,6.6678,787,6.6680,0.0002,0.008,6.28,6.73,6.81,6.85

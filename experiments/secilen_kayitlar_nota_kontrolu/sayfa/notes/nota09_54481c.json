@@ -1,0 +1,36 @@
+{
+  "id": "nota09_54481c",
+  "source": {
+    "id": "aday13_2f789b",
+    "track_id": "lofi_4f5653729a",
+    "style": "lofi",
+    "artist": "Liberty Beats",
+    "source_path": "data/raw/lofi/Liberty Beats - Nordic Flute.mp3",
+    "source_split": "train",
+    "clean_start_seconds": "102.07492063492063",
+    "start_token": "2198",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\tur_basina_2\\sayfa\\audio\\aday13_2f789b.wav",
+    "excerpt_sha256": "2f789ba5afdc13b0caf38bac9f8fd664d391c41db2d7281937fbe19e28104902",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\tur_basina_2"
+  },
+  "style": "lofi",
+  "track_id": "lofi_4f5653729a",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "54481c6923c1d66fc4758f8c687094210ebecb52e5cecb6ea206fde657257eb9",
+  "notes": 0,
+  "coverage": 0.0,
+  "events": [],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

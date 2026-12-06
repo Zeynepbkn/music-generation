@@ -1,0 +1,14 @@
+{
+ "rated": 89,
+ "ok": 35,
+ "rated_auc_C0.1": 0.014,
+ "rated_auc_C0.3": 0.241,
+ "rated_auc_C1.0": 0.44,
+ "rated_auc_C3.0": 0.496,
+ "rated_auc_C10.0": 0.511,
+ "train_sim_auc": 0.699,
+ "text_auc": 0.531,
+ "vocal_auc": 0.376,
+ "combined_auc": 0.623,
+ "best_C": 10.0
+}

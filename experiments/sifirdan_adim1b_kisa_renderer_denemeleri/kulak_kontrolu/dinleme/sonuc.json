@@ -1,0 +1,34 @@
+{
+  "groups": 18,
+  "mean": {
+    "gercek": 4.0,
+    "T4": 2.8333333333333335,
+    "T0": 2.111111111111111,
+    "A0": 2.0555555555555554
+  },
+  "validity_T4_vs_T0": {
+    "mean_diff": 0.7222222222222222,
+    "higher": 11,
+    "equal": 5,
+    "lower": 2,
+    "p": 0.00971906383840621,
+    "significant": true
+  },
+  "A0_vs_T0": {
+    "mean_diff": -0.05555555555555555,
+    "higher": 3,
+    "equal": 10,
+    "lower": 5,
+    "p": 0.763024600552995,
+    "significant": false
+  },
+  "A0_vs_T4": {
+    "mean_diff": -0.7777777777777778,
+    "higher": 1,
+    "equal": 7,
+    "lower": 10,
+    "p": 0.00785066726754836,
+    "significant": true
+  },
+  "decision": "tek seviyede melodi toplama fikri bu tasarimla kapanir: tam egitim baslatilmaz"
+}

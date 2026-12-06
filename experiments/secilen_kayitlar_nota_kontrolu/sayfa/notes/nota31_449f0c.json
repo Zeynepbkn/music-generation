@@ -1,0 +1,322 @@
+{
+  "id": "nota31_449f0c",
+  "source": {
+    "id": "aday23_95c1d9",
+    "track_id": "track_0061455",
+    "style": "newage",
+    "artist": "artist_007164",
+    "source_path": "data/raw/jamendo/newage/61455.low.flac",
+    "source_split": "train",
+    "clean_start_seconds": "84.79927437641723",
+    "start_token": "1826",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3\\sayfa\\audio\\aday23_95c1d9.wav",
+    "excerpt_sha256": "95c1d92c8c8a8bea0dd31c7fca3dadc85213f2f6bb75917f4623e26c0c94641c",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3"
+  },
+  "style": "newage",
+  "track_id": "track_0061455",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "449f0cf2e91872ca542edd2ebd17197caf4777737311f2a1dfb28e083f826c0f",
+  "notes": 19,
+  "coverage": 0.19969039249951648,
+  "events": [
+    {
+      "start": 0.145125,
+      "end": 0.365714,
+      "midi": 51,
+      "note": "D#3",
+      "voicing_probability": 0.8705188052175574,
+      "clean_source_start": 84.94439937641722,
+      "clean_source_end": 85.16498837641723,
+      "human_verified": false
+    },
+    {
+      "start": 1.480272,
+      "end": 1.677642,
+      "midi": 44,
+      "note": "G#2",
+      "voicing_probability": 0.7857812497945053,
+      "clean_source_start": 86.27954637641723,
+      "clean_source_end": 86.47691637641724,
+      "human_verified": false
+    },
+    {
+      "start": 2.30458,
+      "end": 2.46712,
+      "midi": 56,
+      "note": "G#3",
+      "voicing_probability": 0.7720547958311785,
+      "clean_source_start": 87.10385437641723,
+      "clean_source_end": 87.26639437641722,
+      "human_verified": false
+    },
+    {
+      "start": 2.71093,
+      "end": 2.885079,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.7617940281167485,
+      "clean_source_start": 87.51020437641724,
+      "clean_source_end": 87.68435337641723,
+      "human_verified": false
+    },
+    {
+      "start": 3.059229,
+      "end": 3.175329,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.7571601330199093,
+      "clean_source_start": 87.85850337641723,
+      "clean_source_end": 87.97460337641724,
+      "human_verified": false
+    },
+    {
+      "start": 3.755828,
+      "end": 3.906757,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.8312411321147036,
+      "clean_source_start": 88.55510237641722,
+      "clean_source_end": 88.70603137641723,
+      "human_verified": false
+    },
+    {
+      "start": 4.231837,
+      "end": 4.429206,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.871884955575763,
+      "clean_source_start": 89.03111137641723,
+      "clean_source_end": 89.22848037641722,
+      "human_verified": false
+    },
+    {
+      "start": 4.684626,
+      "end": 4.963265,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.8928680416328971,
+      "clean_source_start": 89.48390037641722,
+      "clean_source_end": 89.76253937641724,
+      "human_verified": false
+    },
+    {
+      "start": 5.137415,
+      "end": 5.323175,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.8381287359786198,
+      "clean_source_start": 89.93668937641723,
+      "clean_source_end": 90.12244937641724,
+      "human_verified": false
+    },
+    {
+      "start": 5.508934,
+      "end": 5.729524,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.8081120003506616,
+      "clean_source_start": 90.30820837641723,
+      "clean_source_end": 90.52879837641723,
+      "human_verified": false
+    },
+    {
+      "start": 6.519002,
+      "end": 6.600272,
+      "midi": 48,
+      "note": "C3",
+      "voicing_probability": 0.7869494586424478,
+      "clean_source_start": 91.31827637641723,
+      "clean_source_end": 91.39954637641723,
+      "human_verified": false
+    },
+    {
+      "start": 7.227211,
+      "end": 7.320091,
+      "midi": 48,
+      "note": "C3",
+      "voicing_probability": 0.8086623914778558,
+      "clean_source_start": 92.02648537641723,
+      "clean_source_end": 92.11936537641724,
+      "human_verified": false
+    },
+    {
+      "start": 9.572426,
+      "end": 9.700136,
+      "midi": 56,
+      "note": "G#3",
+      "voicing_probability": 0.7634790808792355,
+      "clean_source_start": 94.37170037641724,
+      "clean_source_end": 94.49941037641723,
+      "human_verified": false
+    },
+    {
+      "start": 10.292245,
+      "end": 10.466395,
+      "midi": 56,
+      "note": "G#3",
+      "voicing_probability": 0.7803296085041059,
+      "clean_source_start": 95.09151937641722,
+      "clean_source_end": 95.26566937641724,
+      "human_verified": false
+    },
+    {
+      "start": 11.070113,
+      "end": 11.162993,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.8086623914778558,
+      "clean_source_start": 95.86938737641722,
+      "clean_source_end": 95.96226737641723,
+      "human_verified": false
+    },
+    {
+      "start": 11.766712,
+      "end": 11.894422,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.8767788100345079,
+      "clean_source_start": 96.56598637641723,
+      "clean_source_end": 96.69369637641724,
+      "human_verified": false
+    },
+    {
+      "start": 11.987302,
+      "end": 12.068571,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.8252307048862226,
+      "clean_source_start": 96.78657637641723,
+      "clean_source_end": 96.86784537641724,
+      "human_verified": false
+    },
+    {
+      "start": 12.66068,
+      "end": 12.82322,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.8535821759224842,
+      "clean_source_start": 97.45995437641723,
+      "clean_source_end": 97.62249437641722,
+      "human_verified": false
+    },
+    {
+      "start": 13.647528,
+      "end": 13.798458,
+      "midi": 47,
+      "note": "B2",
+      "voicing_probability": 0.7625069350547238,
+      "clean_source_start": 98.44680237641722,
+      "clean_source_end": 98.59773237641723,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 0.145125,
+      "label": "unknown"
+    },
+    {
+      "start": 0.365714,
+      "end": 1.480272,
+      "label": "unknown"
+    },
+    {
+      "start": 1.677642,
+      "end": 2.30458,
+      "label": "unknown"
+    },
+    {
+      "start": 2.46712,
+      "end": 2.71093,
+      "label": "unknown"
+    },
+    {
+      "start": 2.885079,
+      "end": 3.059229,
+      "label": "unknown"
+    },
+    {
+      "start": 3.175329,
+      "end": 3.755828,
+      "label": "unknown"
+    },
+    {
+      "start": 3.906757,
+      "end": 4.231837,
+      "label": "unknown"
+    },
+    {
+      "start": 4.429206,
+      "end": 4.684626,
+      "label": "unknown"
+    },
+    {
+      "start": 4.963265,
+      "end": 5.137415,
+      "label": "unknown"
+    },
+    {
+      "start": 5.323175,
+      "end": 5.508934,
+      "label": "unknown"
+    },
+    {
+      "start": 5.729524,
+      "end": 6.519002,
+      "label": "unknown"
+    },
+    {
+      "start": 6.600272,
+      "end": 7.227211,
+      "label": "unknown"
+    },
+    {
+      "start": 7.320091,
+      "end": 9.572426,
+      "label": "unknown"
+    },
+    {
+      "start": 9.700136,
+      "end": 10.292245,
+      "label": "unknown"
+    },
+    {
+      "start": 10.466395,
+      "end": 11.070113,
+      "label": "unknown"
+    },
+    {
+      "start": 11.162993,
+      "end": 11.766712,
+      "label": "unknown"
+    },
+    {
+      "start": 11.894422,
+      "end": 11.987302,
+      "label": "unknown"
+    },
+    {
+      "start": 12.068571,
+      "end": 12.66068,
+      "label": "unknown"
+    },
+    {
+      "start": 12.82322,
+      "end": 13.647528,
+      "label": "unknown"
+    },
+    {
+      "start": 13.798458,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

@@ -1,0 +1,89 @@
+{
+  "checkpoint": "experiments/vocos_main/checkpoints/best.pt",
+  "step": 190000,
+  "clips": 897,
+  "gl_iter": 64,
+  "mel_l1_db": {
+    "vocos": 1.303433478210815,
+    "griffinlim": 1.3448769583085443,
+    "vocos_better_share": 0.4180602006688963,
+    "wilcoxon_p": 0.11243783038963388
+  },
+  "stft": {
+    "vocos": 0.6852280619595407,
+    "griffinlim": 0.7373350005484743,
+    "vocos_better_share": 0.7212931995540691,
+    "wilcoxon_p": 2.075479068661265e-69
+  },
+  "brightness": {
+    "centroid_hz": {
+      "reference": 1647.1502832497663,
+      "vocos": 1733.229871945452,
+      "griffinlim": 1704.2071541272603,
+      "vocos_vs_reference_pct": 6.239137569184354,
+      "griffinlim_vs_reference_pct": 3.795538177000778,
+      "vocos_closer_share": 0.24749163879598662,
+      "closeness_wilcoxon_p": 1.4114512786668682e-58
+    },
+    "rolloff_hz": {
+      "reference": 3538.5998621859653,
+      "vocos": 3719.4534441564197,
+      "griffinlim": 3656.8303542868784,
+      "vocos_vs_reference_pct": 5.761878316294059,
+      "griffinlim_vs_reference_pct": 4.249640852148461,
+      "vocos_closer_share": 0.29988851727982163,
+      "closeness_wilcoxon_p": 2.756715828302155e-37
+    },
+    "zcr": {
+      "reference": 0.06454140957416525,
+      "vocos": 0.07121380762439132,
+      "griffinlim": 0.06582399955711332,
+      "vocos_vs_reference_pct": 13.905696260966971,
+      "griffinlim_vs_reference_pct": 2.2444445599236147,
+      "vocos_closer_share": 0.1616499442586399,
+      "closeness_wilcoxon_p": 3.1900839395652187e-105
+    }
+  },
+  "by_style_mel_l1_db": {
+    "ambient": {
+      "vocos": 1.3360739760365046,
+      "griffinlim": 1.2328108139071905
+    },
+    "chillout": {
+      "vocos": 1.2873572683801837,
+      "griffinlim": 1.1694069972225265
+    },
+    "classical": {
+      "vocos": 1.3053368945275583,
+      "griffinlim": 1.9195133300237759
+    },
+    "easylistening": {
+      "vocos": 1.3066719902886286,
+      "griffinlim": 1.500850802118128
+    },
+    "electronic": {
+      "vocos": 1.293182631333669,
+      "griffinlim": 1.0890276146431763
+    },
+    "jazz": {
+      "vocos": 1.2987192283328781,
+      "griffinlim": 1.2608395157716212
+    },
+    "lofi": {
+      "vocos": 1.3344923631817687,
+      "griffinlim": 1.1726288152676003
+    },
+    "newage": {
+      "vocos": 1.277829885482788,
+      "griffinlim": 1.526328242186344
+    },
+    "other": {
+      "vocos": 1.249082318374089,
+      "griffinlim": 1.1665565016723813
+    },
+    "soundtrack": {
+      "vocos": 1.2974829607539706,
+      "griffinlim": 1.4754032812736653
+    }
+  }
+}

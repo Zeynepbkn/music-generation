@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melodi Dinlemesi 3</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --accent:#2f6f5e; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --accent:#6fc2a9; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; }
+.intro { color:var(--muted); font-size:14px; margin:12px 0; }
+button { font:inherit; padding:6px 12px; border:1px solid var(--accent); background:transparent; color:var(--accent); border-radius:6px; cursor:pointer; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:10px 0; }
+.item.done { border-color:var(--accent); }
+.item h2 { font-size:16px; margin:0; }
+.row { margin:6px 0; } .q { display:block; color:var(--muted); font-size:14px; }
+audio { width:100%; margin:6px 0; }
+label { margin-right:12px; white-space:nowrap; display:inline-block; }
+input[type=text] { font:inherit; padding:3px 6px; background:transparent; color:inherit; border:1px solid var(--line); border-radius:4px; width:100%; box-sizing:border-box; }
+</style></head><body>
+<header><h1>Melodi Dinlemesi 3</h1><div><span id="progress"></span> <button id="save">Sonuçları CSV indir</button> <span id="autosave" class="intro"></span></div></header>
+<p class="intro">Her parça 30 saniye; hepsi aynı ses seviyesine getirildi. Hepsi modelin ürettiği, farklı ayarlarla; hangisinin hangi ayar olduğu gizli. Her parçayı baştan sona dinleyip üç soruyu cevapla. Cevaplar bu tarayıcıda otomatik saklanır,
+ara verebilirsin; bitince "Sonuçları CSV indir"e bas.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "parca_01", "file": "audio/parca_01.wav"}, {"id": "parca_02", "file": "audio/parca_02.wav"}, {"id": "parca_03", "file": "audio/parca_03.wav"}, {"id": "parca_04", "file": "audio/parca_04.wav"}, {"id": "parca_05", "file": "audio/parca_05.wav"}, {"id": "parca_06", "file": "audio/parca_06.wav"}, {"id": "parca_07", "file": "audio/parca_07.wav"}, {"id": "parca_08", "file": "audio/parca_08.wav"}, {"id": "parca_09", "file": "audio/parca_09.wav"}, {"id": "parca_10", "file": "audio/parca_10.wav"}, {"id": "parca_11", "file": "audio/parca_11.wav"}, {"id": "parca_12", "file": "audio/parca_12.wav"}, {"id": "parca_13", "file": "audio/parca_13.wav"}, {"id": "parca_14", "file": "audio/parca_14.wav"}, {"id": "parca_15", "file": "audio/parca_15.wav"}, {"id": "parca_16", "file": "audio/parca_16.wav"}, {"id": "parca_17", "file": "audio/parca_17.wav"}, {"id": "parca_18", "file": "audio/parca_18.wav"}, {"id": "parca_19", "file": "audio/parca_19.wav"}, {"id": "parca_20", "file": "audio/parca_20.wav"}, {"id": "parca_21", "file": "audio/parca_21.wav"}, {"id": "parca_22", "file": "audio/parca_22.wav"}, {"id": "parca_23", "file": "audio/parca_23.wav"}, {"id": "parca_24", "file": "audio/parca_24.wav"}, {"id": "parca_25", "file": "audio/parca_25.wav"}, {"id": "parca_26", "file": "audio/parca_26.wav"}, {"id": "parca_27", "file": "audio/parca_27.wav"}, {"id": "parca_28", "file": "audio/parca_28.wav"}, {"id": "parca_29", "file": "audio/parca_29.wav"}, {"id": "parca_30", "file": "audio/parca_30.wav"}, {"id": "parca_31", "file": "audio/parca_31.wav"}, {"id": "parca_32", "file": "audio/parca_32.wav"}, {"id": "parca_33", "file": "audio/parca_33.wav"}, {"id": "parca_34", "file": "audio/parca_34.wav"}, {"id": "parca_35", "file": "audio/parca_35.wav"}, {"id": "parca_36", "file": "audio/parca_36.wav"}, {"id": "parca_37", "file": "audio/parca_37.wav"}, {"id": "parca_38", "file": "audio/parca_38.wav"}, {"id": "parca_39", "file": "audio/parca_39.wav"}, {"id": "parca_40", "file": "audio/parca_40.wav"}, {"id": "parca_41", "file": "audio/parca_41.wav"}, {"id": "parca_42", "file": "audio/parca_42.wav"}, {"id": "parca_43", "file": "audio/parca_43.wav"}, {"id": "parca_44", "file": "audio/parca_44.wav"}, {"id": "parca_45", "file": "audio/parca_45.wav"}, {"id": "parca_46", "file": "audio/parca_46.wav"}, {"id": "parca_47", "file": "audio/parca_47.wav"}, {"id": "parca_48", "file": "audio/parca_48.wav"}, {"id": "parca_49", "file": "audio/parca_49.wav"}, {"id": "parca_50", "file": "audio/parca_50.wav"}, {"id": "parca_51", "file": "audio/parca_51.wav"}, {"id": "parca_52", "file": "audio/parca_52.wav"}, {"id": "parca_53", "file": "audio/parca_53.wav"}, {"id": "parca_54", "file": "audio/parca_54.wav"}, {"id": "parca_55", "file": "audio/parca_55.wav"}, {"id": "parca_56", "file": "audio/parca_56.wav"}, {"id": "parca_57", "file": "audio/parca_57.wav"}, {"id": "parca_58", "file": "audio/parca_58.wav"}, {"id": "parca_59", "file": "audio/parca_59.wav"}, {"id": "parca_60", "file": "audio/parca_60.wav"}], KEY = "melody-listening-ornekleme_dinleme_transformer_style10";
+const SCALES = {
+  melody: ["Melodi / akor ne kadar duyuluyor?", "hiç", "çok net"],
+  drums: ["Davul / vuruş sesleri ne kadar baskın?", "hiç yok", "her şeyi bastırıyor"],
+  noise: ["Uğultu / hışırtı / gürültü ne kadar var?", "hiç yok", "çok fazla"]};
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const cards = {};
+const complete = s => s && s.melody && s.drums && s.noise;
+const progress = document.getElementById("progress");
+const update = () => {
+  progress.textContent = ITEMS.filter(i => complete(saved[i.id])).length + " / " + ITEMS.length + " tamamlandı";
+  ITEMS.forEach(i => cards[i.id].classList.toggle("done", !!complete(saved[i.id])));
+  push();
+};
+// every answer is also sent to the page server (src/eval/listening_server.py), which writes it into the project
+// folder; with a plain static server the request fails and the download button remains the way out
+function csvText() {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  const fields = ["id", "melody", "drums", "noise", "split_ok", "note"];
+  return [fields.join(",")].concat(ITEMS.map(i => fields.map(f => f === "id" ? i.id : (saved[i.id] || {})[f]).map(esc).join(","))).join("\n");
+}
+let pushTimer = null;
+function push() {
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => {
+    const status = document.getElementById("autosave");
+    fetch("kaydet", {method: "POST", headers: {"Content-Type": "text/csv; charset=utf-8"}, body: csvText()})
+      .then(r => { status.textContent = r.ok ? "✓ proje klasörüne kaydedildi" : "otomatik kayıt yapılamadı, CSV indir'i kullan"; })
+      .catch(() => { status.textContent = "otomatik kayıt yok, CSV indir'i kullan"; });
+  }, 400);
+}
+const set = (id, field, value) => { saved[id] = {...(saved[id] || {}), [field]: value}; store(); update(); };
+function player(src) {
+  const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = src;
+  au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+  return au;
+}
+function radios(it, field, low, high) {
+  const box = document.createElement("div");
+  ["1", "2", "3", "4", "5"].forEach(v => {
+    const l = document.createElement("label"), r = document.createElement("input");
+    r.type = "radio"; r.name = it.id + field; r.checked = (saved[it.id] || {})[field] === v;
+    r.addEventListener("change", () => set(it.id, field, v));
+    l.append(r, " " + (v === "1" ? "1 " + low : v === "5" ? "5 " + high : v)); box.appendChild(l);
+  });
+  return box;
+}
+const list = document.getElementById("list");
+ITEMS.forEach((it, n) => {
+  const d = document.createElement("div"); d.className = "item"; cards[it.id] = d;
+  const h = document.createElement("h2"); h.textContent = "Parça " + (n + 1);
+  d.append(h, player(it.file));
+  Object.entries(SCALES).forEach(([field, [q, low, high]]) => {
+    const row = document.createElement("div"); row.className = "row";
+    const s = document.createElement("span"); s.className = "q"; s.textContent = q;
+    row.append(s, radios(it, field, low, high)); d.appendChild(row);
+  });
+  const note = document.createElement("input"); note.type = "text"; note.placeholder = "Not (isteğe bağlı)";
+  note.value = (saved[it.id] || {}).note || "";
+  note.addEventListener("input", () => set(it.id, "note", note.value));
+  d.appendChild(note); list.appendChild(d);
+});
+update();
+document.getElementById("save").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + csvText()], {type: "text/csv;charset=utf-8"}));
+  a.download = "melodi_ornekleme_dinleme_transformer_style10.csv"; a.click();
+});
+</script></body></html>

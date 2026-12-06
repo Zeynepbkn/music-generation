@@ -1,0 +1,47 @@
+seed: 0
+run_name: vqvae
+out_dir: outputs/runs
+data:
+  manifest: data/manifests/tracks.csv
+  mel_dir: data/cache/mel
+  stats_path: data/cache/mel_stats.npz
+  segment_frames: 432
+  batch_size: 32
+  workers: 4
+  style_balance_power: 0.5
+  artist_balance_power: 0.5
+model:
+  n_mels: 128
+  channels:
+  - 256
+  - 512
+  res_blocks: 2
+  quantizer: rvq
+  code_dim: 128
+  codebook_size: 1024
+  rvq_levels: 4
+  commitment_beta: 0.25
+  ema_decay: 0.99
+  dead_code_threshold: 0.1
+  dead_code_every: 97
+  fsq_levels:
+  - 8
+  - 5
+  - 5
+  - 5
+train:
+  lr: 0.0003
+  warmup_steps: 1000
+  max_steps: 150000
+  grad_clip: 1.0
+  mse_weight: 1.0
+  delta_weight: 0.0
+  log_every: 50
+  val_every: 5000
+  patience: 10
+  min_code_usage: 0.3
+  sample_every_vals: 1
+  griffin_lim_iters: 32
+  sample_count: 2
+git_hash: no commit
+torch: 2.11.0+cu130

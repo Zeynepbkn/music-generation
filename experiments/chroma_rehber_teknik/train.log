@@ -1,0 +1,6 @@
+18:45:53 preregistration sha256=875aa3ea21ca7655ad9e79657df2e9da5ac9c90fa59c236eac6fc0e1c7d88c96
+18:45:53 baseline_sha256=4ab02419c2ea311caf805013f2144f89de4ab5cb77d075b9f9f4b0976809baa4 train=4 val=2 adapter_params=240384 base_frozen=True
+18:46:11 INITIAL {"guided": 5.770965576171875, "baseline": 5.770965576171875, "shuffled": 5.770965576171875, "tokens": 512}
+18:46:11 [chroma] step 2/2 | loss 5.4182 | elapsed 0.3min
+18:46:11 VAL {"step": 2, "guided": 5.771021366119385, "baseline": 5.770965576171875, "shuffled": 5.770235061645508, "tokens": 512}
+18:46:11 finished at step 2, best pilot validation 5.7710; listening still required

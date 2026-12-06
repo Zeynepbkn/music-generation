@@ -1,0 +1,17 @@
+﻿cfg3_temp1_topk250 conditional: 40 x 30s generated
+cfg3_temp1_topk250 unconditional: 40 x 30s generated
+cfg3_temp1_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg3_temp1_topk250 conditional: style_acc=0.17 usage_l0=0.198 entropy_l0=0.654 repeat_l0=0.054 ngram4_repeat=0.045
+cfg3_temp1_topk250 unconditional: style_acc=0.07 usage_l0=0.194 entropy_l0=0.648 repeat_l0=0.070 ngram4_repeat=0.052
+python : C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\librosa\core\pitch.py:105: UserWarnin
+g: Trying to estimate tuning from empty frequency set.
+At line:1 char:361
++ ... style10') { python src/eval/transformer_diagnostics.py --checkpoint e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\zeyne\... frequency set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  return pitch_tuning(
+audio real          pitch_change=0.252  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.151  chroma_clarity=0.125  quiet_fraction=0.021
+audio unconditional pitch_change=0.144  chroma_clarity=0.120  quiet_fraction=0.061

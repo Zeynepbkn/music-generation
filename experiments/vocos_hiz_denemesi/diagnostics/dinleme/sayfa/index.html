@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocoder Karşılaştırma</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --accent:#2f6f5e; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --accent:#6fc2a9; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:28px 0 8px; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+.meta { color:var(--muted); font-size:13px; }
+.trio { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; } @media (max-width:600px) { .trio { grid-template-columns:1fr; } }
+audio { width:100%; } .q { margin-top:6px; } label { margin-right:12px; white-space:nowrap; display:inline-block; }
+input[type=text] { width:100%; box-sizing:border-box; font:inherit; padding:4px 6px; margin-top:6px; background:transparent; color:inherit; border:1px solid var(--line); border-radius:4px; }
+</style></head><body>
+<header><h1>Vocoder Karşılaştırma</h1><div><span id="progress"></span> <span id="autosave" class="meta"></span></div></header>
+<p class="meta">Her parçadan 10 saniye. <b>Referans</b>: modelin gördüğü 22 kHz ses. <b>A</b> ve <b>B</b>: aynı sesin mel
+spektrogramından iki farklı yöntemle geri kurulmuş hali; hangisinin hangisi olduğu her parçada rastgele. Üçü aynı ses
+seviyesinde. Kulaklıkla dinlemen önerilir. Cevaplar otomatik olarak proje klasörüne kaydedilir.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "ambient_01", "group": "ambient", "ref": "audio/ambient_01_ref.wav", "a": "audio/ambient_01_a.wav", "b": "audio/ambient_01_b.wav"}, {"id": "ambient_02", "group": "ambient", "ref": "audio/ambient_02_ref.wav", "a": "audio/ambient_02_a.wav", "b": "audio/ambient_02_b.wav"}, {"id": "ambient_03", "group": "ambient", "ref": "audio/ambient_03_ref.wav", "a": "audio/ambient_03_a.wav", "b": "audio/ambient_03_b.wav"}, {"id": "ambient_04", "group": "ambient", "ref": "audio/ambient_04_ref.wav", "a": "audio/ambient_04_a.wav", "b": "audio/ambient_04_b.wav"}, {"id": "chillout_01", "group": "chillout", "ref": "audio/chillout_01_ref.wav", "a": "audio/chillout_01_a.wav", "b": "audio/chillout_01_b.wav"}, {"id": "chillout_02", "group": "chillout", "ref": "audio/chillout_02_ref.wav", "a": "audio/chillout_02_a.wav", "b": "audio/chillout_02_b.wav"}, {"id": "chillout_03", "group": "chillout", "ref": "audio/chillout_03_ref.wav", "a": "audio/chillout_03_a.wav", "b": "audio/chillout_03_b.wav"}, {"id": "chillout_04", "group": "chillout", "ref": "audio/chillout_04_ref.wav", "a": "audio/chillout_04_a.wav", "b": "audio/chillout_04_b.wav"}, {"id": "classical_01", "group": "classical", "ref": "audio/classical_01_ref.wav", "a": "audio/classical_01_a.wav", "b": "audio/classical_01_b.wav"}, {"id": "classical_02", "group": "classical", "ref": "audio/classical_02_ref.wav", "a": "audio/classical_02_a.wav", "b": "audio/classical_02_b.wav"}, {"id": "classical_03", "group": "classical", "ref": "audio/classical_03_ref.wav", "a": "audio/classical_03_a.wav", "b": "audio/classical_03_b.wav"}, {"id": "classical_04", "group": "classical", "ref": "audio/classical_04_ref.wav", "a": "audio/classical_04_a.wav", "b": "audio/classical_04_b.wav"}, {"id": "easylistening_01", "group": "easylistening", "ref": "audio/easylistening_01_ref.wav", "a": "audio/easylistening_01_a.wav", "b": "audio/easylistening_01_b.wav"}, {"id": "easylistening_02", "group": "easylistening", "ref": "audio/easylistening_02_ref.wav", "a": "audio/easylistening_02_a.wav", "b": "audio/easylistening_02_b.wav"}, {"id": "easylistening_03", "group": "easylistening", "ref": "audio/easylistening_03_ref.wav", "a": "audio/easylistening_03_a.wav", "b": "audio/easylistening_03_b.wav"}, {"id": "easylistening_04", "group": "easylistening", "ref": "audio/easylistening_04_ref.wav", "a": "audio/easylistening_04_a.wav", "b": "audio/easylistening_04_b.wav"}, {"id": "electronic_01", "group": "electronic", "ref": "audio/electronic_01_ref.wav", "a": "audio/electronic_01_a.wav", "b": "audio/electronic_01_b.wav"}, {"id": "electronic_02", "group": "electronic", "ref": "audio/electronic_02_ref.wav", "a": "audio/electronic_02_a.wav", "b": "audio/electronic_02_b.wav"}, {"id": "electronic_03", "group": "electronic", "ref": "audio/electronic_03_ref.wav", "a": "audio/electronic_03_a.wav", "b": "audio/electronic_03_b.wav"}, {"id": "electronic_04", "group": "electronic", "ref": "audio/electronic_04_ref.wav", "a": "audio/electronic_04_a.wav", "b": "audio/electronic_04_b.wav"}, {"id": "jazz_01", "group": "jazz", "ref": "audio/jazz_01_ref.wav", "a": "audio/jazz_01_a.wav", "b": "audio/jazz_01_b.wav"}, {"id": "jazz_02", "group": "jazz", "ref": "audio/jazz_02_ref.wav", "a": "audio/jazz_02_a.wav", "b": "audio/jazz_02_b.wav"}, {"id": "jazz_03", "group": "jazz", "ref": "audio/jazz_03_ref.wav", "a": "audio/jazz_03_a.wav", "b": "audio/jazz_03_b.wav"}, {"id": "jazz_04", "group": "jazz", "ref": "audio/jazz_04_ref.wav", "a": "audio/jazz_04_a.wav", "b": "audio/jazz_04_b.wav"}, {"id": "lofi_01", "group": "lofi", "ref": "audio/lofi_01_ref.wav", "a": "audio/lofi_01_a.wav", "b": "audio/lofi_01_b.wav"}, {"id": "lofi_02", "group": "lofi", "ref": "audio/lofi_02_ref.wav", "a": "audio/lofi_02_a.wav", "b": "audio/lofi_02_b.wav"}, {"id": "lofi_03", "group": "lofi", "ref": "audio/lofi_03_ref.wav", "a": "audio/lofi_03_a.wav", "b": "audio/lofi_03_b.wav"}, {"id": "lofi_04", "group": "lofi", "ref": "audio/lofi_04_ref.wav", "a": "audio/lofi_04_a.wav", "b": "audio/lofi_04_b.wav"}, {"id": "newage_01", "group": "newage", "ref": "audio/newage_01_ref.wav", "a": "audio/newage_01_a.wav", "b": "audio/newage_01_b.wav"}, {"id": "newage_02", "group": "newage", "ref": "audio/newage_02_ref.wav", "a": "audio/newage_02_a.wav", "b": "audio/newage_02_b.wav"}, {"id": "newage_03", "group": "newage", "ref": "audio/newage_03_ref.wav", "a": "audio/newage_03_a.wav", "b": "audio/newage_03_b.wav"}, {"id": "newage_04", "group": "newage", "ref": "audio/newage_04_ref.wav", "a": "audio/newage_04_a.wav", "b": "audio/newage_04_b.wav"}, {"id": "other_01", "group": "other", "ref": "audio/other_01_ref.wav", "a": "audio/other_01_a.wav", "b": "audio/other_01_b.wav"}, {"id": "other_02", "group": "other", "ref": "audio/other_02_ref.wav", "a": "audio/other_02_a.wav", "b": "audio/other_02_b.wav"}, {"id": "other_03", "group": "other", "ref": "audio/other_03_ref.wav", "a": "audio/other_03_a.wav", "b": "audio/other_03_b.wav"}, {"id": "other_04", "group": "other", "ref": "audio/other_04_ref.wav", "a": "audio/other_04_a.wav", "b": "audio/other_04_b.wav"}, {"id": "soundtrack_01", "group": "soundtrack", "ref": "audio/soundtrack_01_ref.wav", "a": "audio/soundtrack_01_a.wav", "b": "audio/soundtrack_01_b.wav"}, {"id": "soundtrack_02", "group": "soundtrack", "ref": "audio/soundtrack_02_ref.wav", "a": "audio/soundtrack_02_a.wav", "b": "audio/soundtrack_02_b.wav"}, {"id": "soundtrack_03", "group": "soundtrack", "ref": "audio/soundtrack_03_ref.wav", "a": "audio/soundtrack_03_a.wav", "b": "audio/soundtrack_03_b.wav"}, {"id": "soundtrack_04", "group": "soundtrack", "ref": "audio/soundtrack_04_ref.wav", "a": "audio/soundtrack_04_a.wav", "b": "audio/soundtrack_04_b.wav"}];
+const KEY = "vocoder-comparison";
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+function csvText() {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  return [["id","choice","artifact_a","artifact_b","note"].join(",")].concat(ITEMS.map(i => {
+    const s = saved[i.id] || {}; return [i.id, s.choice, s.artifact_a ? 1 : "", s.artifact_b ? 1 : "", s.note].map(esc).join(",");
+  })).join("\n");
+}
+let timer = null;
+function push() { clearTimeout(timer); timer = setTimeout(() => { const st = document.getElementById("autosave");
+  fetch("kaydet", {method:"POST", headers:{"Content-Type":"text/csv; charset=utf-8"}, body: csvText()})
+    .then(r => { st.textContent = r.ok ? "✓ proje klasörüne kaydedildi" : "otomatik kayıt yapılamadı"; })
+    .catch(() => { st.textContent = "otomatik kayıt yok"; }); }, 400); }
+const update = () => { const done = ITEMS.filter(i => saved[i.id] && saved[i.id].choice).length;
+  document.getElementById("progress").textContent = done + " / " + ITEMS.length + " tamamlandı"; push(); };
+const set = (id, field, v) => { saved[id] = {...(saved[id]||{}), [field]: v}; store(); update(); };
+const list = document.getElementById("list"); let group = null;
+for (const it of ITEMS) {
+  if (it.group !== group) { group = it.group; const h = document.createElement("h2"); h.textContent = group; list.appendChild(h); }
+  const d = document.createElement("div"); d.className = "item"; const cur = saved[it.id] || {};
+  const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = it.id; d.appendChild(meta);
+  const trio = document.createElement("div"); trio.className = "trio";
+  [["Referans (22 kHz)", it.ref], ["A", it.a], ["B", it.b]].forEach(([t, src]) => {
+    const c = document.createElement("div"); const l = document.createElement("div"); l.className = "meta"; l.textContent = t;
+    const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = src;
+    au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+    c.append(l, au); trio.appendChild(c); });
+  d.appendChild(trio);
+  const q = document.createElement("div"); q.className = "q"; q.append("Hangisi referansa daha yakın (daha az boğuk / bulanık)? ");
+  for (const [v, t] of [["A","A"],["B","B"],["esit","Fark yok"]]) { const l = document.createElement("label"); const r = document.createElement("input");
+    r.type = "radio"; r.name = it.id + "choice"; r.checked = cur.choice === v; r.addEventListener("change", () => set(it.id, "choice", v));
+    l.append(r, " " + t); q.appendChild(l); }
+  d.appendChild(q);
+  const q2 = document.createElement("div"); q2.className = "q"; q2.append("Yeni bir bozukluk var mı (cızırtı, metalik ses, tıkırtı)? ");
+  for (const f of ["a","b"]) { const l = document.createElement("label"); const c = document.createElement("input");
+    c.type = "checkbox"; c.checked = !!cur["artifact_" + f]; c.addEventListener("change", () => set(it.id, "artifact_" + f, c.checked));
+    l.append(c, " " + f.toUpperCase() + "'da var"); q2.appendChild(l); }
+  d.appendChild(q2);
+  const note = document.createElement("input"); note.type = "text"; note.placeholder = "Not (isteğe bağlı)"; note.value = cur.note || "";
+  note.addEventListener("input", () => { saved[it.id] = {...(saved[it.id]||{}), note: note.value}; store(); push(); });
+  d.appendChild(note); list.appendChild(d);
+}
+update();
+</script></body></html>

@@ -1,0 +1,139 @@
+{
+  "config": {
+    "name": "ornekleme_dinleme_transformer_style10",
+    "sampling_dir": "experiments/transformer_style10/diagnostics/kesit4/sampling",
+    "settings": {
+      "cfg3_topk250": "cfg3_temp1_topk250",
+      "cfg3_topk0": "cfg3_temp1_topk0",
+      "cfg5_topk0": "cfg5_temp1_topk0"
+    },
+    "tracks_per_style": 2,
+    "exclude_listened": [
+      "experiments/harmonik_vurmali_olcum_transformer_main/dinleme/key.csv",
+      "experiments/nota_degisimi_dogrulama_transformer_style10/dinleme/key.csv"
+    ],
+    "seed": 0,
+    "conditions": [
+      "cfg3_topk250",
+      "cfg3_topk0",
+      "cfg5_topk0"
+    ],
+    "generated": [
+      "cfg3_topk250",
+      "cfg3_topk0",
+      "cfg5_topk0"
+    ],
+    "steps": [
+      [
+        "cfg3_topk250",
+        "cfg3_topk0"
+      ],
+      [
+        "cfg3_topk250",
+        "cfg5_topk0"
+      ],
+      [
+        "cfg3_topk0",
+        "cfg5_topk0"
+      ]
+    ],
+    "hpss": {
+      "margin": 1.0,
+      "n_fft": 2048,
+      "hop_length": 512
+    },
+    "quiet_db": -30,
+    "pitch_change_seconds": 0.5
+  },
+  "lufs": -24.53,
+  "tracks": [
+    "ambient_track_1212596",
+    "ambient_track_1385301",
+    "chillout_track_1317787",
+    "chillout_track_1320946",
+    "classical_track_1095601",
+    "classical_track_1374303",
+    "easylistening_track_1079635",
+    "easylistening_track_1158375",
+    "electronic_track_0029873",
+    "electronic_track_0728928",
+    "jazz_track_0798272",
+    "jazz_track_1316311",
+    "lofi_lofi_3031a8e349",
+    "lofi_lofi_6c970a22cf",
+    "newage_track_0725225",
+    "newage_track_1089301",
+    "other_track_0347852",
+    "other_track_0604694",
+    "soundtrack_track_1044822",
+    "soundtrack_track_1203194"
+  ],
+  "per_condition": {
+    "cfg3_topk250": {
+      "pitch_change": {
+        "mean": 0.19047223031520844,
+        "std": 0.06397312652527713
+      },
+      "chroma_clarity": {
+        "mean": 0.1675834452843613,
+        "std": 0.07593228900873668
+      },
+      "quiet_fraction": {
+        "mean": 0.05975232198142415,
+        "std": 0.12171331275227167
+      },
+      "harmonic_ratio": {
+        "mean": 0.8235033905524286,
+        "std": 0.14876280140856857
+      },
+      "flatness": {
+        "mean": 0.018644017804808753,
+        "std": 0.023317494629409668
+      }
+    },
+    "cfg3_topk0": {
+      "pitch_change": {
+        "mean": 0.22926331982016562,
+        "std": 0.04061335521781669
+      },
+      "chroma_clarity": {
+        "mean": 0.16075067252104355,
+        "std": 0.05870814626584399
+      },
+      "quiet_fraction": {
+        "mean": 0.005843653250773989,
+        "std": 0.009926181735927873
+      },
+      "harmonic_ratio": {
+        "mean": 0.8000757024645617,
+        "std": 0.16340827205863273
+      },
+      "flatness": {
+        "mean": 0.01098880186691531,
+        "std": 0.01089355344291286
+      }
+    },
+    "cfg5_topk0": {
+      "pitch_change": {
+        "mean": 0.21813039109110832,
+        "std": 0.07597945002729556
+      },
+      "chroma_clarity": {
+        "mean": 0.17224088474783275,
+        "std": 0.06481695453507307
+      },
+      "quiet_fraction": {
+        "mean": 0.0061532507739938125,
+        "std": 0.011240034583154404
+      },
+      "harmonic_ratio": {
+        "mean": 0.7127698385984584,
+        "std": 0.23544461180607362
+      },
+      "flatness": {
+        "mean": 0.016521030417061412,
+        "std": 0.019178560650018408
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+on_kontrol: preregistration sha256=a1ebeeb486a62a0075e2c07b94c2efef4a6c8cdbc29a2071e253be6c3618c7ff
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+on_kontrol: tekrar 99 clips (99 new)
+on_kontrol: kaydir_-6 99 clips (99 new)
+on_kontrol: kaydir_-4 99 clips (99 new)
+on_kontrol: kaydir_-2 99 clips (99 new)
+on_kontrol: kaydir_+2 99 clips (99 new)
+on_kontrol: kaydir_+4 99 clips (99 new)
+on_kontrol: kaydir_+6 99 clips (99 new)
+on_kontrol: keskin 99 clips (99 new)
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+on_kontrol: PQ taban 7.867
+on_kontrol: PQ tekrar 7.842
+on_kontrol: PQ kaydir_-6 5.666
+on_kontrol: PQ kaydir_-4 6.056
+on_kontrol: PQ kaydir_-2 6.672
+on_kontrol: PQ kaydir_+2 7.461
+on_kontrol: PQ kaydir_+4 7.416
+on_kontrol: PQ kaydir_+6 7.473
+on_kontrol: PQ keskin 6.791

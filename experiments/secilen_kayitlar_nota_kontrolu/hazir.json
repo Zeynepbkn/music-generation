@@ -1,0 +1,10 @@
+{
+  "sources": 36,
+  "with_notes": 20,
+  "empty": 16,
+  "initial_review_count": 4,
+  "training_started": false,
+  "median_coverage": 0.007739919864430133,
+  "max_coverage": 0.19969039249951648,
+  "coverage_is_not_accuracy": true
+}

@@ -1,0 +1,152 @@
+{
+  "preregistration_sha256": "765655cbb559f12ae237aeec61179068da8f25f4a240a1763dc485bb168f621d",
+  "listener": "zeynep",
+  "complete_groups": 20,
+  "groups": 20,
+  "mean": {
+    "gercek": {
+      "melodi": 4.95,
+      "kalite": 4.95,
+      "stil": 4.95
+    },
+    "zincir": {
+      "melodi": 2.0,
+      "kalite": 1.85,
+      "stil": 1.95
+    },
+    "hibrit_v2": {
+      "melodi": 3.25,
+      "kalite": 2.9,
+      "stil": 3.3
+    },
+    "sifirdan": {
+      "melodi": 2.15,
+      "kalite": 2.05,
+      "stil": 2.15
+    }
+  },
+  "H1_zincir_eksi_hibrit_v2_melodi": {
+    "mean_diff": -1.25,
+    "higher": 0,
+    "equal": 4,
+    "lower": 16,
+    "p": 0.0003156615968832844
+  },
+  "reported": {
+    "zincir - hibrit_v2 kalite": {
+      "mean_diff": -1.05,
+      "higher": 0,
+      "equal": 5,
+      "lower": 15,
+      "p": 0.00040813503091674064
+    },
+    "zincir - hibrit_v2 stil": {
+      "mean_diff": -1.35,
+      "higher": 0,
+      "equal": 3,
+      "lower": 17,
+      "p": 0.00020000685656305767
+    },
+    "zincir - sifirdan melodi": {
+      "mean_diff": -0.15,
+      "higher": 13,
+      "equal": 1,
+      "lower": 6,
+      "p": 0.8671026507713225
+    },
+    "zincir - sifirdan kalite": {
+      "mean_diff": -0.2,
+      "higher": 11,
+      "equal": 3,
+      "lower": 6,
+      "p": 0.805018780029084
+    },
+    "zincir - sifirdan stil": {
+      "mean_diff": -0.2,
+      "higher": 11,
+      "equal": 3,
+      "lower": 6,
+      "p": 0.6074439654331935
+    },
+    "zincir - gercek melodi": {
+      "mean_diff": -2.95,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 4.367622598744163e-05
+    },
+    "zincir - gercek kalite": {
+      "mean_diff": -3.1,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 6.50595282166993e-05
+    },
+    "zincir - gercek stil": {
+      "mean_diff": -3.0,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 5.6065013612854245e-05
+    },
+    "hibrit_v2 - gercek melodi": {
+      "mean_diff": -1.7,
+      "higher": 0,
+      "equal": 1,
+      "lower": 19,
+      "p": 9.835267406382038e-05
+    },
+    "hibrit_v2 - gercek kalite": {
+      "mean_diff": -2.05,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 7.016285750556151e-05
+    },
+    "hibrit_v2 - gercek stil": {
+      "mean_diff": -1.65,
+      "higher": 0,
+      "equal": 3,
+      "lower": 17,
+      "p": 0.00023267851145308097
+    },
+    "sifirdan - gercek melodi": {
+      "mean_diff": -2.8,
+      "higher": 0,
+      "equal": 4,
+      "lower": 16,
+      "p": 0.00021728036980610678
+    },
+    "sifirdan - gercek kalite": {
+      "mean_diff": -2.9,
+      "higher": 0,
+      "equal": 4,
+      "lower": 16,
+      "p": 0.0002155306457241846
+    },
+    "sifirdan - gercek stil": {
+      "mean_diff": -2.8,
+      "higher": 0,
+      "equal": 4,
+      "lower": 16,
+      "p": 0.00021728036980610678
+    }
+  },
+  "clips_with_one_score_for_all_questions": "60/80",
+  "decision": "Daha kötü: sonuç raporlanır -> ince ayar yolu",
+  "piyano_kontrolu": {
+    "complete_groups": 20,
+    "groups": 20,
+    "mean": {
+      "besteci_piyano": 2.4,
+      "gercek_piyano": 4.0
+    },
+    "besteci_piyano - gercek_piyano melodi": {
+      "mean_diff": -1.6,
+      "higher": 3,
+      "equal": 1,
+      "lower": 16,
+      "p": 0.0014074024824414335
+    }
+  }
+}

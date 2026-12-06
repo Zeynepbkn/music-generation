@@ -1,0 +1,190 @@
+{
+  "listener": "zeynep",
+  "note": "exploratory diagnostic, not the pre-registered decision",
+  "n": {
+    "tani_ep20": {
+      "kalite": 10,
+      "stil": 10
+    },
+    "tani_yarim": {
+      "kalite": 10,
+      "stil": 10
+    },
+    "ace_sifir": {
+      "kalite": 10,
+      "stil": 10
+    },
+    "ace_lora": {
+      "kalite": 10,
+      "stil": 10
+    }
+  },
+  "mean": {
+    "tani_ep20": {
+      "kalite": 2.5,
+      "stil": 2.4
+    },
+    "tani_yarim": {
+      "kalite": 4.7,
+      "stil": 4.7
+    },
+    "ace_sifir": {
+      "kalite": 4,
+      "stil": 4.1
+    },
+    "ace_lora": {
+      "kalite": 2.7,
+      "stil": 2.7
+    }
+  },
+  "vs_ace_sifir": {
+    "tani_ep20 kalite": {
+      "mean_diff": -1.5,
+      "higher": 0,
+      "equal": 2,
+      "lower": 8,
+      "p": 0.0078
+    },
+    "tani_ep20 stil": {
+      "mean_diff": -1.7,
+      "higher": 0,
+      "equal": 2,
+      "lower": 8,
+      "p": 0.0078
+    },
+    "tani_yarim kalite": {
+      "mean_diff": 0.7,
+      "higher": 5,
+      "equal": 3,
+      "lower": 2,
+      "p": 0.1719
+    },
+    "tani_yarim stil": {
+      "mean_diff": 0.6,
+      "higher": 4,
+      "equal": 4,
+      "lower": 2,
+      "p": 0.2188
+    },
+    "ace_lora kalite": {
+      "mean_diff": -1.3,
+      "higher": 1,
+      "equal": 1,
+      "lower": 8,
+      "p": 0.0312
+    },
+    "ace_lora stil": {
+      "mean_diff": -1.4,
+      "higher": 1,
+      "equal": 1,
+      "lower": 8,
+      "p": 0.0273
+    }
+  },
+  "per_clip": {
+    "tani_ep20": {
+      "kalite": {
+        "classical_01": 3,
+        "lofi_01": 1,
+        "ambient_01": 2,
+        "chillout_01": 2,
+        "jazz_01": 2,
+        "electronic_01": 4,
+        "easylistening_01": 3,
+        "soundtrack_01": 4,
+        "other_01": 3,
+        "newage_01": 1
+      },
+      "stil": {
+        "classical_01": 2,
+        "lofi_01": 1,
+        "ambient_01": 2,
+        "chillout_01": 2,
+        "jazz_01": 2,
+        "electronic_01": 4,
+        "easylistening_01": 3,
+        "soundtrack_01": 4,
+        "other_01": 3,
+        "newage_01": 1
+      }
+    },
+    "tani_yarim": {
+      "kalite": {
+        "classical_01": 5,
+        "lofi_01": 5,
+        "ambient_01": 5,
+        "chillout_01": 5,
+        "jazz_01": 5,
+        "electronic_01": 5,
+        "easylistening_01": 4,
+        "soundtrack_01": 5,
+        "other_01": 4,
+        "newage_01": 4
+      },
+      "stil": {
+        "classical_01": 5,
+        "lofi_01": 5,
+        "ambient_01": 5,
+        "chillout_01": 5,
+        "jazz_01": 5,
+        "electronic_01": 5,
+        "easylistening_01": 4,
+        "soundtrack_01": 5,
+        "other_01": 4,
+        "newage_01": 4
+      }
+    },
+    "ace_sifir": {
+      "kalite": {
+        "classical_01": 4,
+        "lofi_01": 5,
+        "ambient_01": 3,
+        "chillout_01": 2,
+        "jazz_01": 3,
+        "electronic_01": 5,
+        "easylistening_01": 5,
+        "soundtrack_01": 4,
+        "other_01": 4,
+        "newage_01": 5
+      },
+      "stil": {
+        "classical_01": 5,
+        "lofi_01": 5,
+        "ambient_01": 3,
+        "chillout_01": 2,
+        "jazz_01": 3,
+        "electronic_01": 5,
+        "easylistening_01": 5,
+        "soundtrack_01": 4,
+        "other_01": 4,
+        "newage_01": 5
+      }
+    },
+    "ace_lora": {
+      "kalite": {
+        "classical_01": 3,
+        "lofi_01": 1,
+        "ambient_01": 2,
+        "chillout_01": 3,
+        "jazz_01": 2,
+        "electronic_01": 5,
+        "easylistening_01": 4,
+        "soundtrack_01": 3,
+        "other_01": 3,
+        "newage_01": 1
+      },
+      "stil": {
+        "classical_01": 3,
+        "lofi_01": 1,
+        "ambient_01": 2,
+        "chillout_01": 3,
+        "jazz_01": 2,
+        "electronic_01": 5,
+        "easylistening_01": 4,
+        "soundtrack_01": 3,
+        "other_01": 3,
+        "newage_01": 1
+      }
+    }
+  }
+}

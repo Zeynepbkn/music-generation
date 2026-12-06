@@ -1,0 +1,3 @@
+100/189 {'downloaded': 100, 'moved': 0, 'skipped': 0} failed=0
+189/189 {'downloaded': 189, 'moved': 0, 'skipped': 0} failed=0
+verified_ok=189 bad=0

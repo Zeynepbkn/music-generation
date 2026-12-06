@@ -1,0 +1,9 @@
+{
+  "delay_roundtrip": true,
+  "delayed_crops": true,
+  "train_vs_incremental_max_error": 8.940696716308594e-08,
+  "future_leakage_max_error": 0.0,
+  "prefix_preserved": true,
+  "full_prefix_preserved": true,
+  "coarse_forcing_preserved": true
+}

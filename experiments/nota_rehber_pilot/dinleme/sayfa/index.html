@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nota rehberine uyum</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:28px 0 8px; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+.meta { color:var(--muted); font-size:13px; } audio { width:100%; } label { margin-right:10px; white-space:nowrap; display:inline-block; }
+.clip { margin:8px 0; }
+</style></head><body>
+<header><h1>Nota rehberine uyum</h1><div><span id="progress"></span> <span id="autosave" class="meta"></span></div></header>
+<p>Her grubun önce nota rehberini dinle. Ardından X, Y ve Z seslerinin rehberdeki nota hareketini ve ritmi ne kadar takip ettiğini puanla. 1 = takip etmiyor, 3 = kısmen, 5 = belirgin şekilde takip ediyor. Puanlar otomatik kaydedilir.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "grup01", "style": "Film müziği", "clips": [{"letter": "X", "file": "audio/grup01_X.wav?level=2"}, {"letter": "Y", "file": "audio/grup01_Y.wav?level=2"}, {"letter": "Z", "file": "audio/grup01_Z.wav?level=2"}], "cue": "audio/grup01_rehber.wav?level=2"}, {"id": "grup02", "style": "New age", "clips": [{"letter": "X", "file": "audio/grup02_X.wav?level=2"}, {"letter": "Y", "file": "audio/grup02_Y.wav?level=2"}, {"letter": "Z", "file": "audio/grup02_Z.wav?level=2"}], "cue": "audio/grup02_rehber.wav?level=2"}];
+const KEY = "note-pilot-d60c2f8fee1a";
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const clips = ITEMS.flatMap(i => i.clips.map(c => i.id + "_" + c.letter));
+function csvText() {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  return [["id","melodi"].join(",")].concat(clips.map(c => [c, saved[c]].map(esc).join(","))).join("\n");
+}
+let timer = null;
+function push() { clearTimeout(timer); timer = setTimeout(() => { const st = document.getElementById("autosave");
+  fetch("kaydet", {method:"POST", headers:{"Content-Type":"text/csv; charset=utf-8"}, body: csvText()})
+    .then(r => { st.textContent = r.ok ? "✓ proje klasörüne kaydedildi" : "otomatik kayıt yapılamadı"; })
+    .catch(() => { st.textContent = "otomatik kayıt yok"; }); }, 400); }
+const update = () => { document.getElementById("progress").textContent =
+  clips.filter(c => saved[c]).length + " / " + clips.length + " kesit puanlandı"; push(); };
+const list = document.getElementById("list");
+for (const it of ITEMS) {
+  const h = document.createElement("h2"); h.textContent = it.id + " · " + it.style; list.appendChild(h);
+  const label = document.createElement("p"); label.textContent = "Nota rehberi";
+  const cue = document.createElement("audio"); cue.controls = true; cue.preload = "none";
+  cue.src = it.cue; list.append(label, cue);
+  const d = document.createElement("div"); d.className = "item";
+  for (const c of it.clips) {
+    const key = it.id + "_" + c.letter, box = document.createElement("div"); box.className = "clip";
+    const l = document.createElement("div"); l.className = "meta"; l.textContent = c.letter;
+    const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = c.file;
+    au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+    const q = document.createElement("div"); q.append("Rehbere uyum ");
+    for (const v of [1,2,3,4,5]) { const lab = document.createElement("label"); const r = document.createElement("input");
+      r.type = "radio"; r.name = key; r.checked = saved[key] === String(v);
+      r.addEventListener("change", () => { saved[key] = String(v); store(); update(); });
+      lab.append(r, " " + v); q.appendChild(lab); }
+    box.append(l, au, q); d.appendChild(box);
+  }
+  list.appendChild(d);
+}
+update();
+</script></body></html>

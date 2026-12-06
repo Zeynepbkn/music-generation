@@ -1,0 +1,16 @@
+# Measurement experiment, no training: harmonic (melody, chords) versus percussive (drums, hits) balance of
+# transformer_main's validation clips, measured at every step of the chain, plus a blind page to check it by ear.
+# Run: python src/eval/harmonic_percussive.py --config experiments/harmonik_vurmali_olcum_transformer_main/config.yaml
+name: harmonik_vurmali_olcum_transformer_main
+source_experiment: transformer_main
+sampling: cfg3_temp1_topk250   # folder under experiments/<source>/diagnostics/sampling
+gen_seconds: 30                # length of the diagnostics clips
+griffin_lim_iters: 64          # same as the diagnostics clips
+seed: 0                        # order of the clips on the listening page
+
+hpss:
+  margin: 1.0                  # librosa.effects.hpss: 1 splits every bin into harmonic or percussive
+  n_fft: 2048
+  hop_length: 512
+quiet_db: -30                  # a frame is quiet when its RMS is this far below the clip's 95th percentile
+pitch_change_seconds: 0.5      # block length for pitch_change (added after the first listening test)

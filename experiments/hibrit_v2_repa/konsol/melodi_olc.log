@@ -1,0 +1,8 @@
+WARNING:root:Coremltools is not installed. If you plan to use a CoreML Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[coreml]'`
+WARNING:root:tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
+WARNING:root:Tensorflow is not installed. If you plan to use a TF Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[tf]'`
+melodi_olc: gercek (279): nota 0.900, baslangic/s 14.23, entropi 2.517, ton 0.808
+melodi_olc: hibrit_v2 (100): nota 0.933, baslangic/s 16.79, entropi 2.507, ton 0.821
+melodi_olc: hibrit_v1 (100): nota 0.934, baslangic/s 22.73, entropi 2.523, ton 0.809
+melodi_olc: sifirdan (100): nota 0.733, baslangic/s 11.15, entropi 2.454, ton 0.749
+melodi_olc: ace_sifir (100): nota 0.822, baslangic/s 10.62, entropi 2.696, ton 0.819

@@ -1,0 +1,31 @@
+listener,id,condition,style,track_id,source_guess,style_guess,judged_real,style_correct,musicality,repetitive,quiet_fraction,usage_l0,repeat_l0,note
+zeynep,parca_01,gercek,easylistening,track_0021506,gercek,newage,1,0,5,0,0.0,0.328125,0.0015503875968992248,
+zeynep,parca_02,etiketli,ambient,track_0116599,uretilen,soundtrack,0,0,2,0,0.0,0.3046875,0.018604651162790697,
+zeynep,parca_03,etiketli,other,track_0604701,uretilen,jazz,0,0,3,0,0.010835913312693499,0.240234375,0.015503875968992248,
+zeynep,parca_04,etiketli,newage,track_1099222,uretilen,soundtrack,0,0,1,0,0.0,0.1787109375,0.06976744186046512,
+zeynep,parca_05,gercek,jazz,track_0661754,uretilen,lofi,0,0,4,1,0.0,0.341796875,0.009302325581395349,
+zeynep,parca_06,gercek,ambient,track_0116599,uretilen,ambient,0,1,1,0,0.0,0.2294921875,0.006201550387596899,
+zeynep,parca_07,gercek,newage,track_1099222,gercek,easylistening,1,0,5,0,0.0,0.244140625,0.006201550387596899,
+zeynep,parca_08,etiketsiz,lofi,lofi_fc0df2a34f,uretilen,electronic,0,0,2,0,0.009287925696594427,0.15625,0.07596899224806201,
+zeynep,parca_09,etiketsiz,soundtrack,track_1045971,uretilen,jazz,0,0,1,1,0.27476780185758515,0.2216796875,0.017054263565891473,
+zeynep,parca_10,etiketli,electronic,track_0029862,uretilen,emin_degilim,0,0,1,0,0.006191950464396285,0.1357421875,0.05271317829457364,
+zeynep,parca_11,etiketsiz,ambient,track_0116599,uretilen,emin_degilim,0,0,2,0,0.0,0.2080078125,0.017054263565891473,
+zeynep,parca_12,etiketsiz,jazz,track_0661754,uretilen,electronic,0,0,2,0,0.0046439628482972135,0.146484375,0.04186046511627907,
+zeynep,parca_13,etiketsiz,chillout,track_1195129,uretilen,classical,0,0,3,0,0.0,0.259765625,0.05891472868217054,
+zeynep,parca_14,gercek,classical,track_0830874,gercek,classical,1,1,5,0,0.0,0.1923828125,0.010852713178294573,
+zeynep,parca_15,etiketli,soundtrack,track_1045971,uretilen,emin_degilim,0,0,1,0,0.006191950464396285,0.0576171875,0.3116279069767442,
+zeynep,parca_16,gercek,electronic,track_0029862,gercek,easylistening,1,0,5,0,0.0,0.3271484375,0.004651162790697674,
+zeynep,parca_17,etiketsiz,easylistening,track_0021506,uretilen,emin_degilim,0,0,1,0,0.0,0.2353515625,0.017054263565891473,çok kötü kulağı rahatsız edici bir ses çıkıyo
+zeynep,parca_18,gercek,lofi,lofi_fc0df2a34f,gercek,ambient,1,0,5,0,0.0,0.240234375,0.012403100775193798,
+zeynep,parca_19,etiketli,chillout,track_1195129,uretilen,emin_degilim,0,0,1,0,0.006191950464396285,0.1201171875,0.04496124031007752,uğultu gibi sesler geliyor
+zeynep,parca_20,etiketsiz,classical,track_0830874,uretilen,emin_degilim,0,0,2,0,0.0,0.357421875,0.015503875968992248,
+zeynep,parca_21,gercek,soundtrack,track_1045971,gercek,newage,1,0,5,0,0.0,0.390625,0.0,
+zeynep,parca_22,etiketsiz,other,track_0604701,uretilen,emin_degilim,0,0,1,0,0.014705882352941176,0.2568359375,0.023255813953488372,yağmur çiselemesi gibi sesler çıkıyor ve uğulutulu sesler geliyo
+zeynep,parca_23,etiketli,jazz,track_0661754,uretilen,emin_degilim,0,0,2,0,0.0,0.267578125,0.013953488372093023,sesle çok karışıyor ve bi ahenk yok karmaşık geliyo ve uğultu geliyo çoğunlukla
+zeynep,parca_24,etiketli,lofi,lofi_fc0df2a34f,uretilen,emin_degilim,0,0,1,0,0.0007739938080495357,0.1796875,0.037209302325581395,davul gibi sesler geliyor sadece
+zeynep,parca_25,gercek,other,track_0604701,gercek,newage,1,0,4,0,0.0,0.3662109375,0.013953488372093023,
+zeynep,parca_26,gercek,chillout,track_1195129,gercek,ambient,1,0,5,0,0.0,0.2939453125,0.007751937984496124,
+zeynep,parca_27,etiketli,easylistening,track_0021506,gercek,chillout,1,0,4,0,0.0,0.173828125,0.09767441860465116,
+zeynep,parca_28,etiketsiz,electronic,track_0029862,uretilen,emin_degilim,0,0,1,0,0.25541795665634676,0.1376953125,0.05426356589147287,hiç ses gelmiyo sadece arada duval vurma sesi gibi şeyler geldi onun dışında hiç ses gelmiyor müziğe dair
+zeynep,parca_29,etiketli,classical,track_0830874,uretilen,classical,0,1,4,0,0.0,0.3330078125,0.009302325581395349,
+zeynep,parca_30,etiketsiz,newage,track_1099222,uretilen,emin_degilim,0,0,1,0,0.19272445820433437,0.09375,0.07906976744186046,hiç ses gelmedi ilk 10 saniye sonra da bateriye vurma sesi gibi tiz bir ses geldi çok kötüydü

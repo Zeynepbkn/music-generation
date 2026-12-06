@@ -1,0 +1,402 @@
+{
+  "v2grup01_W": {
+    "condition": "ace_sifir",
+    "clip": "soundtrack_04",
+    "style": "soundtrack"
+  },
+  "v2grup01_X": {
+    "condition": "v2_ep025_g050",
+    "clip": "soundtrack_04",
+    "style": "soundtrack"
+  },
+  "v2grup01_Y": {
+    "condition": "gercek",
+    "clip": "soundtrack_04",
+    "style": "soundtrack"
+  },
+  "v2grup01_Z": {
+    "condition": "v2_ep100_g050",
+    "clip": "soundtrack_04",
+    "style": "soundtrack"
+  },
+  "v2grup02_W": {
+    "condition": "gercek",
+    "clip": "easylistening_03",
+    "style": "easylistening"
+  },
+  "v2grup02_X": {
+    "condition": "v2_ep025_g050",
+    "clip": "easylistening_03",
+    "style": "easylistening"
+  },
+  "v2grup02_Y": {
+    "condition": "ace_sifir",
+    "clip": "easylistening_03",
+    "style": "easylistening"
+  },
+  "v2grup02_Z": {
+    "condition": "v2_ep100_g050",
+    "clip": "easylistening_03",
+    "style": "easylistening"
+  },
+  "v2grup03_W": {
+    "condition": "gercek",
+    "clip": "newage_04",
+    "style": "newage"
+  },
+  "v2grup03_X": {
+    "condition": "v2_ep100_g050",
+    "clip": "newage_04",
+    "style": "newage"
+  },
+  "v2grup03_Y": {
+    "condition": "v2_ep025_g050",
+    "clip": "newage_04",
+    "style": "newage"
+  },
+  "v2grup03_Z": {
+    "condition": "ace_sifir",
+    "clip": "newage_04",
+    "style": "newage"
+  },
+  "v2grup04_W": {
+    "condition": "gercek",
+    "clip": "other_03",
+    "style": "other"
+  },
+  "v2grup04_X": {
+    "condition": "v2_ep100_g050",
+    "clip": "other_03",
+    "style": "other"
+  },
+  "v2grup04_Y": {
+    "condition": "v2_ep025_g050",
+    "clip": "other_03",
+    "style": "other"
+  },
+  "v2grup04_Z": {
+    "condition": "ace_sifir",
+    "clip": "other_03",
+    "style": "other"
+  },
+  "v2grup05_W": {
+    "condition": "gercek",
+    "clip": "ambient_03",
+    "style": "ambient"
+  },
+  "v2grup05_X": {
+    "condition": "v2_ep025_g050",
+    "clip": "ambient_03",
+    "style": "ambient"
+  },
+  "v2grup05_Y": {
+    "condition": "ace_sifir",
+    "clip": "ambient_03",
+    "style": "ambient"
+  },
+  "v2grup05_Z": {
+    "condition": "v2_ep100_g050",
+    "clip": "ambient_03",
+    "style": "ambient"
+  },
+  "v2grup06_W": {
+    "condition": "v2_ep025_g050",
+    "clip": "soundtrack_03",
+    "style": "soundtrack"
+  },
+  "v2grup06_X": {
+    "condition": "v2_ep100_g050",
+    "clip": "soundtrack_03",
+    "style": "soundtrack"
+  },
+  "v2grup06_Y": {
+    "condition": "ace_sifir",
+    "clip": "soundtrack_03",
+    "style": "soundtrack"
+  },
+  "v2grup06_Z": {
+    "condition": "gercek",
+    "clip": "soundtrack_03",
+    "style": "soundtrack"
+  },
+  "v2grup07_W": {
+    "condition": "ace_sifir",
+    "clip": "other_04",
+    "style": "other"
+  },
+  "v2grup07_X": {
+    "condition": "gercek",
+    "clip": "other_04",
+    "style": "other"
+  },
+  "v2grup07_Y": {
+    "condition": "v2_ep100_g050",
+    "clip": "other_04",
+    "style": "other"
+  },
+  "v2grup07_Z": {
+    "condition": "v2_ep025_g050",
+    "clip": "other_04",
+    "style": "other"
+  },
+  "v2grup08_W": {
+    "condition": "gercek",
+    "clip": "newage_03",
+    "style": "newage"
+  },
+  "v2grup08_X": {
+    "condition": "ace_sifir",
+    "clip": "newage_03",
+    "style": "newage"
+  },
+  "v2grup08_Y": {
+    "condition": "v2_ep100_g050",
+    "clip": "newage_03",
+    "style": "newage"
+  },
+  "v2grup08_Z": {
+    "condition": "v2_ep025_g050",
+    "clip": "newage_03",
+    "style": "newage"
+  },
+  "v2grup09_W": {
+    "condition": "v2_ep100_g050",
+    "clip": "ambient_04",
+    "style": "ambient"
+  },
+  "v2grup09_X": {
+    "condition": "gercek",
+    "clip": "ambient_04",
+    "style": "ambient"
+  },
+  "v2grup09_Y": {
+    "condition": "v2_ep025_g050",
+    "clip": "ambient_04",
+    "style": "ambient"
+  },
+  "v2grup09_Z": {
+    "condition": "ace_sifir",
+    "clip": "ambient_04",
+    "style": "ambient"
+  },
+  "v2grup10_W": {
+    "condition": "gercek",
+    "clip": "lofi_03",
+    "style": "lofi"
+  },
+  "v2grup10_X": {
+    "condition": "v2_ep025_g050",
+    "clip": "lofi_03",
+    "style": "lofi"
+  },
+  "v2grup10_Y": {
+    "condition": "v2_ep100_g050",
+    "clip": "lofi_03",
+    "style": "lofi"
+  },
+  "v2grup10_Z": {
+    "condition": "ace_sifir",
+    "clip": "lofi_03",
+    "style": "lofi"
+  },
+  "v2grup11_W": {
+    "condition": "gercek",
+    "clip": "chillout_03",
+    "style": "chillout"
+  },
+  "v2grup11_X": {
+    "condition": "v2_ep025_g050",
+    "clip": "chillout_03",
+    "style": "chillout"
+  },
+  "v2grup11_Y": {
+    "condition": "ace_sifir",
+    "clip": "chillout_03",
+    "style": "chillout"
+  },
+  "v2grup11_Z": {
+    "condition": "v2_ep100_g050",
+    "clip": "chillout_03",
+    "style": "chillout"
+  },
+  "v2grup12_W": {
+    "condition": "gercek",
+    "clip": "jazz_04",
+    "style": "jazz"
+  },
+  "v2grup12_X": {
+    "condition": "ace_sifir",
+    "clip": "jazz_04",
+    "style": "jazz"
+  },
+  "v2grup12_Y": {
+    "condition": "v2_ep025_g050",
+    "clip": "jazz_04",
+    "style": "jazz"
+  },
+  "v2grup12_Z": {
+    "condition": "v2_ep100_g050",
+    "clip": "jazz_04",
+    "style": "jazz"
+  },
+  "v2grup13_W": {
+    "condition": "v2_ep100_g050",
+    "clip": "jazz_03",
+    "style": "jazz"
+  },
+  "v2grup13_X": {
+    "condition": "ace_sifir",
+    "clip": "jazz_03",
+    "style": "jazz"
+  },
+  "v2grup13_Y": {
+    "condition": "gercek",
+    "clip": "jazz_03",
+    "style": "jazz"
+  },
+  "v2grup13_Z": {
+    "condition": "v2_ep025_g050",
+    "clip": "jazz_03",
+    "style": "jazz"
+  },
+  "v2grup14_W": {
+    "condition": "v2_ep025_g050",
+    "clip": "chillout_04",
+    "style": "chillout"
+  },
+  "v2grup14_X": {
+    "condition": "gercek",
+    "clip": "chillout_04",
+    "style": "chillout"
+  },
+  "v2grup14_Y": {
+    "condition": "v2_ep100_g050",
+    "clip": "chillout_04",
+    "style": "chillout"
+  },
+  "v2grup14_Z": {
+    "condition": "ace_sifir",
+    "clip": "chillout_04",
+    "style": "chillout"
+  },
+  "v2grup15_W": {
+    "condition": "gercek",
+    "clip": "lofi_04",
+    "style": "lofi"
+  },
+  "v2grup15_X": {
+    "condition": "v2_ep025_g050",
+    "clip": "lofi_04",
+    "style": "lofi"
+  },
+  "v2grup15_Y": {
+    "condition": "v2_ep100_g050",
+    "clip": "lofi_04",
+    "style": "lofi"
+  },
+  "v2grup15_Z": {
+    "condition": "ace_sifir",
+    "clip": "lofi_04",
+    "style": "lofi"
+  },
+  "v2grup16_W": {
+    "condition": "v2_ep100_g050",
+    "clip": "classical_03",
+    "style": "classical"
+  },
+  "v2grup16_X": {
+    "condition": "v2_ep025_g050",
+    "clip": "classical_03",
+    "style": "classical"
+  },
+  "v2grup16_Y": {
+    "condition": "gercek",
+    "clip": "classical_03",
+    "style": "classical"
+  },
+  "v2grup16_Z": {
+    "condition": "ace_sifir",
+    "clip": "classical_03",
+    "style": "classical"
+  },
+  "v2grup17_W": {
+    "condition": "v2_ep100_g050",
+    "clip": "easylistening_04",
+    "style": "easylistening"
+  },
+  "v2grup17_X": {
+    "condition": "gercek",
+    "clip": "easylistening_04",
+    "style": "easylistening"
+  },
+  "v2grup17_Y": {
+    "condition": "ace_sifir",
+    "clip": "easylistening_04",
+    "style": "easylistening"
+  },
+  "v2grup17_Z": {
+    "condition": "v2_ep025_g050",
+    "clip": "easylistening_04",
+    "style": "easylistening"
+  },
+  "v2grup18_W": {
+    "condition": "ace_sifir",
+    "clip": "classical_04",
+    "style": "classical"
+  },
+  "v2grup18_X": {
+    "condition": "v2_ep100_g050",
+    "clip": "classical_04",
+    "style": "classical"
+  },
+  "v2grup18_Y": {
+    "condition": "gercek",
+    "clip": "classical_04",
+    "style": "classical"
+  },
+  "v2grup18_Z": {
+    "condition": "v2_ep025_g050",
+    "clip": "classical_04",
+    "style": "classical"
+  },
+  "v2grup19_W": {
+    "condition": "gercek",
+    "clip": "electronic_04",
+    "style": "electronic"
+  },
+  "v2grup19_X": {
+    "condition": "v2_ep100_g050",
+    "clip": "electronic_04",
+    "style": "electronic"
+  },
+  "v2grup19_Y": {
+    "condition": "v2_ep025_g050",
+    "clip": "electronic_04",
+    "style": "electronic"
+  },
+  "v2grup19_Z": {
+    "condition": "ace_sifir",
+    "clip": "electronic_04",
+    "style": "electronic"
+  },
+  "v2grup20_W": {
+    "condition": "v2_ep025_g050",
+    "clip": "electronic_03",
+    "style": "electronic"
+  },
+  "v2grup20_X": {
+    "condition": "ace_sifir",
+    "clip": "electronic_03",
+    "style": "electronic"
+  },
+  "v2grup20_Y": {
+    "condition": "gercek",
+    "clip": "electronic_03",
+    "style": "electronic"
+  },
+  "v2grup20_Z": {
+    "condition": "v2_ep100_g050",
+    "clip": "electronic_03",
+    "style": "electronic"
+  }
+}

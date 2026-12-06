@@ -1,0 +1,24 @@
+{
+  "groups": 9,
+  "mean": {
+    "gercek": 4.444444444444445,
+    "taban_tum": 2.0,
+    "taban_0": 1.1111111111111112,
+    "aday_0": 1.2222222222222223
+  },
+  "aday_0_vs_taban_0": {
+    "mean_diff": 0.1111111111111111,
+    "higher": 2,
+    "equal": 6,
+    "lower": 1,
+    "p": 1.0
+  },
+  "aday_0_vs_taban_tum": {
+    "mean_diff": -0.7777777777777778,
+    "higher": 0,
+    "equal": 3,
+    "lower": 6,
+    "p": 0.03125
+  },
+  "decision": "dogrulanmadi: tam egitim baslatilmaz, tasarim yeniden ele alinir"
+}

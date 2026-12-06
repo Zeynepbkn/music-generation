@@ -1,0 +1,36 @@
+{
+  "id": "nota03_da0d9d",
+  "source": {
+    "id": "aday04_56f384",
+    "track_id": "track_1166622",
+    "style": "chillout",
+    "artist": "artist_455057",
+    "source_path": "data/raw/jamendo/chillout/1166622.low.flac",
+    "source_split": "train",
+    "clean_start_seconds": "159.1960090702948",
+    "start_token": "3428",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\tur_basina_2\\sayfa\\audio\\aday04_56f384.wav",
+    "excerpt_sha256": "56f384e962f98970a841683fa9949128fe6eeb2a48dc17efdb9f3876d0499183",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\tur_basina_2"
+  },
+  "style": "chillout",
+  "track_id": "track_1166622",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "da0d9df824dae33b49f76e219807b52e9e043e48780ee7e6aa091234f4ad0b52",
+  "notes": 0,
+  "coverage": 0.0,
+  "events": [],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

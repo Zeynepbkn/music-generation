@@ -1,0 +1,5 @@
+run,step,val_loss,val_l1_db,perplexity,code_usage_pct
+vqvae_kisa_seviye_birakma_kroma,2000,0.3049,4.52,982,100
+vqvae_kisa_seviye_birakma_kroma,4000,0.2774,4.19,984,100
+vqvae_kisa_seviye_birakma_kroma,6000,0.2567,3.93,1001,100
+vqvae_kisa_seviye_birakma_kroma,8000,0.2528,3.88,1006,100

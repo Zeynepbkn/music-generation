@@ -1,0 +1,48 @@
+{
+  "silent_or_nan": 0,
+  "PQ": 7.396674156188965,
+  "PQ_noise_baseline": 5.428050994873047,
+  "PQ_needed": 5.928050994873047,
+  "PQ_per_style": {
+    "ambient": 6.848214626312256,
+    "chillout": 6.999651908874512,
+    "classical": 6.505553245544434,
+    "easylistening": 7.413435935974121,
+    "electronic": 7.876303672790527,
+    "jazz": 8.142328262329102,
+    "lofi": 7.995626926422119,
+    "newage": 6.914603233337402,
+    "other": 7.817604064941406,
+    "soundtrack": 7.4534196853637695
+  },
+  "roll_mean_per_style": {
+    "ambient": 0.12192390114068985,
+    "chillout": 0.11490052193403244,
+    "classical": 0.10629131644964218,
+    "easylistening": 0.11986639350652695,
+    "electronic": 0.12493647634983063,
+    "jazz": 0.12103003263473511,
+    "lofi": 0.11338745802640915,
+    "newage": 0.11215680837631226,
+    "other": 0.1237608939409256,
+    "soundtrack": 0.121791310608387
+  },
+  "sureklilik_per_style": {
+    "ambient": 0.9538408741612773,
+    "chillout": 0.8827882929422516,
+    "classical": 0.9439437122956638,
+    "easylistening": 0.9764197504688776,
+    "electronic": 0.9590176728588362,
+    "jazz": 0.9199706494020046,
+    "lofi": 0.9387728544761115,
+    "newage": 0.9260268933514092,
+    "other": 0.9250498458958019,
+    "soundtrack": 0.9778303109682615
+  },
+  "sureklilik_median": 0.9413582833858876,
+  "sureklilik_max": 0.9778303109682615,
+  "gercek_duzey_esigi": 0.8733816396271172,
+  "gercek_duzeyde_rulo": 10,
+  "sound_pass": true,
+  "passes": true
+}

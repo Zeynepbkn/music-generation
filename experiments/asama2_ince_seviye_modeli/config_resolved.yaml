@@ -1,0 +1,61 @@
+seed: 0
+run_name: asama2_ince_seviye_modeli
+out_dir: experiments
+renderer_checkpoint: experiments/renderer_flow_main/checkpoints/best.pt
+preregistration: experiments/asama2_ince_seviye_modeli/on_kayit_karar_kurali.md
+data:
+  manifest: data/manifests/tracks.csv
+  token_dir: data/cache/tokens/vqvae_rvq4_x4_main
+  batch_size: 16
+  workers: 4
+  style_balance_power: 0.5
+  artist_balance_power: 0.5
+  condition: style
+  edge_crop_prob: 0.1
+  null_condition_prob: 0.15
+model:
+  levels: 4
+  codebook_size: 1024
+  window: 1024
+  dim: 512
+  layers: 12
+  heads: 8
+  ff_mult: 4
+  dropout: 0.1
+  rope: true
+  input_conv: 5
+train:
+  lr: 0.0003
+  warmup_steps: 2000
+  max_steps: 60000
+  weight_decay: 0.1
+  grad_clip: 1.0
+  log_every: 50
+  val_every: 2000
+  patience: 8
+  sample_styles:
+  - jazz
+  - ambient
+  - classical
+  - lofi
+sampling:
+  steps:
+  - 16
+  - 8
+  - 4
+  temperature: 1.0
+  top_k: 0
+  cfg_scale: 1.0
+tag_vocab:
+- genre:ambient
+- genre:chillout
+- genre:classical
+- genre:easylistening
+- genre:electronic
+- genre:jazz
+- genre:lofi
+- genre:newage
+- genre:other
+- genre:soundtrack
+git_hash: no commit
+torch: 2.11.0+cu130

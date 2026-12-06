@@ -1,0 +1,92 @@
+2026-11-24 11:22:13 preregistration experiments\hibrit_gizil_pilotu\on_kayit_karar_kurali.md sha256=efdfabbb4397c286a549357e1884dbdf70021d8535102de50ef766a932859d27
+2026-11-24 11:23:28 amendment (before any audio was encoded): section 3 now uses the 40 v2 ranking-prompt tracks, newage has only 3 unused validation tracks; old sha256=efdfabbb4397c286a549357e1884dbdf70021d8535102de50ef766a932859d27 new sha256=e1138c4047854c8996dda77a9de7e1029bca801f6089cb382db35b5d1901821a
+2026-11-24 11:24:44 ilk_kontrol: PQ real 7.720 reconstruction 7.781 (diff +0.061, needs >= -0.3) -> PASS; mel L1 2.82 dB; 25.0 frames/s x 64; encode 42x, decode 46x real time
+2026-11-24 11:57:59 egit: speed test 40.9M params, 0.210 s/step, GPU 4.8 GB -> max_steps = min(100000, floor(10 h / step)) = 100000 (pre-registered)
+2026-11-24 16:12:41 amendment (before training started, user approved): section 4 gate also requires PQ >= PQ(same-seed noise baseline) + 0.5, because an untrained model decodes to PQ 5.88; old sha256=e1138c4047854c8996dda77a9de7e1029bca801f6089cb382db35b5d1901821a new sha256=fcdacc5ee3c72f846f9c19c4cc4d39b09721365af7e69860779b53a9183a65ab
+2026-11-24 16:13:02 gizil_cikar: validation 299 tracks, 299 to do
+2026-11-24 16:29:09 gizil_cikar: validation 100/299, 7.6 h audio in 0.27 h, ETA 0.53 h
+2026-11-24 16:48:44 gizil_cikar: validation 200/299, 14.4 h audio in 0.60 h, ETA 0.29 h
+2026-11-24 16:56:09 calistir_sonra: waiting for training to finish
+2026-11-24 17:00:36 gizil_cikar: validation 299/299, 20.4 h audio in 0.79 h, ETA 0.00 h
+2026-11-24 17:00:36 gizil_cikar: train 3001 tracks, 3001 to do
+2026-11-24 17:11:21 gizil_cikar: train 100/3001, 7.3 h audio in 0.18 h, ETA 5.20 h
+2026-11-24 17:23:07 gizil_cikar: train 200/3001, 15.4 h audio in 0.38 h, ETA 5.26 h
+2026-11-24 17:32:35 gizil_cikar: train 300/3001, 22.0 h audio in 0.53 h, ETA 4.80 h
+2026-11-24 17:40:31 gizil_cikar: train 400/3001, 27.5 h audio in 0.67 h, ETA 4.33 h
+2026-11-24 17:52:19 gizil_cikar: train 500/3001, 34.7 h audio in 0.86 h, ETA 4.31 h
+2026-11-24 18:04:36 gizil_cikar: train 600/3001, 42.4 h audio in 1.07 h, ETA 4.27 h
+2026-11-24 18:17:12 gizil_cikar: train 700/3001, 51.0 h audio in 1.28 h, ETA 4.20 h
+2026-11-24 18:27:49 gizil_cikar: train 800/3001, 58.4 h audio in 1.45 h, ETA 4.00 h
+2026-11-24 18:30:08 calistir: step gizil_cikar FAILED (exit 1), see experiments\hibrit_gizil_pilotu\konsol\gizil_cikar.log
+2026-11-24 18:31:09 calistir_sonra: training chain did not finish (calistir: step gizil_cikar FAILED); steps 5-6 not run
+2026-11-24 22:11:39 calistir: restart after the disk-full stop at 18:30 (pip cache purged, 11 GB free); finished latents are kept
+2026-11-24 22:11:44 calistir_sonra: waiting for training to finish
+2026-11-24 22:11:51 gizil_cikar: validation 299 tracks, 0 to do
+2026-11-24 22:11:51 gizil_cikar: train 3001 tracks, 2181 to do
+2026-11-24 22:22:58 gizil_cikar: train 100/2181, 7.1 h audio in 0.19 h, ETA 3.86 h
+2026-11-24 22:32:00 gizil_cikar: train 200/2181, 12.9 h audio in 0.34 h, ETA 3.33 h
+2026-11-24 22:40:59 gizil_cikar: train 300/2181, 18.8 h audio in 0.49 h, ETA 3.04 h
+2026-11-24 22:51:50 gizil_cikar: train 400/2181, 26.1 h audio in 0.67 h, ETA 2.97 h
+2026-11-24 23:00:55 gizil_cikar: train 500/2181, 32.2 h audio in 0.82 h, ETA 2.75 h
+2026-11-24 23:12:01 gizil_cikar: train 600/2181, 39.6 h audio in 1.00 h, ETA 2.64 h
+2026-11-24 23:23:03 gizil_cikar: train 700/2181, 47.0 h audio in 1.19 h, ETA 2.51 h
+2026-11-24 23:33:33 gizil_cikar: train 800/2181, 54.0 h audio in 1.36 h, ETA 2.35 h
+2026-11-24 23:43:18 gizil_cikar: train 900/2181, 60.5 h audio in 1.52 h, ETA 2.17 h
+2026-11-24 23:52:20 gizil_cikar: train 1000/2181, 66.8 h audio in 1.67 h, ETA 1.98 h
+2026-11-25 00:02:58 gizil_cikar: train 1100/2181, 74.0 h audio in 1.85 h, ETA 1.82 h
+2026-11-25 00:11:46 gizil_cikar: train 1200/2181, 80.1 h audio in 2.00 h, ETA 1.63 h
+2026-11-25 00:21:14 gizil_cikar: train 1300/2181, 86.6 h audio in 2.16 h, ETA 1.46 h
+2026-11-25 00:30:44 gizil_cikar: train 1400/2181, 93.1 h audio in 2.31 h, ETA 1.29 h
+2026-11-25 00:38:42 gizil_cikar: train 1500/2181, 98.5 h audio in 2.45 h, ETA 1.11 h
+2026-11-25 00:49:44 gizil_cikar: train 1600/2181, 106.0 h audio in 2.63 h, ETA 0.96 h
+2026-11-25 00:58:11 gizil_cikar: train 1700/2181, 111.8 h audio in 2.77 h, ETA 0.78 h
+2026-11-25 01:07:02 gizil_cikar: train 1800/2181, 117.9 h audio in 2.92 h, ETA 0.62 h
+2026-11-25 01:16:20 gizil_cikar: train 1900/2181, 124.4 h audio in 3.07 h, ETA 0.45 h
+2026-11-25 01:25:57 gizil_cikar: train 2000/2181, 131.0 h audio in 3.23 h, ETA 0.29 h
+2026-11-25 01:36:16 gizil_cikar: train 2100/2181, 138.1 h audio in 3.41 h, ETA 0.13 h
+2026-11-25 01:43:08 gizil_cikar: train 2181/2181, 142.9 h audio in 3.52 h, ETA 0.00 h
+2026-11-25 01:43:33 gizil_cikar: done; train 18235169 frames (202.6 h), channel std 0.601-1.187
+2026-11-25 01:43:39 egit: 40.9M params, train 3001 val 299, max_steps 100000, val every 2000, patience 8
+2026-11-25 01:43:48 egit: step 0 val_loss 2.03946
+2026-11-25 01:51:15 egit: step 2000/100000 val_loss 1.48515 best 1.48515 NEW BEST (0.12 h)
+2026-11-25 01:58:26 egit: step 4000/100000 val_loss 1.44303 best 1.44303 NEW BEST (0.24 h)
+2026-11-25 02:05:36 egit: step 6000/100000 val_loss 1.38319 best 1.38319 NEW BEST (0.36 h)
+2026-11-25 02:12:47 egit: step 8000/100000 val_loss 1.33992 best 1.33992 NEW BEST (0.48 h)
+2026-11-25 02:19:57 egit: step 10000/100000 val_loss 1.30494 best 1.30494 NEW BEST (0.60 h)
+2026-11-25 02:27:07 egit: step 12000/100000 val_loss 1.26877 best 1.26877 NEW BEST (0.71 h)
+2026-11-25 02:34:17 egit: step 14000/100000 val_loss 1.21238 best 1.21238 NEW BEST (0.83 h)
+2026-11-25 02:41:28 egit: step 16000/100000 val_loss 1.19529 best 1.19529 NEW BEST (0.95 h)
+2026-11-25 02:48:38 egit: step 18000/100000 val_loss 1.18458 best 1.18458 NEW BEST (1.07 h)
+2026-11-25 02:55:46 egit: step 20000/100000 val_loss 1.17650 best 1.17650 NEW BEST (1.19 h)
+2026-11-25 03:02:57 egit: step 22000/100000 val_loss 1.16974 best 1.16974 NEW BEST (1.30 h)
+2026-11-25 03:10:08 egit: step 24000/100000 val_loss 1.16383 best 1.16383 NEW BEST (1.42 h)
+2026-11-25 03:17:19 egit: step 26000/100000 val_loss 1.15973 best 1.15973 NEW BEST (1.54 h)
+2026-11-25 03:24:30 egit: step 28000/100000 val_loss 1.15466 best 1.15466 NEW BEST (1.66 h)
+2026-11-25 03:31:41 egit: step 30000/100000 val_loss 1.15154 best 1.15154 NEW BEST (1.78 h)
+2026-11-25 03:38:52 egit: step 32000/100000 val_loss 1.14775 best 1.14775 NEW BEST (1.89 h)
+2026-11-25 03:46:03 egit: step 34000/100000 val_loss 1.14572 best 1.14572 NEW BEST (2.01 h)
+2026-11-25 03:46:40 egit: short-run gate at best step 34000: silent/NaN 0/10, PQ 7.031, noise baseline 5.428 (needs >= 5.928) -> PASS
+2026-11-25 03:53:50 egit: step 36000/100000 val_loss 2.05544 best 1.14572 no improvement 1/8 (2.13 h)
+2026-11-25 04:01:00 egit: step 38000/100000 val_loss 2.03188 best 1.14572 no improvement 2/8 (2.25 h)
+2026-11-25 04:08:10 egit: step 40000/100000 val_loss 2.02339 best 1.14572 no improvement 3/8 (2.37 h)
+2026-11-25 04:15:21 egit: step 42000/100000 val_loss 2.02326 best 1.14572 no improvement 4/8 (2.48 h)
+2026-11-25 04:22:31 egit: step 44000/100000 val_loss 2.00562 best 1.14572 no improvement 5/8 (2.60 h)
+2026-11-25 04:29:41 egit: step 46000/100000 val_loss 2.01887 best 1.14572 no improvement 6/8 (2.72 h)
+2026-11-25 04:36:51 egit: step 48000/100000 val_loss 2.01195 best 1.14572 no improvement 7/8 (2.84 h)
+2026-11-25 04:44:02 egit: step 50000/100000 val_loss 2.02574 best 1.14572 no improvement 8/8 (2.96 h)
+2026-11-25 04:44:03 egit: done at step 50000, best val_loss 1.14572, early stop
+2026-11-25 04:44:04 calistir: training finished; next: uret.py / olc.py / dinleme (step 5-6)
+2026-11-25 04:47:53 uret: hibrit 40 clips (40 new) -> kesitler\kontrol\hibrit (best.pt step 34000)
+2026-11-25 04:48:07 olc: reference 438 windows, sigma 0.2573; 18004 train windows, E1 threshold 0.9992
+2026-11-25 04:48:26 olc: hibrit PQ 7.143 KAD 28.606 E1 0/40
+2026-11-25 04:48:28 olc: ace_sifir PQ 8.115 KAD 97.510 E1 0/40
+2026-11-25 04:48:28 olc: E1 0/40 (limit > 8) -> E1 passed: listening
+2026-11-25 04:49:02 uret: hibrit 20 clips (20 new) -> kesitler\dinleme\hibrit (best.pt step 34000)
+2026-11-25 04:49:02 uret: ace_sifir captions e.g. 'ambient, instrumental', 'soundtrack, instrumental'
+2026-11-25 04:50:07 v2_aday_uret: ace_sifir 20 clips (20 new) -> ..\..\hibrit_gizil_pilotu\kesitler\dinleme\ace_sifir
+2026-11-25 04:50:07 uret: dinleme clips done (sifirdan comes from sifirdan_uret.py, project environment)
+2026-11-25 04:50:15 sifirdan_uret: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt step 100000, cfg 3.0 T 1.0 top_k 250, 20 groups
+2026-11-25 04:53:00 sifirdan_uret: 20 clips (20 new) -> kesitler\dinleme\sifirdan
+2026-11-25 04:53:08 dinleme_sayfasi: 20 groups x 4 clips -> dinleme\sayfa
+2026-11-25 04:53:09 calistir_sonra: listening page ready: python src/eval/listening_server.py --page experiments\hibrit_gizil_pilotu\dinleme\sayfa --out experiments\hibrit_gizil_pilotu\dinleme\puanlar_zeynep.csv --port 8606
+2026-12-01 16:28:41 analiz: zeynep groups=20 -> Fark gösterilemedi (tablo dışı: anlamsız negatif ortalama): sıfırdan sistem olduğu gibi kalır

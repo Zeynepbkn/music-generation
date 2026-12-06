@@ -1,0 +1,137 @@
+{
+  "preregistration_sha256": "5ecaacfddb3a12ac6245c5118715e892a236ddd1afb9824cd02d7bfdf60b2bc6",
+  "listener": "zeynep",
+  "complete_groups": 20,
+  "groups": 20,
+  "mean": {
+    "gercek": {
+      "melodi": 4.85,
+      "kalite": 4.9,
+      "stil": 4.9
+    },
+    "seslestirici": {
+      "melodi": 3.95,
+      "kalite": 3.2,
+      "stil": 4.25
+    },
+    "hibrit_v2": {
+      "melodi": 2.2,
+      "kalite": 2.25,
+      "stil": 2.3
+    },
+    "sifirdan": {
+      "melodi": 1.65,
+      "kalite": 1.5,
+      "stil": 1.7
+    }
+  },
+  "H1_seslestirici_eksi_hibrit_v2_melodi": {
+    "mean_diff": 1.75,
+    "higher": 15,
+    "equal": 5,
+    "lower": 0,
+    "p": 0.0005464129582570524
+  },
+  "reported": {
+    "seslestirici - hibrit_v2 kalite": {
+      "mean_diff": 0.95,
+      "higher": 13,
+      "equal": 5,
+      "lower": 2,
+      "p": 0.0023621094767156455
+    },
+    "seslestirici - hibrit_v2 stil": {
+      "mean_diff": 1.95,
+      "higher": 15,
+      "equal": 5,
+      "lower": 0,
+      "p": 0.0005178656737471917
+    },
+    "seslestirici - sifirdan melodi": {
+      "mean_diff": 2.3,
+      "higher": 18,
+      "equal": 1,
+      "lower": 1,
+      "p": 0.0003303529614247935
+    },
+    "seslestirici - sifirdan kalite": {
+      "mean_diff": 1.7,
+      "higher": 16,
+      "equal": 3,
+      "lower": 1,
+      "p": 0.0024103550906857374
+    },
+    "seslestirici - sifirdan stil": {
+      "mean_diff": 2.55,
+      "higher": 18,
+      "equal": 1,
+      "lower": 1,
+      "p": 0.0004608207251379722
+    },
+    "seslestirici - gercek melodi": {
+      "mean_diff": -0.9,
+      "higher": 0,
+      "equal": 8,
+      "lower": 12,
+      "p": 0.0016885456987832165
+    },
+    "seslestirici - gercek kalite": {
+      "mean_diff": -1.7,
+      "higher": 0,
+      "equal": 1,
+      "lower": 19,
+      "p": 9.172371366935742e-05
+    },
+    "seslestirici - gercek stil": {
+      "mean_diff": -0.65,
+      "higher": 0,
+      "equal": 10,
+      "lower": 10,
+      "p": 0.0029807046202068393
+    },
+    "hibrit_v2 - gercek melodi": {
+      "mean_diff": -2.65,
+      "higher": 0,
+      "equal": 2,
+      "lower": 18,
+      "p": 0.0001600608084334229
+    },
+    "hibrit_v2 - gercek kalite": {
+      "mean_diff": -2.65,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 7.391382588703581e-05
+    },
+    "hibrit_v2 - gercek stil": {
+      "mean_diff": -2.6,
+      "higher": 0,
+      "equal": 1,
+      "lower": 19,
+      "p": 0.00010959760744259995
+    },
+    "sifirdan - gercek melodi": {
+      "mean_diff": -3.2,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 5.6065013612854245e-05
+    },
+    "sifirdan - gercek kalite": {
+      "mean_diff": -3.4,
+      "higher": 0,
+      "equal": 0,
+      "lower": 20,
+      "p": 5.046130686137366e-05
+    },
+    "sifirdan - gercek stil": {
+      "mean_diff": -3.2,
+      "higher": 0,
+      "equal": 1,
+      "lower": 19,
+      "p": 8.033929104733419e-05
+    }
+  },
+  "clips_with_one_score_for_all_questions": "49/80",
+  "decision": "Geçti: Aşama 2'nin (besteci) ön kaydı hazırlanır"
+}

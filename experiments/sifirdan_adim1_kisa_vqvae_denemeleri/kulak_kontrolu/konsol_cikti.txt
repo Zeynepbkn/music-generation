@@ -1,0 +1,13 @@
+﻿preregistration sha256=d3c490ae61dcbc094e5489ed3d8f59eea79372c5e31d15087b68dd01e329a8af
+tracks=10 excluded=103 frames=1720 baseline=experiments/vqvae_kisa_taban_veri2635/checkpoints/best.pt candidate=experiments/vqvae_kisa_seviye_birakma_kroma/checkpoints/best.pt
+rendered ambient track_1081687
+rendered chillout track_1320954
+rendered classical track_1287604
+rendered easylistening track_0320073
+rendered electronic track_0029867
+rendered jazz track_1316343
+rendered lofi lofi_fc0df2a34f
+rendered newage track_0725225
+rendered other track_0347566
+rendered soundtrack track_1211803
+listening groups=10 -> experiments/sifirdan_adim1_kisa_vqvae_denemeleri/kulak_kontrolu\dinleme\sayfa

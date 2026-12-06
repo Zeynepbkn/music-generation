@@ -1,0 +1,11 @@
+run,step,val_loss,val_l1_db,perplexity,code_usage_pct
+vqvae_main,5000,0.3709,5.26,895,100
+vqvae_main,10000,0.3467,5.00,868,100
+vqvae_main,15000,0.3374,4.90,877,100
+vqvae_main,20000,0.3335,4.86,868,100
+vqvae_main,25000,0.3300,4.82,890,100
+vqvae_main,30000,0.3289,4.81,889,100
+vqvae_main,35000,0.3245,4.75,875,100
+vqvae_main,40000,0.3222,4.73,888,100
+vqvae_main,45000,0.3200,4.70,895,100
+vqvae_main,50000,0.3192,4.69,888,100

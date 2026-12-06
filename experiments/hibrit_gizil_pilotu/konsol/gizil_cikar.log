@@ -1,0 +1,68 @@
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+gizil_cikar: validation 299 tracks, 0 to do
+gizil_cikar: train 3001 tracks, 2181 to do
+gizil_cikar: train 100/2181, 7.1 h audio in 0.19 h, ETA 3.86 h
+gizil_cikar: train 200/2181, 12.9 h audio in 0.34 h, ETA 3.33 h
+gizil_cikar: train 300/2181, 18.8 h audio in 0.49 h, ETA 3.04 h
+gizil_cikar: train 400/2181, 26.1 h audio in 0.67 h, ETA 2.97 h
+gizil_cikar: train 500/2181, 32.2 h audio in 0.82 h, ETA 2.75 h
+gizil_cikar: train 600/2181, 39.6 h audio in 1.00 h, ETA 2.64 h
+gizil_cikar: train 700/2181, 47.0 h audio in 1.19 h, ETA 2.51 h
+gizil_cikar: train 800/2181, 54.0 h audio in 1.36 h, ETA 2.35 h
+gizil_cikar: train 900/2181, 60.5 h audio in 1.52 h, ETA 2.17 h
+gizil_cikar: train 1000/2181, 66.8 h audio in 1.67 h, ETA 1.98 h
+gizil_cikar: train 1100/2181, 74.0 h audio in 1.85 h, ETA 1.82 h
+gizil_cikar: train 1200/2181, 80.1 h audio in 2.00 h, ETA 1.63 h
+gizil_cikar: train 1300/2181, 86.6 h audio in 2.16 h, ETA 1.46 h
+gizil_cikar: train 1400/2181, 93.1 h audio in 2.31 h, ETA 1.29 h
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+gizil_cikar: train 1500/2181, 98.5 h audio in 2.45 h, ETA 1.11 h
+Note: Illegal Audio-MPEG-Header 0x50455441 at offset 7032143.
+Note: Trying to resync...
+Note: Hit end of (available) data during resync.
+gizil_cikar: train 1600/2181, 106.0 h audio in 2.63 h, ETA 0.96 h
+gizil_cikar: train 1700/2181, 111.8 h audio in 2.77 h, ETA 0.78 h
+gizil_cikar: train 1800/2181, 117.9 h audio in 2.92 h, ETA 0.62 h
+gizil_cikar: train 1900/2181, 124.4 h audio in 3.07 h, ETA 0.45 h
+gizil_cikar: train 2000/2181, 131.0 h audio in 3.23 h, ETA 0.29 h
+gizil_cikar: train 2100/2181, 138.1 h audio in 3.41 h, ETA 0.13 h
+gizil_cikar: train 2181/2181, 142.9 h audio in 3.52 h, ETA 0.00 h
+gizil_cikar: done; train 18235169 frames (202.6 h), channel std 0.601-1.187

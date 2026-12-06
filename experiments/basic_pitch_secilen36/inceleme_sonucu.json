@@ -1,0 +1,18 @@
+{
+  "total": 8,
+  "answered": 8,
+  "follows": 5,
+  "partial": 3,
+  "does_not_follow": 0,
+  "confirmed_source_ids": [
+    "nota17_23fc9f",
+    "nota18_e4d3b4",
+    "nota06_dd8b62",
+    "nota10_27f232",
+    "nota32_173ab5"
+  ],
+  "previous_two_examples_confirmed": true,
+  "individual_note_accuracy_measured": false,
+  "main_melody_separated": false,
+  "training_started": false
+}

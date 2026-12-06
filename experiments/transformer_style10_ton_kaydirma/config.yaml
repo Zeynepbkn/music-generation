@@ -1,0 +1,62 @@
+# Candidate: transformer_style10_veri3001 + train-only pitch-shift copies (Rubber Band, source rate, k = -2,-1,+1,+2).
+# ~50% of windows from the original tokens, ~12.5% from each copy. Validation reads only the original tokens.
+seed: 0
+run_name: transformer_style10_ton_kaydirma
+preregistration:
+  - experiments/transformer_style10_ton_kaydirma/on_kayit_karar_kurali.md
+out_dir: experiments
+renderer_checkpoint: experiments/renderer_flow_main/checkpoints/best.pt
+
+data:
+  manifest: data/manifests/tracks.csv
+  token_dir: data/cache/tokens/vqvae_rvq4_x4_main
+  batch_size: 16
+  workers: 4
+  style_balance_power: 0.5
+  artist_balance_power: 0.5
+  condition: style       # the only change from transformer_main: one genre:<style> tag per track
+  min_tag_count: 5
+  max_tags: 32
+  edge_crop_prob: 0.1
+  tag_drop_prob: 0.0     # with a single tag, 0.3 would leave ~40% of windows untagged instead of ~15%
+  null_condition_prob: 0.15
+  pitch_shift:
+    prob: 0.5
+    token_dirs:
+      - data/cache/tokens/vqvae_rvq4_x4_main_ton-2
+      - data/cache/tokens/vqvae_rvq4_x4_main_ton-1
+      - data/cache/tokens/vqvae_rvq4_x4_main_ton+1
+      - data/cache/tokens/vqvae_rvq4_x4_main_ton+2
+
+model:
+  levels: 4
+  codebook_size: 1024
+  window: 1024
+  dim: 512
+  layers: 12
+  heads: 8
+  ff_mult: 4
+  dropout: 0.1
+  max_seconds: 1200
+  fourier_features: 16
+
+train:
+  lr: 0.0003
+  warmup_steps: 2000
+  max_steps: 100000    # raised for both runs so early stopping, not the limit, ends them
+  weight_decay: 0.1
+  grad_clip: 1.0
+  log_every: 50
+  val_every: 2000
+  patience: 8
+  sample_seconds: 10
+  sample_total_seconds: 180
+  cfg_scale: 3.0
+  temperature: 1.0
+  top_k: 250
+  griffin_lim_iters: 32
+  sample_prompts:
+    jazz: [genre:jazz]
+    ambient: [genre:ambient]
+    electronic: [genre:electronic]
+    classical: [genre:classical]

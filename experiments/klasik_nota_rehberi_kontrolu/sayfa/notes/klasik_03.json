@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "id": "klasik_03",
+    "track_id": "track_1086642",
+    "source_path": "data/raw/jamendo/classical/1086642.low.flac",
+    "tags": "genre:classical|instrument:violin",
+    "source_split": "train",
+    "instrument": "violin",
+    "clean_start_seconds": 135.51165532879818,
+    "start_token": 2918,
+    "duration": 11.981496598639456,
+    "mel_alignment_db": 0.03110504150390625,
+    "excerpt_sha256": "9b598d9de271d6fa5941543b26b20b92f52085ec454eeb9b7b15675e3f378447",
+    "notes": 3,
+    "voiced_fraction": 0.8518877057115198,
+    "retained_note_seconds": 0.975239,
+    "mean_voicing_probability": 0.2819727356746551,
+    "human_verified": false,
+    "transcription_accuracy_unknown": true
+  },
+  "events": [
+    {
+      "start": 1.004263,
+      "end": 1.735692,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.9650993861460267,
+      "clean_source_start": 136.515918,
+      "clean_source_end": 137.247347,
+      "human_verified": false
+    },
+    {
+      "start": 3.929977,
+      "end": 4.034467,
+      "midi": 57,
+      "note": "A3",
+      "voicing_probability": 0.8321550552774675,
+      "clean_source_start": 139.441632,
+      "clean_source_end": 139.546122,
+      "human_verified": false
+    },
+    {
+      "start": 10.118095,
+      "end": 10.257415,
+      "midi": 48,
+      "note": "C3",
+      "voicing_probability": 0.8146644474760705,
+      "clean_source_start": 145.62975,
+      "clean_source_end": 145.76907,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 1.004263,
+      "label": "unknown"
+    },
+    {
+      "start": 1.735692,
+      "end": 3.929977,
+      "label": "unknown"
+    },
+    {
+      "start": 4.034467,
+      "end": 10.118095,
+      "label": "unknown"
+    },
+    {
+      "start": 10.257415,
+      "end": 11.981496598639456,
+      "label": "unknown"
+    }
+  ]
+}

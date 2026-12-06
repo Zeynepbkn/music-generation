@@ -1,0 +1,112 @@
+{
+  "id": "nota02_5f89b9",
+  "source": {
+    "id": "aday03_18de89",
+    "track_id": "track_0608915",
+    "style": "chillout",
+    "artist": "artist_361274",
+    "source_path": "data/raw/jamendo/chillout/608915.low.flac",
+    "source_split": "train",
+    "clean_start_seconds": "39.19528344671202",
+    "start_token": "844",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\tur_basina_2\\sayfa\\audio\\aday03_18de89.wav",
+    "excerpt_sha256": "18de89d178c13245e712cde0ca2f02ebeebf7b0d0ce598ffe2d5a260c5133212",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\tur_basina_2"
+  },
+  "style": "chillout",
+  "track_id": "track_0608915",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "5f89b971303a0f199b35dd7f3cde220e628faaf849c3ba9709e50327ef500aa0",
+  "notes": 5,
+  "coverage": 0.06114556359447558,
+  "events": [
+    {
+      "start": 1.921451,
+      "end": 2.211701,
+      "midi": 78,
+      "note": "F#5",
+      "voicing_probability": 0.8869480273408439,
+      "clean_source_start": 41.116734446712016,
+      "clean_source_end": 41.406984446712016,
+      "human_verified": false
+    },
+    {
+      "start": 7.053061,
+      "end": 7.273651,
+      "midi": 64,
+      "note": "E4",
+      "voicing_probability": 0.8598283827433629,
+      "clean_source_start": 46.24834444671202,
+      "clean_source_end": 46.46893444671202,
+      "human_verified": false
+    },
+    {
+      "start": 7.77288,
+      "end": 7.87737,
+      "midi": 64,
+      "note": "E4",
+      "voicing_probability": 0.780329608504106,
+      "clean_source_start": 46.96816344671202,
+      "clean_source_end": 47.07265344671202,
+      "human_verified": false
+    },
+    {
+      "start": 7.9122,
+      "end": 8.016689,
+      "midi": 64,
+      "note": "E4",
+      "voicing_probability": 0.7648832915146415,
+      "clean_source_start": 47.10748344671202,
+      "clean_source_end": 47.21197244671202,
+      "human_verified": false
+    },
+    {
+      "start": 11.604172,
+      "end": 11.801542,
+      "midi": 64,
+      "note": "E4",
+      "voicing_probability": 0.9046818595013937,
+      "clean_source_start": 50.79945544671202,
+      "clean_source_end": 50.996825446712016,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 1.921451,
+      "label": "unknown"
+    },
+    {
+      "start": 2.211701,
+      "end": 7.053061,
+      "label": "unknown"
+    },
+    {
+      "start": 7.273651,
+      "end": 7.77288,
+      "label": "unknown"
+    },
+    {
+      "start": 7.87737,
+      "end": 7.9122,
+      "label": "unknown"
+    },
+    {
+      "start": 8.016689,
+      "end": 11.604172,
+      "label": "unknown"
+    },
+    {
+      "start": 11.801542,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

@@ -1,0 +1,140 @@
+﻿cfg3_temp1_topk250: already done, reusing
+cfg3_temp1_topk250: pitch_change=0.195 (+0.000, p=1.000)  chroma_clarity=0.172 (+0.000, p=1.000)  quiet_fraction=0.059 (+0.000, p=1.000)
+cfg1_temp1_topk250 conditional: 40 x 30s generated
+cfg1_temp1_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1_temp1_topk250 conditional: style_acc=0.17 usage_l0=0.247 entropy_l0=0.726 repeat_l0=0.027 ngram4_repeat=0.008
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.183  chroma_clarity=0.182  quiet_fraction=0.043
+cfg1_temp1_topk250: pitch_change=0.183 (-0.013, p=0.609)  chroma_clarity=0.182 (+0.010, p=0.444)  quiet_fraction=0.043 (-0.017, p=0.987)
+cfg1_temp1_topk0 conditional: 40 x 30s generated
+cfg1_temp1_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1_temp1_topk0 conditional: style_acc=0.10 usage_l0=0.363 entropy_l0=0.821 repeat_l0=0.009 ngram4_repeat=0.001
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.241  chroma_clarity=0.167  quiet_fraction=0.015
+cfg1_temp1_topk0: pitch_change=0.241 (+0.045, p=0.000)  chroma_clarity=0.167 (-0.005, p=0.889)  quiet_fraction=0.015 (-0.044, p=0.007)
+cfg1_temp1.1_topk250 conditional: 40 x 30s generated
+cfg1_temp1.1_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1_temp1.1_topk250 conditional: style_acc=0.15 usage_l0=0.297 entropy_l0=0.782 repeat_l0=0.012 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.199  chroma_clarity=0.189  quiet_fraction=0.017
+cfg1_temp1.1_topk250: pitch_change=0.199 (+0.004, p=0.581)  chroma_clarity=0.189 (+0.017, p=0.277)  quiet_fraction=0.017 (-0.042, p=0.003)
+cfg1_temp1.1_topk0 conditional: 40 x 30s generated
+cfg1_temp1.1_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1_temp1.1_topk0 conditional: style_acc=0.12 usage_l0=0.403 entropy_l0=0.836 repeat_l0=0.022 ngram4_repeat=0.019
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.246  chroma_clarity=0.164  quiet_fraction=0.004
+cfg1_temp1.1_topk0: pitch_change=0.246 (+0.051, p=0.000)  chroma_clarity=0.164 (-0.008, p=0.527)  quiet_fraction=0.004 (-0.055, p=0.000)
+cfg1_temp1.2_topk250 conditional: 40 x 30s generated
+cfg1_temp1.2_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1_temp1.2_topk250 conditional: style_acc=0.10 usage_l0=0.316 entropy_l0=0.797 repeat_l0=0.007 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.206  chroma_clarity=0.165  quiet_fraction=0.006
+cfg1_temp1.2_topk250: pitch_change=0.206 (+0.011, p=0.216)  chroma_clarity=0.165 (-0.006, p=0.536)  quiet_fraction=0.006 (-0.053, p=0.000)
+cfg1_temp1.2_topk0 conditional: 40 x 30s generated
+cfg1_temp1.2_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1_temp1.2_topk0 conditional: style_acc=0.17 usage_l0=0.427 entropy_l0=0.860 repeat_l0=0.004 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.262  chroma_clarity=0.157  quiet_fraction=0.002
+cfg1_temp1.2_topk0: pitch_change=0.262 (+0.067, p=0.000)  chroma_clarity=0.157 (-0.015, p=0.501)  quiet_fraction=0.002 (-0.057, p=0.000)
+cfg1.5_temp1_topk250 conditional: 40 x 30s generated
+cfg1.5_temp1_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1.5_temp1_topk250 conditional: style_acc=0.25 usage_l0=0.248 entropy_l0=0.721 repeat_l0=0.031 ngram4_repeat=0.019
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.177  chroma_clarity=0.152  quiet_fraction=0.069
+cfg1.5_temp1_topk250: pitch_change=0.177 (-0.018, p=0.301)  chroma_clarity=0.152 (-0.020, p=0.368)  quiet_fraction=0.069 (+0.009, p=0.518)
+cfg1.5_temp1_topk0 conditional: 40 x 30s generated
+cfg1.5_temp1_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1.5_temp1_topk0 conditional: style_acc=0.17 usage_l0=0.358 entropy_l0=0.820 repeat_l0=0.007 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.239  chroma_clarity=0.178  quiet_fraction=0.006
+cfg1.5_temp1_topk0: pitch_change=0.239 (+0.044, p=0.000)  chroma_clarity=0.178 (+0.006, p=0.320)  quiet_fraction=0.006 (-0.053, p=0.000)
+cfg1.5_temp1.1_topk250 conditional: 40 x 30s generated
+cfg1.5_temp1.1_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1.5_temp1.1_topk250 conditional: style_acc=0.20 usage_l0=0.286 entropy_l0=0.771 repeat_l0=0.013 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.193  chroma_clarity=0.166  quiet_fraction=0.021
+cfg1.5_temp1.1_topk250: pitch_change=0.193 (-0.002, p=0.995)  chroma_clarity=0.166 (-0.006, p=0.984)  quiet_fraction=0.021 (-0.038, p=0.009)
+cfg1.5_temp1.1_topk0 conditional: 40 x 30s generated
+cfg1.5_temp1.1_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1.5_temp1.1_topk0 conditional: style_acc=0.15 usage_l0=0.403 entropy_l0=0.848 repeat_l0=0.006 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.256  chroma_clarity=0.165  quiet_fraction=0.003
+cfg1.5_temp1.1_topk0: pitch_change=0.256 (+0.061, p=0.000)  chroma_clarity=0.165 (-0.007, p=0.889)  quiet_fraction=0.003 (-0.056, p=0.000)
+cfg1.5_temp1.2_topk250 conditional: 40 x 30s generated
+cfg1.5_temp1.2_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1.5_temp1.2_topk250 conditional: style_acc=0.20 usage_l0=0.319 entropy_l0=0.800 repeat_l0=0.007 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.197  chroma_clarity=0.167  quiet_fraction=0.008
+cfg1.5_temp1.2_topk250: pitch_change=0.197 (+0.001, p=0.685)  chroma_clarity=0.167 (-0.004, p=0.745)  quiet_fraction=0.008 (-0.052, p=0.000)
+cfg1.5_temp1.2_topk0 conditional: 40 x 30s generated
+cfg1.5_temp1.2_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg1.5_temp1.2_topk0 conditional: style_acc=0.20 usage_l0=0.427 entropy_l0=0.860 repeat_l0=0.004 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.265  chroma_clarity=0.154  quiet_fraction=0.002
+cfg1.5_temp1.2_topk0: pitch_change=0.265 (+0.069, p=0.000)  chroma_clarity=0.154 (-0.018, p=0.361)  quiet_fraction=0.002 (-0.057, p=0.000)
+cfg3_temp1_topk0 conditional: 40 x 30s generated
+cfg3_temp1_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg3_temp1_topk0 conditional: style_acc=0.38 usage_l0=0.355 entropy_l0=0.817 repeat_l0=0.010 ngram4_repeat=0.002
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.240  chroma_clarity=0.173  quiet_fraction=0.009
+cfg3_temp1_topk0: pitch_change=0.240 (+0.045, p=0.000)  chroma_clarity=0.173 (+0.001, p=0.745)  quiet_fraction=0.009 (-0.050, p=0.000)
+cfg3_temp1.1_topk250 conditional: 40 x 30s generated
+cfg3_temp1.1_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg3_temp1.1_topk250 conditional: style_acc=0.42 usage_l0=0.300 entropy_l0=0.783 repeat_l0=0.012 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.200  chroma_clarity=0.164  quiet_fraction=0.023
+cfg3_temp1.1_topk250: pitch_change=0.200 (+0.005, p=0.413)  chroma_clarity=0.164 (-0.008, p=0.858)  quiet_fraction=0.023 (-0.036, p=0.064)
+cfg3_temp1.1_topk0 conditional: 40 x 30s generated
+cfg3_temp1.1_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg3_temp1.1_topk0 conditional: style_acc=0.30 usage_l0=0.398 entropy_l0=0.845 repeat_l0=0.006 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.254  chroma_clarity=0.157  quiet_fraction=0.005
+cfg3_temp1.1_topk0: pitch_change=0.254 (+0.059, p=0.000)  chroma_clarity=0.157 (-0.015, p=0.590)  quiet_fraction=0.005 (-0.055, p=0.000)
+cfg3_temp1.2_topk250 conditional: 40 x 30s generated
+cfg3_temp1.2_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg3_temp1.2_topk250 conditional: style_acc=0.33 usage_l0=0.328 entropy_l0=0.805 repeat_l0=0.008 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.218  chroma_clarity=0.169  quiet_fraction=0.016
+cfg3_temp1.2_topk250: pitch_change=0.218 (+0.023, p=0.001)  chroma_clarity=0.169 (-0.003, p=0.868)  quiet_fraction=0.016 (-0.044, p=0.010)
+cfg3_temp1.2_topk0 conditional: 40 x 30s generated
+cfg3_temp1.2_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg3_temp1.2_topk0 conditional: style_acc=0.30 usage_l0=0.417 entropy_l0=0.855 repeat_l0=0.005 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.262  chroma_clarity=0.155  quiet_fraction=0.002
+cfg3_temp1.2_topk0: pitch_change=0.262 (+0.067, p=0.000)  chroma_clarity=0.155 (-0.016, p=0.581)  quiet_fraction=0.002 (-0.057, p=0.000)
+cfg5_temp1_topk250 conditional: 40 x 30s generated
+cfg5_temp1_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg5_temp1_topk250 conditional: style_acc=0.42 usage_l0=0.252 entropy_l0=0.728 repeat_l0=0.031 ngram4_repeat=0.015
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.194  chroma_clarity=0.198  quiet_fraction=0.048
+cfg5_temp1_topk250: pitch_change=0.194 (-0.002, p=0.806)  chroma_clarity=0.198 (+0.026, p=0.089)  quiet_fraction=0.048 (-0.011, p=0.248)
+cfg5_temp1_topk0 conditional: 40 x 30s generated
+cfg5_temp1_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg5_temp1_topk0 conditional: style_acc=0.45 usage_l0=0.333 entropy_l0=0.796 repeat_l0=0.011 ngram4_repeat=0.003
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.231  chroma_clarity=0.178  quiet_fraction=0.009
+cfg5_temp1_topk0: pitch_change=0.231 (+0.035, p=0.000)  chroma_clarity=0.178 (+0.006, p=0.259)  quiet_fraction=0.009 (-0.051, p=0.000)
+cfg5_temp1.1_topk250 conditional: 40 x 30s generated
+cfg5_temp1.1_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg5_temp1.1_topk250 conditional: style_acc=0.35 usage_l0=0.295 entropy_l0=0.776 repeat_l0=0.013 ngram4_repeat=0.001
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.210  chroma_clarity=0.177  quiet_fraction=0.037
+cfg5_temp1.1_topk250: pitch_change=0.210 (+0.015, p=0.174)  chroma_clarity=0.177 (+0.006, p=0.715)  quiet_fraction=0.037 (-0.022, p=0.005)
+cfg5_temp1.1_topk0 conditional: 40 x 30s generated
+cfg5_temp1.1_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg5_temp1.1_topk0 conditional: style_acc=0.50 usage_l0=0.382 entropy_l0=0.837 repeat_l0=0.008 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.252  chroma_clarity=0.163  quiet_fraction=0.005
+cfg5_temp1.1_topk0: pitch_change=0.252 (+0.057, p=0.000)  chroma_clarity=0.163 (-0.009, p=0.900)  quiet_fraction=0.005 (-0.055, p=0.000)
+cfg5_temp1.2_topk250 conditional: 40 x 30s generated
+cfg5_temp1.2_topk250 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg5_temp1.2_topk250 conditional: style_acc=0.47 usage_l0=0.326 entropy_l0=0.803 repeat_l0=0.009 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.219  chroma_clarity=0.169  quiet_fraction=0.006
+cfg5_temp1.2_topk250: pitch_change=0.219 (+0.024, p=0.008)  chroma_clarity=0.169 (-0.002, p=0.889)  quiet_fraction=0.006 (-0.054, p=0.000)
+cfg5_temp1.2_topk0 conditional: 40 x 30s generated
+cfg5_temp1.2_topk0 real: style_acc=0.38 usage_l0=0.307 entropy_l0=0.790 repeat_l0=0.008 ngram4_repeat=0.002
+cfg5_temp1.2_topk0 conditional: style_acc=0.42 usage_l0=0.409 entropy_l0=0.851 repeat_l0=0.005 ngram4_repeat=0.000
+audio real          pitch_change=0.251  chroma_clarity=0.196  quiet_fraction=0.004
+audio conditional   pitch_change=0.258  chroma_clarity=0.161  quiet_fraction=0.003
+cfg5_temp1.2_topk0: pitch_change=0.258 (+0.062, p=0.000)  chroma_clarity=0.161 (-0.011, p=0.806)  quiet_fraction=0.003 (-0.057, p=0.000)

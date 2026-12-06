@@ -1,0 +1,83 @@
+{
+  "groups": 40,
+  "mean": {
+    "gercek": 3.575,
+    "eski": 2.45,
+    "yeni": 2.4
+  },
+  "yeni_vs_eski": {
+    "mean_diff": -0.05,
+    "higher": 13,
+    "equal": 10,
+    "lower": 17,
+    "p": 0.8261094664878151
+  },
+  "yeni_vs_gercek": {
+    "mean_diff": -1.175,
+    "higher": 3,
+    "equal": 4,
+    "lower": 33,
+    "p": 2.1860065420435945e-05
+  },
+  "eski_vs_gercek": {
+    "mean_diff": -1.125,
+    "higher": 5,
+    "equal": 3,
+    "lower": 32,
+    "p": 1.4526789718327756e-05
+  },
+  "by_style": {
+    "ambient": {
+      "yeni": 3.0,
+      "gercek": 4.0,
+      "eski": 2.0
+    },
+    "chillout": {
+      "yeni": 1.5,
+      "eski": 2.5,
+      "gercek": 3.0
+    },
+    "classical": {
+      "eski": 3.5,
+      "gercek": 4.0,
+      "yeni": 2.5
+    },
+    "easylistening": {
+      "gercek": 4.5,
+      "yeni": 3.75,
+      "eski": 3.25
+    },
+    "electronic": {
+      "gercek": 3.5,
+      "eski": 1.75,
+      "yeni": 2.5
+    },
+    "jazz": {
+      "eski": 2.5,
+      "gercek": 4.0,
+      "yeni": 2.5
+    },
+    "lofi": {
+      "yeni": 2.25,
+      "gercek": 2.5,
+      "eski": 2.75
+    },
+    "newage": {
+      "eski": 1.75,
+      "gercek": 3.5,
+      "yeni": 2.25
+    },
+    "other": {
+      "eski": 1.75,
+      "gercek": 2.75,
+      "yeni": 1.25
+    },
+    "soundtrack": {
+      "yeni": 2.5,
+      "eski": 2.75,
+      "gercek": 4.0
+    }
+  },
+  "rule": "yeni-eski >= +0.5 ve p < 0.05 -> basarili; <= -0.5 ve p < 0.05 -> daha kotu; aksi -> fark yok",
+  "decision": "fark gosterilemedi: 1. asamaya gecmeden durulur, neden incelenir"
+}

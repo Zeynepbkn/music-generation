@@ -1,0 +1,36 @@
+{
+  "id": "nota10_27f232",
+  "source": {
+    "id": "aday14_eb116d",
+    "track_id": "lofi_c910f9e7d6",
+    "style": "lofi",
+    "artist": "Holizna",
+    "source_path": "data/raw/lofi/HoliznaPATREON - Ambystoma californiense.mp3",
+    "source_split": "train",
+    "clean_start_seconds": "99.75292517006802",
+    "start_token": "2148",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\tur_basina_2\\sayfa\\audio\\aday14_eb116d.wav",
+    "excerpt_sha256": "eb116de9e724ccb97e403a2ef641db84fdcfc897cde701aa4c0d9c0a39d00caf",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\tur_basina_2"
+  },
+  "style": "lofi",
+  "track_id": "lofi_c910f9e7d6",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "27f232639e586f6f542fd8af66b06ab0a9aaa98ed244b8fbe8ba437e7f2df7fc",
+  "notes": 0,
+  "coverage": 0.0,
+  "events": [],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

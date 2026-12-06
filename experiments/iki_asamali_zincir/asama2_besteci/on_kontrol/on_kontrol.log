@@ -1,0 +1,28 @@
+2026-12-04 17:36:13 on_kontrol: preregistration sha256=a1ebeeb486a62a0075e2c07b94c2efef4a6c8cdbc29a2071e253be6c3618c7ff
+2026-12-04 17:39:12 on_kontrol: tekrar 99 clips (99 new)
+2026-12-04 17:41:58 on_kontrol: kaydir_-6 99 clips (99 new)
+2026-12-04 17:44:46 on_kontrol: kaydir_-4 99 clips (99 new)
+2026-12-04 17:47:32 on_kontrol: kaydir_-2 99 clips (99 new)
+2026-12-04 17:50:18 on_kontrol: kaydir_+2 99 clips (99 new)
+2026-12-04 17:53:04 on_kontrol: kaydir_+4 99 clips (99 new)
+2026-12-04 17:55:50 on_kontrol: kaydir_+6 99 clips (99 new)
+2026-12-04 17:58:36 on_kontrol: keskin 99 clips (99 new)
+2026-12-04 17:58:51 on_kontrol: PQ taban 7.867
+2026-12-04 17:58:57 on_kontrol: PQ tekrar 7.842
+2026-12-04 17:59:02 on_kontrol: PQ kaydir_-6 5.666
+2026-12-04 17:59:08 on_kontrol: PQ kaydir_-4 6.056
+2026-12-04 17:59:13 on_kontrol: PQ kaydir_-2 6.672
+2026-12-04 17:59:19 on_kontrol: PQ kaydir_+2 7.461
+2026-12-04 17:59:24 on_kontrol: PQ kaydir_+4 7.416
+2026-12-04 17:59:29 on_kontrol: PQ kaydir_+6 7.473
+2026-12-04 17:59:35 on_kontrol: PQ keskin 6.791
+2026-12-04 18:00:07 on_kontrol: taban: F1 0.750, kroma r 0.945, PQ 7.867
+2026-12-04 18:00:36 on_kontrol: tekrar: F1 0.749, kroma r 0.944, PQ 7.842
+2026-12-04 18:01:05 on_kontrol: kaydir_-6: F1 0.709, kroma r 0.910, PQ 5.666
+2026-12-04 18:01:34 on_kontrol: kaydir_-4: F1 0.729, kroma r 0.923, PQ 6.056
+2026-12-04 18:02:03 on_kontrol: kaydir_-2: F1 0.736, kroma r 0.926, PQ 6.672
+2026-12-04 18:02:32 on_kontrol: kaydir_+2: F1 0.758, kroma r 0.948, PQ 7.461
+2026-12-04 18:03:01 on_kontrol: kaydir_+4: F1 0.755, kroma r 0.946, PQ 7.416
+2026-12-04 18:03:30 on_kontrol: kaydir_+6: F1 0.755, kroma r 0.945, PQ 7.473
+2026-12-04 18:03:59 on_kontrol: keskin: F1 0.289, kroma r 0.479, PQ 6.791
+2026-12-04 18:03:59 on_kontrol: decision K=0 -> transpozisyon yok; keskin -> besteci yumuşak rulo üretmeli

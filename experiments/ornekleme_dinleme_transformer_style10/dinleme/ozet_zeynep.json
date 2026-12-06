@@ -1,0 +1,206 @@
+{
+  "set": "ornekleme_dinleme_transformer_style10",
+  "listener": "zeynep",
+  "rated": 60,
+  "of": 60,
+  "per_condition": {
+    "cfg3_topk250": {
+      "clips": 20,
+      "melody": 1.5,
+      "drums": 4.0,
+      "noise": 4.75
+    },
+    "cfg3_topk0": {
+      "clips": 20,
+      "melody": 1.75,
+      "drums": 3.85,
+      "noise": 4.65
+    },
+    "cfg5_topk0": {
+      "clips": 20,
+      "melody": 1.95,
+      "drums": 3.35,
+      "noise": 4.4
+    }
+  },
+  "chain_tests": {
+    "cfg3_topk250->cfg3_topk0:melody": {
+      "n": 20,
+      "mean_diff": 0.25,
+      "p": 0.0955807045456294
+    },
+    "cfg3_topk250->cfg3_topk0:drums": {
+      "n": 20,
+      "mean_diff": -0.15,
+      "p": 0.6927466620124489
+    },
+    "cfg3_topk250->cfg3_topk0:noise": {
+      "n": 20,
+      "mean_diff": -0.1,
+      "p": 0.6077660314078545
+    },
+    "cfg3_topk250->cfg5_topk0:melody": {
+      "n": 20,
+      "mean_diff": 0.45,
+      "p": 0.1329498341917546
+    },
+    "cfg3_topk250->cfg5_topk0:drums": {
+      "n": 20,
+      "mean_diff": -0.65,
+      "p": 0.17912218889600307
+    },
+    "cfg3_topk250->cfg5_topk0:noise": {
+      "n": 20,
+      "mean_diff": -0.35,
+      "p": 0.3212990366593863
+    },
+    "cfg3_topk0->cfg5_topk0:melody": {
+      "n": 20,
+      "mean_diff": 0.2,
+      "p": 0.5694277329079815
+    },
+    "cfg3_topk0->cfg5_topk0:drums": {
+      "n": 20,
+      "mean_diff": -0.5,
+      "p": 0.2833449959865849
+    },
+    "cfg3_topk0->cfg5_topk0:noise": {
+      "n": 20,
+      "mean_diff": -0.25,
+      "p": 0.5094231585898558
+    }
+  },
+  "correlations": {
+    "chroma_clarity~melody": {
+      "expected": "+",
+      "all": {
+        "rho": 0.32270251697207814,
+        "p": 0.011912239305669687,
+        "n": 60
+      },
+      "real": {
+        "rho": NaN,
+        "p": NaN,
+        "n": 0
+      },
+      "generated": {
+        "rho": 0.32270251697207814,
+        "p": 0.011912239305669687,
+        "n": 60
+      }
+    },
+    "pitch_change~melody": {
+      "expected": "+",
+      "all": {
+        "rho": 0.37844009483475044,
+        "p": 0.0028687273236162325,
+        "n": 60
+      },
+      "real": {
+        "rho": NaN,
+        "p": NaN,
+        "n": 0
+      },
+      "generated": {
+        "rho": 0.37844009483475044,
+        "p": 0.0028687273236162325,
+        "n": 60
+      }
+    },
+    "pitch_change~noise": {
+      "expected": "-",
+      "all": {
+        "rho": -0.2258317595205991,
+        "p": 0.08274465636691067,
+        "n": 60
+      },
+      "real": {
+        "rho": NaN,
+        "p": NaN,
+        "n": 0
+      },
+      "generated": {
+        "rho": -0.2258317595205991,
+        "p": 0.08274465636691067,
+        "n": 60
+      }
+    },
+    "harmonic_ratio~melody": {
+      "expected": "+",
+      "all": {
+        "rho": 0.181996506299533,
+        "p": 0.16400185559775185,
+        "n": 60
+      },
+      "real": {
+        "rho": NaN,
+        "p": NaN,
+        "n": 0
+      },
+      "generated": {
+        "rho": 0.181996506299533,
+        "p": 0.16400185559775185,
+        "n": 60
+      }
+    },
+    "harmonic_ratio~drums": {
+      "expected": "-",
+      "all": {
+        "rho": -0.1906386054216482,
+        "p": 0.1445553955298809,
+        "n": 60
+      },
+      "real": {
+        "rho": NaN,
+        "p": NaN,
+        "n": 0
+      },
+      "generated": {
+        "rho": -0.1906386054216482,
+        "p": 0.1445553955298809,
+        "n": 60
+      }
+    },
+    "flatness~noise": {
+      "expected": "+",
+      "all": {
+        "rho": 0.011986201162674227,
+        "p": 0.9275761361119699,
+        "n": 60
+      },
+      "real": {
+        "rho": NaN,
+        "p": NaN,
+        "n": 0
+      },
+      "generated": {
+        "rho": 0.011986201162674227,
+        "p": 0.9275761361119699,
+        "n": 60
+      }
+    },
+    "quiet_fraction~melody": {
+      "expected": "-",
+      "all": {
+        "rho": -0.37042533414262135,
+        "p": 0.003575685485441687,
+        "n": 60
+      },
+      "real": {
+        "rho": NaN,
+        "p": NaN,
+        "n": 0
+      },
+      "generated": {
+        "rho": -0.37042533414262135,
+        "p": 0.003575685485441687,
+        "n": 60
+      }
+    }
+  },
+  "split_ok": {
+    "evet": 0,
+    "kismen": 0,
+    "hayir": 0
+  }
+}

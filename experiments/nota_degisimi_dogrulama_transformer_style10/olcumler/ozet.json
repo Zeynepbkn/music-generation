@@ -1,0 +1,200 @@
+{
+  "config": {
+    "name": "nota_degisimi_dogrulama_transformer_style10",
+    "models": {
+      "main": "experiments/transformer_main/checkpoints/best.pt",
+      "style10": "experiments/transformer_style10/checkpoints/best.pt"
+    },
+    "unconditional": [
+      "style10"
+    ],
+    "renderer_from": "style10",
+    "sampling": {
+      "cfg_scale": 3.0,
+      "temperature": 1.0,
+      "top_k": 250
+    },
+    "tracks_per_style": 1,
+    "exclude_diagnostics_per_style": 4,
+    "gen_seconds": 30,
+    "griffin_lim_iters": 64,
+    "seed": 0,
+    "conditions": [
+      "gercek_tokenler",
+      "main_etiketli",
+      "style10_etiketli",
+      "style10_etiketsiz"
+    ],
+    "generated": [
+      "main_etiketli",
+      "style10_etiketli",
+      "style10_etiketsiz"
+    ],
+    "steps": [
+      [
+        "gercek_tokenler",
+        "main_etiketli"
+      ],
+      [
+        "main_etiketli",
+        "style10_etiketli"
+      ],
+      [
+        "style10_etiketli",
+        "style10_etiketsiz"
+      ]
+    ],
+    "hpss": {
+      "margin": 1.0,
+      "n_fft": 2048,
+      "hop_length": 512
+    },
+    "quiet_db": -30,
+    "pitch_change_seconds": 0.5
+  },
+  "lufs": -31.81,
+  "tracks": [
+    "track_1225628",
+    "track_1317803",
+    "track_1069482",
+    "track_0400865",
+    "track_1211802",
+    "track_1083516",
+    "lofi_8ba2a2ca5f",
+    "track_1089299",
+    "track_0347557",
+    "track_1167893"
+  ],
+  "excluded_diagnostics_tracks": [
+    "lofi_3031a8e349",
+    "lofi_34e1d909f0",
+    "lofi_6c970a22cf",
+    "lofi_fc0df2a34f",
+    "track_0021506",
+    "track_0029862",
+    "track_0029863",
+    "track_0029873",
+    "track_0116599",
+    "track_0319217",
+    "track_0329405",
+    "track_0347852",
+    "track_0604694",
+    "track_0604700",
+    "track_0604701",
+    "track_0661754",
+    "track_0725225",
+    "track_0728928",
+    "track_0798272",
+    "track_0830874",
+    "track_1044822",
+    "track_1045971",
+    "track_1079635",
+    "track_1088807",
+    "track_1089301",
+    "track_1089302",
+    "track_1093431",
+    "track_1095601",
+    "track_1099222",
+    "track_1158375",
+    "track_1195129",
+    "track_1203194",
+    "track_1212596",
+    "track_1227364",
+    "track_1316311",
+    "track_1317787",
+    "track_1320946",
+    "track_1320954",
+    "track_1374303",
+    "track_1385301"
+  ],
+  "per_condition": {
+    "gercek_tokenler": {
+      "pitch_change": {
+        "mean": 0.2148848332464695,
+        "std": 0.07888787288456277
+      },
+      "chroma_clarity": {
+        "mean": 0.17508094352378206,
+        "std": 0.1045583116216678
+      },
+      "quiet_fraction": {
+        "mean": 0.003250773993808054,
+        "std": 0.010279849978875549
+      },
+      "harmonic_ratio": {
+        "mean": 0.8153796955802296,
+        "std": 0.17799430513923828
+      },
+      "flatness": {
+        "mean": 0.009840412027551792,
+        "std": 0.009603873165948223
+      }
+    },
+    "main_etiketli": {
+      "pitch_change": {
+        "mean": 0.18208817914128303,
+        "std": 0.05711208107428152
+      },
+      "chroma_clarity": {
+        "mean": 0.1465440873470782,
+        "std": 0.12280815870203446
+      },
+      "quiet_fraction": {
+        "mean": 0.09558823529411763,
+        "std": 0.09739909022197507
+      },
+      "harmonic_ratio": {
+        "mean": 0.841436412192416,
+        "std": 0.14208168914212455
+      },
+      "flatness": {
+        "mean": 0.01903360102478473,
+        "std": 0.023961108975609234
+      }
+    },
+    "style10_etiketli": {
+      "pitch_change": {
+        "mean": 0.18270857632160187,
+        "std": 0.06917796178145738
+      },
+      "chroma_clarity": {
+        "mean": 0.14023731330847897,
+        "std": 0.07006231695429309
+      },
+      "quiet_fraction": {
+        "mean": 0.09032507739938081,
+        "std": 0.1717038000377219
+      },
+      "harmonic_ratio": {
+        "mean": 0.7066919552072463,
+        "std": 0.22481633304492474
+      },
+      "flatness": {
+        "mean": 0.03411828043172136,
+        "std": 0.04499881170586679
+      }
+    },
+    "style10_etiketsiz": {
+      "pitch_change": {
+        "mean": 0.19702587127685547,
+        "std": 0.05929160224524736
+      },
+      "chroma_clarity": {
+        "mean": 0.1968956074400483,
+        "std": 0.0890665017014612
+      },
+      "quiet_fraction": {
+        "mean": 0.032043343653250775,
+        "std": 0.046893493636786514
+      },
+      "harmonic_ratio": {
+        "mean": 0.8578659387004184,
+        "std": 0.14327609245166958
+      },
+      "flatness": {
+        "mean": 0.004898925405996124,
+        "std": 0.005866966336507223
+      }
+    }
+  }
+}

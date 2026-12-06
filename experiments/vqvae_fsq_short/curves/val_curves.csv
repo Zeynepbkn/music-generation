@@ -1,0 +1,5 @@
+run,step,val_loss,val_l1_db,perplexity,code_usage_pct
+vqvae_fsq_short,2000,0.4070,5.65,578,93
+vqvae_fsq_short,4000,0.3880,5.43,653,96
+vqvae_fsq_short,6000,0.3709,5.25,723,99
+vqvae_fsq_short,8000,0.3660,5.20,735,98

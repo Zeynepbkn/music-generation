@@ -1,0 +1,202 @@
+{
+  "tani01_W": {
+    "condition": "tani_ep20",
+    "clip": "classical_01",
+    "style": "classical"
+  },
+  "tani01_X": {
+    "condition": "tani_yarim",
+    "clip": "classical_01",
+    "style": "classical"
+  },
+  "tani01_Y": {
+    "condition": "ace_sifir",
+    "clip": "classical_01",
+    "style": "classical"
+  },
+  "tani01_Z": {
+    "condition": "ace_lora",
+    "clip": "classical_01",
+    "style": "classical"
+  },
+  "tani02_W": {
+    "condition": "ace_lora",
+    "clip": "lofi_01",
+    "style": "lofi"
+  },
+  "tani02_X": {
+    "condition": "tani_yarim",
+    "clip": "lofi_01",
+    "style": "lofi"
+  },
+  "tani02_Y": {
+    "condition": "ace_sifir",
+    "clip": "lofi_01",
+    "style": "lofi"
+  },
+  "tani02_Z": {
+    "condition": "tani_ep20",
+    "clip": "lofi_01",
+    "style": "lofi"
+  },
+  "tani03_W": {
+    "condition": "tani_yarim",
+    "clip": "ambient_01",
+    "style": "ambient"
+  },
+  "tani03_X": {
+    "condition": "ace_lora",
+    "clip": "ambient_01",
+    "style": "ambient"
+  },
+  "tani03_Y": {
+    "condition": "tani_ep20",
+    "clip": "ambient_01",
+    "style": "ambient"
+  },
+  "tani03_Z": {
+    "condition": "ace_sifir",
+    "clip": "ambient_01",
+    "style": "ambient"
+  },
+  "tani04_W": {
+    "condition": "ace_lora",
+    "clip": "chillout_01",
+    "style": "chillout"
+  },
+  "tani04_X": {
+    "condition": "ace_sifir",
+    "clip": "chillout_01",
+    "style": "chillout"
+  },
+  "tani04_Y": {
+    "condition": "tani_ep20",
+    "clip": "chillout_01",
+    "style": "chillout"
+  },
+  "tani04_Z": {
+    "condition": "tani_yarim",
+    "clip": "chillout_01",
+    "style": "chillout"
+  },
+  "tani05_W": {
+    "condition": "ace_lora",
+    "clip": "jazz_01",
+    "style": "jazz"
+  },
+  "tani05_X": {
+    "condition": "tani_yarim",
+    "clip": "jazz_01",
+    "style": "jazz"
+  },
+  "tani05_Y": {
+    "condition": "tani_ep20",
+    "clip": "jazz_01",
+    "style": "jazz"
+  },
+  "tani05_Z": {
+    "condition": "ace_sifir",
+    "clip": "jazz_01",
+    "style": "jazz"
+  },
+  "tani06_W": {
+    "condition": "ace_lora",
+    "clip": "electronic_01",
+    "style": "electronic"
+  },
+  "tani06_X": {
+    "condition": "tani_ep20",
+    "clip": "electronic_01",
+    "style": "electronic"
+  },
+  "tani06_Y": {
+    "condition": "tani_yarim",
+    "clip": "electronic_01",
+    "style": "electronic"
+  },
+  "tani06_Z": {
+    "condition": "ace_sifir",
+    "clip": "electronic_01",
+    "style": "electronic"
+  },
+  "tani07_W": {
+    "condition": "tani_yarim",
+    "clip": "easylistening_01",
+    "style": "easylistening"
+  },
+  "tani07_X": {
+    "condition": "ace_sifir",
+    "clip": "easylistening_01",
+    "style": "easylistening"
+  },
+  "tani07_Y": {
+    "condition": "tani_ep20",
+    "clip": "easylistening_01",
+    "style": "easylistening"
+  },
+  "tani07_Z": {
+    "condition": "ace_lora",
+    "clip": "easylistening_01",
+    "style": "easylistening"
+  },
+  "tani08_W": {
+    "condition": "ace_sifir",
+    "clip": "soundtrack_01",
+    "style": "soundtrack"
+  },
+  "tani08_X": {
+    "condition": "tani_ep20",
+    "clip": "soundtrack_01",
+    "style": "soundtrack"
+  },
+  "tani08_Y": {
+    "condition": "ace_lora",
+    "clip": "soundtrack_01",
+    "style": "soundtrack"
+  },
+  "tani08_Z": {
+    "condition": "tani_yarim",
+    "clip": "soundtrack_01",
+    "style": "soundtrack"
+  },
+  "tani09_W": {
+    "condition": "tani_yarim",
+    "clip": "other_01",
+    "style": "other"
+  },
+  "tani09_X": {
+    "condition": "ace_sifir",
+    "clip": "other_01",
+    "style": "other"
+  },
+  "tani09_Y": {
+    "condition": "tani_ep20",
+    "clip": "other_01",
+    "style": "other"
+  },
+  "tani09_Z": {
+    "condition": "ace_lora",
+    "clip": "other_01",
+    "style": "other"
+  },
+  "tani10_W": {
+    "condition": "tani_yarim",
+    "clip": "newage_01",
+    "style": "newage"
+  },
+  "tani10_X": {
+    "condition": "ace_sifir",
+    "clip": "newage_01",
+    "style": "newage"
+  },
+  "tani10_Y": {
+    "condition": "ace_lora",
+    "clip": "newage_01",
+    "style": "newage"
+  },
+  "tani10_Z": {
+    "condition": "tani_ep20",
+    "clip": "newage_01",
+    "style": "newage"
+  }
+}

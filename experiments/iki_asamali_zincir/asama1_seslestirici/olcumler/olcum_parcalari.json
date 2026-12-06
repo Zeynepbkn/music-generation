@@ -1,0 +1,695 @@
+[
+  {
+    "name": "ambient_0",
+    "style": "ambient",
+    "seed": 3000,
+    "track_id": "track_1081686",
+    "path": "data/raw/jamendo/mixed/1081686.low.flac"
+  },
+  {
+    "name": "ambient_1",
+    "style": "ambient",
+    "seed": 3001,
+    "track_id": "track_1093433",
+    "path": "data/raw/jamendo/ambient/1093433.low.flac"
+  },
+  {
+    "name": "ambient_2",
+    "style": "ambient",
+    "seed": 3002,
+    "track_id": "track_1212593",
+    "path": "data/raw/jamendo/ambient/1212593.low.flac"
+  },
+  {
+    "name": "ambient_3",
+    "style": "ambient",
+    "seed": 3003,
+    "track_id": "track_0087487",
+    "path": "data/raw/jamendo/ambient/87487.low.flac"
+  },
+  {
+    "name": "ambient_4",
+    "style": "ambient",
+    "seed": 3004,
+    "track_id": "track_1081682",
+    "path": "data/raw/jamendo/mixed/1081682.low.flac"
+  },
+  {
+    "name": "ambient_5",
+    "style": "ambient",
+    "seed": 3005,
+    "track_id": "track_0728923",
+    "path": "data/raw/jamendo/ambient/728923.low.flac"
+  },
+  {
+    "name": "ambient_6",
+    "style": "ambient",
+    "seed": 3006,
+    "track_id": "track_0995911",
+    "path": "data/raw/jamendo/ambient/995911.low.flac"
+  },
+  {
+    "name": "ambient_7",
+    "style": "ambient",
+    "seed": 3007,
+    "track_id": "track_1212596",
+    "path": "data/raw/jamendo/ambient/1212596.low.flac"
+  },
+  {
+    "name": "ambient_8",
+    "style": "ambient",
+    "seed": 3008,
+    "track_id": "track_0116622",
+    "path": "data/raw/jamendo/ambient/116622.low.flac"
+  },
+  {
+    "name": "ambient_9",
+    "style": "ambient",
+    "seed": 3009,
+    "track_id": "track_1212588",
+    "path": "data/raw/jamendo/ambient/1212588.low.flac"
+  },
+  {
+    "name": "chillout_0",
+    "style": "chillout",
+    "seed": 3000,
+    "track_id": "track_0728915",
+    "path": "data/raw/jamendo/chillout/728915.low.flac"
+  },
+  {
+    "name": "chillout_1",
+    "style": "chillout",
+    "seed": 3001,
+    "track_id": "track_1320944",
+    "path": "data/raw/jamendo/chillout/1320944.low.flac"
+  },
+  {
+    "name": "chillout_2",
+    "style": "chillout",
+    "seed": 3002,
+    "track_id": "track_1029546",
+    "path": "data/raw/jamendo/chillout/1029546.low.flac"
+  },
+  {
+    "name": "chillout_3",
+    "style": "chillout",
+    "seed": 3003,
+    "track_id": "track_1317787",
+    "path": "data/raw/jamendo/chillout/1317787.low.flac"
+  },
+  {
+    "name": "chillout_4",
+    "style": "chillout",
+    "seed": 3004,
+    "track_id": "track_0156008",
+    "path": "data/raw/jamendo/chillout/156008.low.flac"
+  },
+  {
+    "name": "chillout_5",
+    "style": "chillout",
+    "seed": 3005,
+    "track_id": "track_1321241",
+    "path": "data/raw/jamendo/chillout/1321241.low.flac"
+  },
+  {
+    "name": "chillout_6",
+    "style": "chillout",
+    "seed": 3006,
+    "track_id": "track_1320954",
+    "path": "data/raw/jamendo/chillout/1320954.low.flac"
+  },
+  {
+    "name": "chillout_7",
+    "style": "chillout",
+    "seed": 3007,
+    "track_id": "track_1326630",
+    "path": "data/raw/jamendo/chillout/1326630.low.flac"
+  },
+  {
+    "name": "chillout_8",
+    "style": "chillout",
+    "seed": 3008,
+    "track_id": "track_1227367",
+    "path": "data/raw/jamendo/chillout/1227367.low.flac"
+  },
+  {
+    "name": "chillout_9",
+    "style": "chillout",
+    "seed": 3009,
+    "track_id": "track_1303064",
+    "path": "data/raw/jamendo/chillout/1303064.low.flac"
+  },
+  {
+    "name": "classical_0",
+    "style": "classical",
+    "seed": 3000,
+    "track_id": "track_1330503",
+    "path": "data/raw/jamendo/mixed/1330503.low.flac"
+  },
+  {
+    "name": "classical_1",
+    "style": "classical",
+    "seed": 3001,
+    "track_id": "track_0338961",
+    "path": "data/raw/jamendo/classical/338961.low.flac"
+  },
+  {
+    "name": "classical_2",
+    "style": "classical",
+    "seed": 3002,
+    "track_id": "track_0830893",
+    "path": "data/raw/jamendo/classical/830893.low.flac"
+  },
+  {
+    "name": "classical_3",
+    "style": "classical",
+    "seed": 3003,
+    "track_id": "track_1162943",
+    "path": "data/raw/jamendo/classical/1162943.low.flac"
+  },
+  {
+    "name": "classical_4",
+    "style": "classical",
+    "seed": 3004,
+    "track_id": "track_0352748",
+    "path": "data/raw/jamendo/classical/352748.low.flac"
+  },
+  {
+    "name": "classical_5",
+    "style": "classical",
+    "seed": 3005,
+    "track_id": "track_0290898",
+    "path": "data/raw/jamendo/classical/290898.low.flac"
+  },
+  {
+    "name": "classical_6",
+    "style": "classical",
+    "seed": 3006,
+    "track_id": "track_1374308",
+    "path": "data/raw/jamendo/classical/1374308.low.flac"
+  },
+  {
+    "name": "classical_7",
+    "style": "classical",
+    "seed": 3007,
+    "track_id": "track_1095601",
+    "path": "data/raw/jamendo/classical/1095601.low.flac"
+  },
+  {
+    "name": "classical_8",
+    "style": "classical",
+    "seed": 3008,
+    "track_id": "track_0183448",
+    "path": "data/raw/jamendo/classical/183448.low.flac"
+  },
+  {
+    "name": "classical_9",
+    "style": "classical",
+    "seed": 3009,
+    "track_id": "track_0850182",
+    "path": "data/raw/jamendo/mixed/850182.low.flac"
+  },
+  {
+    "name": "easylistening_0",
+    "style": "easylistening",
+    "seed": 3000,
+    "track_id": "track_1079635",
+    "path": "data/raw/jamendo/easylistening/1079635.low.flac"
+  },
+  {
+    "name": "easylistening_1",
+    "style": "easylistening",
+    "seed": 3001,
+    "track_id": "track_1046759",
+    "path": "data/raw/jamendo/easylistening/1046759.low.flac"
+  },
+  {
+    "name": "easylistening_2",
+    "style": "easylistening",
+    "seed": 3002,
+    "track_id": "track_0320073",
+    "path": "data/raw/jamendo/easylistening/320073.low.flac"
+  },
+  {
+    "name": "easylistening_3",
+    "style": "easylistening",
+    "seed": 3003,
+    "track_id": "track_0165309",
+    "path": "data/raw/jamendo/easylistening/165309.low.flac"
+  },
+  {
+    "name": "easylistening_4",
+    "style": "easylistening",
+    "seed": 3004,
+    "track_id": "track_0400858",
+    "path": "data/raw/jamendo/easylistening/400858.low.flac"
+  },
+  {
+    "name": "easylistening_5",
+    "style": "easylistening",
+    "seed": 3005,
+    "track_id": "track_0400873",
+    "path": "data/raw/jamendo/easylistening/400873.low.flac"
+  },
+  {
+    "name": "easylistening_6",
+    "style": "easylistening",
+    "seed": 3006,
+    "track_id": "track_0450044",
+    "path": "data/raw/jamendo/easylistening/450044.low.flac"
+  },
+  {
+    "name": "easylistening_7",
+    "style": "easylistening",
+    "seed": 3007,
+    "track_id": "track_0087478",
+    "path": "data/raw/jamendo/easylistening/87478.low.flac"
+  },
+  {
+    "name": "easylistening_8",
+    "style": "easylistening",
+    "seed": 3008,
+    "track_id": "track_1098632",
+    "path": "data/raw/jamendo/easylistening/1098632.low.flac"
+  },
+  {
+    "name": "easylistening_9",
+    "style": "easylistening",
+    "seed": 3009,
+    "track_id": "track_0004559",
+    "path": "data/raw/jamendo/easylistening/4559.low.flac"
+  },
+  {
+    "name": "electronic_0",
+    "style": "electronic",
+    "seed": 3000,
+    "track_id": "track_0029865",
+    "path": "data/raw/jamendo/electronic/29865.low.flac"
+  },
+  {
+    "name": "electronic_1",
+    "style": "electronic",
+    "seed": 3001,
+    "track_id": "track_0029872",
+    "path": "data/raw/jamendo/electronic/29872.low.flac"
+  },
+  {
+    "name": "electronic_2",
+    "style": "electronic",
+    "seed": 3002,
+    "track_id": "track_0029864",
+    "path": "data/raw/jamendo/electronic/29864.low.flac"
+  },
+  {
+    "name": "electronic_3",
+    "style": "electronic",
+    "seed": 3003,
+    "track_id": "track_0728928",
+    "path": "data/raw/jamendo/electronic/728928.low.flac"
+  },
+  {
+    "name": "electronic_4",
+    "style": "electronic",
+    "seed": 3004,
+    "track_id": "track_1211802",
+    "path": "data/raw/jamendo/electronic/1211802.low.flac"
+  },
+  {
+    "name": "electronic_5",
+    "style": "electronic",
+    "seed": 3005,
+    "track_id": "track_0029870",
+    "path": "data/raw/jamendo/electronic/29870.low.flac"
+  },
+  {
+    "name": "electronic_6",
+    "style": "electronic",
+    "seed": 3006,
+    "track_id": "track_0029867",
+    "path": "data/raw/jamendo/electronic/29867.low.flac"
+  },
+  {
+    "name": "electronic_7",
+    "style": "electronic",
+    "seed": 3007,
+    "track_id": "track_0029873",
+    "path": "data/raw/jamendo/electronic/29873.low.flac"
+  },
+  {
+    "name": "electronic_8",
+    "style": "electronic",
+    "seed": 3008,
+    "track_id": "track_0029866",
+    "path": "data/raw/jamendo/electronic/29866.low.flac"
+  },
+  {
+    "name": "electronic_9",
+    "style": "electronic",
+    "seed": 3009,
+    "track_id": "track_0029862",
+    "path": "data/raw/jamendo/electronic/29862.low.flac"
+  },
+  {
+    "name": "jazz_0",
+    "style": "jazz",
+    "seed": 3000,
+    "track_id": "track_1044815",
+    "path": "data/raw/jamendo/mixed/1044815.low.flac"
+  },
+  {
+    "name": "jazz_1",
+    "style": "jazz",
+    "seed": 3001,
+    "track_id": "track_1083519",
+    "path": "data/raw/jamendo/mixed/1083519.low.flac"
+  },
+  {
+    "name": "jazz_2",
+    "style": "jazz",
+    "seed": 3002,
+    "track_id": "track_0661757",
+    "path": "data/raw/jamendo/mixed/661757.low.flac"
+  },
+  {
+    "name": "jazz_3",
+    "style": "jazz",
+    "seed": 3003,
+    "track_id": "track_1206775",
+    "path": "data/raw/jamendo/jazz/1206775.low.flac"
+  },
+  {
+    "name": "jazz_4",
+    "style": "jazz",
+    "seed": 3004,
+    "track_id": "track_0076023",
+    "path": "data/raw/jamendo/mixed/76023.low.flac"
+  },
+  {
+    "name": "jazz_5",
+    "style": "jazz",
+    "seed": 3005,
+    "track_id": "track_0118777",
+    "path": "data/raw/jamendo/mixed/118777.low.flac"
+  },
+  {
+    "name": "jazz_6",
+    "style": "jazz",
+    "seed": 3006,
+    "track_id": "track_0179680",
+    "path": "data/raw/jamendo/mixed/179680.low.flac"
+  },
+  {
+    "name": "jazz_7",
+    "style": "jazz",
+    "seed": 3007,
+    "track_id": "track_1027608",
+    "path": "data/raw/jamendo/mixed/1027608.low.flac"
+  },
+  {
+    "name": "jazz_8",
+    "style": "jazz",
+    "seed": 3008,
+    "track_id": "track_1317788",
+    "path": "data/raw/jamendo/mixed/1317788.low.flac"
+  },
+  {
+    "name": "jazz_9",
+    "style": "jazz",
+    "seed": 3009,
+    "track_id": "track_1083511",
+    "path": "data/raw/jamendo/mixed/1083511.low.flac"
+  },
+  {
+    "name": "lofi_0",
+    "style": "lofi",
+    "seed": 3000,
+    "track_id": "lofi_5083b7830e",
+    "path": "data/raw/lofi/Databend - Beautiful Rain (Lo Fi Hip Hop Trip Hop).mp3.mp3"
+  },
+  {
+    "name": "lofi_1",
+    "style": "lofi",
+    "seed": 3001,
+    "track_id": "lofi_8268a486b5",
+    "path": "data/raw/lofi/Aldous Ichnite - Somehow This Elevator Only Goes Down.mp3"
+  },
+  {
+    "name": "lofi_2",
+    "style": "lofi",
+    "seed": 3002,
+    "track_id": "lofi_8ba2a2ca5f",
+    "path": "data/raw/lofi/In De Nadfin - tengo.mp3"
+  },
+  {
+    "name": "lofi_3",
+    "style": "lofi",
+    "seed": 3003,
+    "track_id": "lofi_e8da22749d",
+    "path": "data/raw/lofi/Adam Henry Garcia - S.L.M.O..mp3"
+  },
+  {
+    "name": "lofi_4",
+    "style": "lofi",
+    "seed": 3004,
+    "track_id": "lofi_a2cf96da00",
+    "path": "data/raw/lofi/AurosonMusic - Lo-Fi - Midnight.mp3"
+  },
+  {
+    "name": "lofi_5",
+    "style": "lofi",
+    "seed": 3005,
+    "track_id": "lofi_d137111a7e",
+    "path": "data/raw/lofi/legacyAlli - Lo-Fi Classical Hues.mp3"
+  },
+  {
+    "name": "lofi_6",
+    "style": "lofi",
+    "seed": 3006,
+    "track_id": "lofi_7f95fa72be",
+    "path": "data/raw/lofi/Databend - Lo Fi Hip Hop Downtempo Electronic - No Vocal Samples.mp3.mp3"
+  },
+  {
+    "name": "lofi_7",
+    "style": "lofi",
+    "seed": 3007,
+    "track_id": "lofi_7b9e19650d",
+    "path": "data/raw/lofi/AudioCoffee - Corporate Success.mp3"
+  },
+  {
+    "name": "lofi_8",
+    "style": "lofi",
+    "seed": 3008,
+    "track_id": "lofi_3031a8e349",
+    "path": "data/raw/lofi/Music for Creators - Lo-fi Relax.mp3"
+  },
+  {
+    "name": "lofi_9",
+    "style": "lofi",
+    "seed": 3009,
+    "track_id": "lofi_34e1d909f0",
+    "path": "data/raw/lofi/Databend - Lo Fi Hip Hop Trip Hop Ambient.mp3.mp3"
+  },
+  {
+    "name": "newage_0",
+    "style": "newage",
+    "seed": 3000,
+    "track_id": "track_1089300",
+    "path": "data/raw/jamendo/newage/1089300.low.flac"
+  },
+  {
+    "name": "newage_1",
+    "style": "newage",
+    "seed": 3001,
+    "track_id": "track_1089299",
+    "path": "data/raw/jamendo/newage/1089299.low.flac"
+  },
+  {
+    "name": "newage_2",
+    "style": "newage",
+    "seed": 3002,
+    "track_id": "track_0725228",
+    "path": "data/raw/jamendo/newage/725228.low.flac"
+  },
+  {
+    "name": "newage_3",
+    "style": "newage",
+    "seed": 3003,
+    "track_id": "track_1099222",
+    "path": "data/raw/jamendo/newage/1099222.low.flac"
+  },
+  {
+    "name": "newage_4",
+    "style": "newage",
+    "seed": 3004,
+    "track_id": "track_1089303",
+    "path": "data/raw/jamendo/newage/1089303.low.flac"
+  },
+  {
+    "name": "newage_5",
+    "style": "newage",
+    "seed": 3005,
+    "track_id": "track_1089301",
+    "path": "data/raw/jamendo/newage/1089301.low.flac"
+  },
+  {
+    "name": "newage_6",
+    "style": "newage",
+    "seed": 3006,
+    "track_id": "track_1048090",
+    "path": "data/raw/jamendo/newage/1048090.low.flac"
+  },
+  {
+    "name": "newage_7",
+    "style": "newage",
+    "seed": 3007,
+    "track_id": "track_1089302",
+    "path": "data/raw/jamendo/newage/1089302.low.flac"
+  },
+  {
+    "name": "newage_8",
+    "style": "newage",
+    "seed": 3008,
+    "track_id": "track_0021494",
+    "path": "data/raw/jamendo/newage/21494.low.flac"
+  },
+  {
+    "name": "other_0",
+    "style": "other",
+    "seed": 3000,
+    "track_id": "track_0347566",
+    "path": "data/raw/jamendo/mixed/347566.low.flac"
+  },
+  {
+    "name": "other_1",
+    "style": "other",
+    "seed": 3001,
+    "track_id": "track_1340341",
+    "path": "data/raw/jamendo/mixed/1340341.low.flac"
+  },
+  {
+    "name": "other_2",
+    "style": "other",
+    "seed": 3002,
+    "track_id": "track_0604701",
+    "path": "data/raw/jamendo/mixed/604701.low.flac"
+  },
+  {
+    "name": "other_3",
+    "style": "other",
+    "seed": 3003,
+    "track_id": "track_0347819",
+    "path": "data/raw/jamendo/mixed/347819.low.flac"
+  },
+  {
+    "name": "other_4",
+    "style": "other",
+    "seed": 3004,
+    "track_id": "track_0347557",
+    "path": "data/raw/jamendo/mixed/347557.low.flac"
+  },
+  {
+    "name": "other_5",
+    "style": "other",
+    "seed": 3005,
+    "track_id": "track_0604699",
+    "path": "data/raw/jamendo/mixed/604699.low.flac"
+  },
+  {
+    "name": "other_6",
+    "style": "other",
+    "seed": 3006,
+    "track_id": "track_1370658",
+    "path": "data/raw/jamendo/mixed/1370658.low.flac"
+  },
+  {
+    "name": "other_7",
+    "style": "other",
+    "seed": 3007,
+    "track_id": "track_0604694",
+    "path": "data/raw/jamendo/mixed/604694.low.flac"
+  },
+  {
+    "name": "other_8",
+    "style": "other",
+    "seed": 3008,
+    "track_id": "track_0347653",
+    "path": "data/raw/jamendo/mixed/347653.low.flac"
+  },
+  {
+    "name": "other_9",
+    "style": "other",
+    "seed": 3009,
+    "track_id": "track_0604700",
+    "path": "data/raw/jamendo/mixed/604700.low.flac"
+  },
+  {
+    "name": "soundtrack_0",
+    "style": "soundtrack",
+    "seed": 3000,
+    "track_id": "track_1044819",
+    "path": "data/raw/jamendo/soundtrack/1044819.low.flac"
+  },
+  {
+    "name": "soundtrack_1",
+    "style": "soundtrack",
+    "seed": 3001,
+    "track_id": "track_1044812",
+    "path": "data/raw/jamendo/soundtrack/1044812.low.flac"
+  },
+  {
+    "name": "soundtrack_2",
+    "style": "soundtrack",
+    "seed": 3002,
+    "track_id": "track_1044813",
+    "path": "data/raw/jamendo/soundtrack/1044813.low.flac"
+  },
+  {
+    "name": "soundtrack_3",
+    "style": "soundtrack",
+    "seed": 3003,
+    "track_id": "track_0585838",
+    "path": "data/raw/jamendo/soundtrack/585838.low.flac"
+  },
+  {
+    "name": "soundtrack_4",
+    "style": "soundtrack",
+    "seed": 3004,
+    "track_id": "track_0025381",
+    "path": "data/raw/jamendo/soundtrack/25381.low.flac"
+  },
+  {
+    "name": "soundtrack_5",
+    "style": "soundtrack",
+    "seed": 3005,
+    "track_id": "track_1044817",
+    "path": "data/raw/jamendo/soundtrack/1044817.low.flac"
+  },
+  {
+    "name": "soundtrack_6",
+    "style": "soundtrack",
+    "seed": 3006,
+    "track_id": "track_1044818",
+    "path": "data/raw/jamendo/soundtrack/1044818.low.flac"
+  },
+  {
+    "name": "soundtrack_7",
+    "style": "soundtrack",
+    "seed": 3007,
+    "track_id": "track_1044822",
+    "path": "data/raw/jamendo/soundtrack/1044822.low.flac"
+  },
+  {
+    "name": "soundtrack_8",
+    "style": "soundtrack",
+    "seed": 3008,
+    "track_id": "track_1203194",
+    "path": "data/raw/jamendo/soundtrack/1203194.low.flac"
+  },
+  {
+    "name": "soundtrack_9",
+    "style": "soundtrack",
+    "seed": 3009,
+    "track_id": "track_0481709",
+    "path": "data/raw/jamendo/soundtrack/481709.low.flac"
+  }
+]

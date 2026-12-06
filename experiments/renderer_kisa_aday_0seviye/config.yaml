@@ -1,0 +1,46 @@
+# A0: seviye bırakma + kroma VQ-VAE, renderer yalnız 0. seviyeyi görüyor.
+# Karar kuralı: experiments/sifirdan_adim1b_kisa_renderer_denemeleri/on_kayit_karar_kurali.md
+seed: 0
+run_name: renderer_kisa_aday_0seviye
+out_dir: experiments
+vqvae_checkpoint: experiments/vqvae_kisa_seviye_birakma_kroma/checkpoints/best.pt
+data:
+  manifest: data/manifests/tracks.csv
+  mel_dir: data/cache/mel
+  token_dir: data/cache/tokens/vqvae_kisa_seviye_birakma_kroma
+  stats_path: data/cache/mel_stats.npz
+  segment_frames: 432
+  token_stride: 4
+  batch_size: 16
+  workers: 4
+  style_balance_power: 0.5
+  artist_balance_power: 0.5
+  levels: 1
+model:
+  n_mels: 128
+  token_stride: 4
+  channels:
+  - 32
+  - 64
+  - 128
+  - 256
+  res_blocks: 2
+  attention_heads: 8
+  cond_channels: 16
+  cond_hidden: 256
+  cond_res_blocks: 2
+train:
+  lr: 0.0002
+  warmup_steps: 1000
+  max_steps: 10000
+  grad_clip: 1.0
+  ema_decay: 0.999
+  log_every: 50
+  val_every: 5000
+  patience: 99
+  sample_steps: 12
+  sample_segments: 32
+  griffin_lim_iters: 32
+  sample_count: 2
+preregistration:
+- experiments/sifirdan_adim1b_kisa_renderer_denemeleri/on_kayit_karar_kurali.md

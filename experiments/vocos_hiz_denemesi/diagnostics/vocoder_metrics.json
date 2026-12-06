@@ -1,0 +1,89 @@
+{
+  "checkpoint": "experiments/vocos_hiz_denemesi/checkpoints/best.pt",
+  "step": 600,
+  "clips": 897,
+  "gl_iter": 64,
+  "mel_l1_db": {
+    "vocos": 5.486891021430825,
+    "griffinlim": 1.3447669639502349,
+    "vocos_better_share": 0.0,
+    "wilcoxon_p": 2.0895764030356794e-148
+  },
+  "stft": {
+    "vocos": 1.2710849864914355,
+    "griffinlim": 0.7372853886633725,
+    "vocos_better_share": 0.0,
+    "wilcoxon_p": 2.0895764030356794e-148
+  },
+  "brightness": {
+    "centroid_hz": {
+      "reference": 1647.1502832497663,
+      "vocos": 2080.8270548635855,
+      "griffinlim": 1704.2214657225056,
+      "vocos_vs_reference_pct": 54.53177479849606,
+      "griffinlim_vs_reference_pct": 3.7948125689334673,
+      "vocos_closer_share": 0.11594202898550725,
+      "closeness_wilcoxon_p": 1.2278214362613073e-126
+    },
+    "rolloff_hz": {
+      "reference": 3538.5998621859653,
+      "vocos": 5104.50718589679,
+      "griffinlim": 3656.8831385513,
+      "vocos_vs_reference_pct": 112.2153994957115,
+      "griffinlim_vs_reference_pct": 4.25159303123768,
+      "vocos_closer_share": 0.12040133779264214,
+      "closeness_wilcoxon_p": 5.709669684520416e-128
+    },
+    "zcr": {
+      "reference": 0.06454140957416525,
+      "vocos": 0.18539738020334023,
+      "griffinlim": 0.06583043024681283,
+      "vocos_vs_reference_pct": 344.3711613456857,
+      "griffinlim_vs_reference_pct": 2.238171631049401,
+      "vocos_closer_share": 0.033444816053511704,
+      "closeness_wilcoxon_p": 4.069758887873061e-146
+    }
+  },
+  "by_style_mel_l1_db": {
+    "ambient": {
+      "vocos": 5.346393899714693,
+      "griffinlim": 1.232418492753455
+    },
+    "chillout": {
+      "vocos": 5.204520562115838,
+      "griffinlim": 1.1685911323509963
+    },
+    "classical": {
+      "vocos": 6.636639487358831,
+      "griffinlim": 1.9199955796682706
+    },
+    "easylistening": {
+      "vocos": 5.811240800703414,
+      "griffinlim": 1.501225846584397
+    },
+    "electronic": {
+      "vocos": 4.949918230374654,
+      "griffinlim": 1.089258786290884
+    },
+    "jazz": {
+      "vocos": 5.2968560375718985,
+      "griffinlim": 1.2607324961413684
+    },
+    "lofi": {
+      "vocos": 5.604003092821906,
+      "griffinlim": 1.171520306783564
+    },
+    "newage": {
+      "vocos": 5.177990725546172,
+      "griffinlim": 1.5271180976520886
+    },
+    "other": {
+      "vocos": 4.994624932607015,
+      "griffinlim": 1.1665495066415696
+    },
+    "soundtrack": {
+      "vocos": 5.574181680326109,
+      "griffinlim": 1.4754514440342232
+    }
+  }
+}

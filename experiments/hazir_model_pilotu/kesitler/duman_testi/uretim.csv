@@ -1,0 +1,2 @@
+clip,track_id,style,caption,seed,steps,shift,guidance_scale,seconds_generated,rate,wall_s,peak_vram_gb,lora,lora_scale
+ambient_01,track_0786775,ambient,"ambient, instrumental, electronic, soundtrack, piano, dream, emotional, inspiring",1000,8,3.0,7.0,30.0,48000,20.71,6.39,,

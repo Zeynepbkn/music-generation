@@ -1,0 +1,75 @@
+audio:
+  sample_rate: 22050
+  target_lufs: -20
+  max_peak: 0.99
+  silence_top_db: 60
+  min_duration_s: 10
+  n_fft: 1024
+  hop_length: 256
+  win_length: 1024
+  n_mels: 128
+  fmin: 0
+  fmax: 11025
+  db_floor: -100
+  mel_dir: data/cache/mel
+  report: data/manifests/preprocess_report.csv
+  workers: 7
+
+split:
+  seed: 0
+  trials: 400
+  ratios: {train: 0.8, validation: 0.1, test: 0.1}
+  max_trim_ratio: 0.5
+  artist_groups: {"Dee Yan-Key": artist_428874}
+  hours_weight: 0.5
+  mix_weight: 1.0
+  pin_to_train: [Holizna, Liberty Beats]
+  diversity_weight: 0.3
+  local_search_steps: 60000
+  report: data/manifests/split_report.csv
+  stats_path: data/cache/mel_stats.npz
+
+griffin_lim:
+  seed: 0
+  clips: 10
+  clip_s: 10
+  n_iter: 64
+  out_dir: experiments/veri_kontrolleri/griffin_lim
+
+listening:
+  seed: 0
+  tracks_per_group: 10
+  clip_s: 30
+  peak_dbfs: -1
+  out_dir: experiments/veri_kontrolleri/temizlik_dinleme
+  calm_only_styles: [electronic, newage, soundtrack]
+  calm_only_mixes: [electronic_soundtrack, piano_electronic]
+  mix_excluded_genres: {jazz_hiphop: [rap]}
+
+lofi:
+  dir: data/raw/lofi
+  style: lofi
+  min_duration_s: 60
+  artist_aliases: {HoliznaPATREON: Holizna, HoliznaCC0: Holizna}
+  cc0_filename_prefix: HoliznaCC0
+  ai_tag_markers: [suno, udio v]
+
+jamendo:
+  repo: m-a-p/MTG
+  seed: 0
+  tracks_per_genre: 300
+  max_tracks_per_artist: 12
+  min_duration_s: 60
+  genres: [jazz, classical, ambient, chillout, easylistening, soundtrack]
+  extra_genres: [newage, electronic]
+  calm_moods: [calm, relaxing, meditative, soft, slow, dream, background, mellow]
+  excluded_moods: [energetic, epic, dark, action, powerful, heavy, fast, party, sport, horror, dramatic, drama, trailer, upbeat, adventure]
+  excluded_genres: [rock, metal, punkrock, hardrock, heavymetal, techno, trance, house, dance, dubstep, drumnbass, edm, club, industrial]
+  excluded_instruments: [voice]
+  mixes:
+    jazz_electronic: {limit: null, all_genres: [jazz], any_genres: [electronic, electronica, downtempo, triphop, chillout]}
+    jazz_hiphop: {limit: null, all_genres: [jazz], any_genres: [hiphop, triphop]}
+    jazz_calm: {limit: null, all_genres: [jazz], calm: true}
+    piano_electronic: {limit: 300, all_genres: [electronic], instruments: [piano]}
+    guitar_calm: {limit: 300, instruments: [guitar, acousticguitar, electricguitar], calm: true}
+    electronic_soundtrack: {limit: 300, all_genres: [electronic, soundtrack]}

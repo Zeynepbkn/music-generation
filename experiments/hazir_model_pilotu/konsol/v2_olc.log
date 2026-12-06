@@ -1,0 +1,28 @@
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+v2_olc: reference 438 windows from 219 validation tracks, sigma 0.2573, E1 threshold 0.9989
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+v2_olc: pilot/gercek PQ 7.792 KAD 8.658 E1 0/40
+v2_olc: pilot/sifirdan PQ 7.055 KAD 162.916 E1 4/40
+v2_olc: pilot/ace_sifir PQ 8.152 KAD 99.359 E1 1/40
+v2_olc: pilot/ace_lora PQ 7.737 KAD 59.522 E1 0/40
+v2_olc: tani/tani_yarim PQ 8.166 KAD 97.273 E1 0/10
+v2_olc: tani/tani_ep20 PQ 7.775 KAD 50.831 E1 0/10
+v2_olc: S1 (PQ agrees with the ears) True; S2 (KAD agrees) False; Spearman PQ vs kalite rho 0.423 p 0.0001 (n = 80, reported only)
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+v2_olc: aday/ace_sifir PQ 8.115 KAD 97.510 E1 0/40
+v2_olc: aday/ep025_g025 PQ 8.151 KAD 91.517 E1 2/40
+v2_olc: aday/ep025_g050 PQ 8.179 KAD 74.357 E1 0/40
+v2_olc: aday/ep025_g075 PQ 8.110 KAD 65.855 E1 0/40
+v2_olc: aday/ep025_g100 PQ 7.882 KAD 61.117 E1 0/40
+v2_olc: aday/ep050_g025 PQ 8.174 KAD 100.592 E1 0/40
+v2_olc: aday/ep050_g050 PQ 8.165 KAD 85.804 E1 0/40
+v2_olc: aday/ep050_g075 PQ 8.114 KAD 73.956 E1 0/40
+v2_olc: aday/ep050_g100 PQ 7.677 KAD 69.386 E1 0/40
+v2_olc: aday/ep100_g025 PQ 8.167 KAD 99.329 E1 1/40
+v2_olc: aday/ep100_g050 PQ 8.185 KAD 81.928 E1 0/40
+v2_olc: aday/ep100_g075 PQ 8.129 KAD 73.761 E1 0/40
+v2_olc: aday/ep100_g100 PQ 7.705 KAD 69.456 E1 0/40
+v2_olc: S2 failed: eligible candidates by PQ (descending); chosen ['ep100_g050', 'ep025_g050']

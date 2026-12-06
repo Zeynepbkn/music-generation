@@ -1,0 +1,32 @@
+# Measurement experiment, no training: does pitch_change (defined after the first listening test) follow the
+# "melody is audible" rating on clips it has never seen? Fresh validation tracks, four conditions, blind page.
+# Run:    python src/eval/pitch_change_validation.py --config experiments/nota_degisimi_dogrulama_transformer_style10/config.yaml
+# Review: python src/eval/review_harmonic_listening.py --config experiments/nota_degisimi_dogrulama_transformer_style10/config.yaml --ratings <csv> --listener <name>
+name: nota_degisimi_dogrulama_transformer_style10
+models:                        # condition prefix -> checkpoint; every model generates with its own tags
+  main: experiments/transformer_main/checkpoints/best.pt
+  style10: experiments/transformer_style10/checkpoints/best.pt
+unconditional: [style10]       # models that also generate without tags (CFG off), as in the diagnostics
+renderer_from: style10         # whose renderer_checkpoint renders every clip (both models use renderer_flow_main)
+sampling: {cfg_scale: 3.0, temperature: 1.0, top_k: 250}   # cfg3_temp1_topk250, as in both diagnostics
+tracks_per_style: 1            # fresh validation tracks per style
+exclude_diagnostics_per_style: 4   # skip the tracks transformer_diagnostics.py used as prompts (--per-style 4)
+gen_seconds: 30
+griffin_lim_iters: 64
+seed: 0                        # track choice, generation, rendering and page order
+
+# conditions in chain order, the generated ones, and the neighbouring pairs compared by ear
+conditions: [gercek_tokenler, main_etiketli, style10_etiketli, style10_etiketsiz]
+generated: [main_etiketli, style10_etiketli, style10_etiketsiz]
+steps:
+  - [gercek_tokenler, main_etiketli]
+  - [main_etiketli, style10_etiketli]
+  - [style10_etiketli, style10_etiketsiz]
+
+# measures: the same settings as harmonik_vurmali_olcum_transformer_main, not tuned
+hpss:
+  margin: 1.0
+  n_fft: 2048
+  hop_length: 512
+quiet_db: -30
+pitch_change_seconds: 0.5

@@ -1,0 +1,103 @@
+config:
+  seed: 0
+  run_name: transformer_style10_ton_kaydirma
+  preregistration:
+  - experiments/transformer_style10_ton_kaydirma/on_kayit_karar_kurali.md
+  out_dir: experiments
+  renderer_checkpoint: experiments/renderer_flow_main/checkpoints/best.pt
+  data:
+    manifest: data/manifests/tracks.csv
+    token_dir: data/cache/tokens/vqvae_rvq4_x4_main
+    batch_size: 16
+    workers: 4
+    style_balance_power: 0.5
+    artist_balance_power: 0.5
+    condition: style
+    min_tag_count: 5
+    max_tags: 32
+    edge_crop_prob: 0.1
+    tag_drop_prob: 0.0
+    null_condition_prob: 0.15
+  model:
+    levels: 4
+    codebook_size: 1024
+    window: 1024
+    dim: 512
+    layers: 12
+    heads: 8
+    ff_mult: 4
+    dropout: 0.1
+    max_seconds: 1200
+    fourier_features: 16
+  train:
+    lr: 0.0003
+    warmup_steps: 2000
+    max_steps: 100000
+    weight_decay: 0.1
+    grad_clip: 1.0
+    log_every: 50
+    val_every: 2000
+    patience: 8
+    sample_seconds: 10
+    sample_total_seconds: 180
+    cfg_scale: 3.0
+    temperature: 1.0
+    top_k: 250
+    griffin_lim_iters: 32
+    sample_prompts:
+      jazz:
+      - genre:jazz
+      ambient:
+      - genre:ambient
+      electronic:
+      - genre:electronic
+      classical:
+      - genre:classical
+  tag_vocab:
+  - genre:ambient
+  - genre:chillout
+  - genre:classical
+  - genre:easylistening
+  - genre:electronic
+  - genre:jazz
+  - genre:lofi
+  - genre:newage
+  - genre:other
+  - genre:soundtrack
+pilot:
+  baseline: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt
+  guide_dir: data/cache/chroma_wave_v1
+  seed: 19
+  adapter_width: 128
+  window: 64
+  steps: 2
+  batch_size: 2
+  lr: 0.001
+  warmup_steps: 100
+  val_every: 2
+baseline_sha256: 4ab02419c2ea311caf805013f2144f89de4ab5cb77d075b9f9f4b0976809baa4
+train_tracks: 4
+validation_tracks:
+- track_id: track_0021502
+  source: mtg-jamendo (m-a-p/MTG)
+  path: data/raw/jamendo/jazz/21502.low.flac
+  license: http://creativecommons.org/licenses/by-nc-sa/3.0/
+  style: jazz
+  mix: ''
+  tags: genre:blues|genre:jazz|mood:fun|mood:positive
+  artist: artist_003177
+  split: validation
+  duration: '105.9'
+  exclude_reason: ''
+- track_id: track_0183448
+  source: mtg-jamendo (m-a-p/MTG)
+  path: data/raw/jamendo/classical/183448.low.flac
+  license: http://creativecommons.org/licenses/by-nc-nd/3.0/
+  style: classical
+  mix: ''
+  tags: genre:classical|genre:contemporary
+  artist: artist_338006
+  split: validation
+  duration: '224.1'
+  exclude_reason: ''
+test_used: false

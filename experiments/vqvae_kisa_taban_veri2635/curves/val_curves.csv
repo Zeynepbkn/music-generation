@@ -1,0 +1,5 @@
+run,step,val_loss,val_l1_db,perplexity,code_usage_pct
+vqvae_kisa_taban_veri2635,2000,0.3206,4.67,970,100
+vqvae_kisa_taban_veri2635,4000,0.2732,4.13,1000,100
+vqvae_kisa_taban_veri2635,6000,0.2521,3.87,1005,100
+vqvae_kisa_taban_veri2635,8000,0.2472,3.82,1007,100

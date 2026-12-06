@@ -1,0 +1,76 @@
+tracks=40 frames=646 sampling cfg=3.0 T=1.0 top_k=250
+kaba_gercek generated
+uretilen generated
+ambient_01 {'gercek_pitch_change': 0.21, 'kaba_gercek_pitch_change': 0.164, 'uretilen_pitch_change': 0.152}
+ambient_02 {'gercek_pitch_change': 0.178, 'kaba_gercek_pitch_change': 0.206, 'uretilen_pitch_change': 0.121}
+ambient_03 {'gercek_pitch_change': 0.124, 'kaba_gercek_pitch_change': 0.151, 'uretilen_pitch_change': 0.138}
+ambient_04 {'gercek_pitch_change': 0.175, 'kaba_gercek_pitch_change': 0.185, 'uretilen_pitch_change': 0.213}
+chillout_01 {'gercek_pitch_change': 0.325, 'kaba_gercek_pitch_change': 0.298, 'uretilen_pitch_change': 0.207}
+chillout_02 {'gercek_pitch_change': 0.218, 'kaba_gercek_pitch_change': 0.228, 'uretilen_pitch_change': 0.161}
+chillout_03 {'gercek_pitch_change': 0.216, 'kaba_gercek_pitch_change': 0.216, 'uretilen_pitch_change': 0.129}
+chillout_04 {'gercek_pitch_change': 0.196, 'kaba_gercek_pitch_change': 0.208, 'uretilen_pitch_change': 0.15}
+classical_01 {'gercek_pitch_change': 0.249, 'kaba_gercek_pitch_change': 0.235, 'uretilen_pitch_change': 0.382}
+classical_02 {'gercek_pitch_change': 0.32, 'kaba_gercek_pitch_change': 0.312, 'uretilen_pitch_change': 0.344}
+classical_03 {'gercek_pitch_change': 0.341, 'kaba_gercek_pitch_change': 0.345, 'uretilen_pitch_change': 0.409}
+classical_04 {'gercek_pitch_change': 0.328, 'kaba_gercek_pitch_change': 0.261, 'uretilen_pitch_change': 0.336}
+easylistening_01 {'gercek_pitch_change': 0.111, 'kaba_gercek_pitch_change': 0.171, 'uretilen_pitch_change': 0.105}
+easylistening_02 {'gercek_pitch_change': 0.263, 'kaba_gercek_pitch_change': 0.267, 'uretilen_pitch_change': 0.269}
+easylistening_03 {'gercek_pitch_change': 0.225, 'kaba_gercek_pitch_change': 0.245, 'uretilen_pitch_change': 0.172}
+easylistening_04 {'gercek_pitch_change': 0.179, 'kaba_gercek_pitch_change': 0.158, 'uretilen_pitch_change': 0.109}
+electronic_01 {'gercek_pitch_change': 0.22, 'kaba_gercek_pitch_change': 0.18, 'uretilen_pitch_change': 0.243}
+electronic_02 {'gercek_pitch_change': 0.173, 'kaba_gercek_pitch_change': 0.195, 'uretilen_pitch_change': 0.182}
+electronic_03 {'gercek_pitch_change': 0.186, 'kaba_gercek_pitch_change': 0.182, 'uretilen_pitch_change': 0.156}
+electronic_04 {'gercek_pitch_change': 0.276, 'kaba_gercek_pitch_change': 0.231, 'uretilen_pitch_change': 0.182}
+jazz_01 {'gercek_pitch_change': 0.203, 'kaba_gercek_pitch_change': 0.251, 'uretilen_pitch_change': 0.284}
+jazz_02 {'gercek_pitch_change': 0.306, 'kaba_gercek_pitch_change': 0.233, 'uretilen_pitch_change': 0.123}
+jazz_03 {'gercek_pitch_change': 0.191, 'kaba_gercek_pitch_change': 0.209, 'uretilen_pitch_change': 0.287}
+jazz_04 {'gercek_pitch_change': 0.253, 'kaba_gercek_pitch_change': 0.264, 'uretilen_pitch_change': 0.305}
+lofi_01 {'gercek_pitch_change': 0.379, 'kaba_gercek_pitch_change': 0.36, 'uretilen_pitch_change': 0.263}
+lofi_02 {'gercek_pitch_change': 0.356, 'kaba_gercek_pitch_change': 0.335, 'uretilen_pitch_change': 0.215}
+lofi_03 {'gercek_pitch_change': 0.234, 'kaba_gercek_pitch_change': 0.217, 'uretilen_pitch_change': 0.136}
+lofi_04 {'gercek_pitch_change': 0.184, 'kaba_gercek_pitch_change': 0.189, 'uretilen_pitch_change': 0.314}
+newage_01 {'gercek_pitch_change': 0.272, 'kaba_gercek_pitch_change': 0.244, 'uretilen_pitch_change': 0.185}
+newage_02 {'gercek_pitch_change': 0.194, 'kaba_gercek_pitch_change': 0.211, 'uretilen_pitch_change': 0.236}
+newage_03 {'gercek_pitch_change': 0.188, 'kaba_gercek_pitch_change': 0.185, 'uretilen_pitch_change': 0.13}
+newage_04 {'gercek_pitch_change': 0.198, 'kaba_gercek_pitch_change': 0.187, 'uretilen_pitch_change': 0.334}
+other_01 {'gercek_pitch_change': 0.279, 'kaba_gercek_pitch_change': 0.247, 'uretilen_pitch_change': 0.236}
+other_02 {'gercek_pitch_change': 0.246, 'kaba_gercek_pitch_change': 0.211, 'uretilen_pitch_change': 0.245}
+other_03 {'gercek_pitch_change': 0.267, 'kaba_gercek_pitch_change': 0.285, 'uretilen_pitch_change': 0.192}
+other_04 {'gercek_pitch_change': 0.191, 'kaba_gercek_pitch_change': 0.23, 'uretilen_pitch_change': 0.188}
+soundtrack_01 {'gercek_pitch_change': 0.2, 'kaba_gercek_pitch_change': 0.165, 'uretilen_pitch_change': 0.264}
+soundtrack_02 {'gercek_pitch_change': 0.199, 'kaba_gercek_pitch_change': 0.18, 'uretilen_pitch_change': 0.273}
+soundtrack_03 {'gercek_pitch_change': 0.251, 'kaba_gercek_pitch_change': 0.234, 'uretilen_pitch_change': 0.183}
+soundtrack_04 {'gercek_pitch_change': 0.171, 'kaba_gercek_pitch_change': 0.164, 'uretilen_pitch_change': 0.239}
+{
+  "pitch_change": {
+    "mean": {
+      "gercek": 0.23185937479138374,
+      "kaba_gercek": 0.22595147006213664,
+      "uretilen": 0.2197683949023485
+    },
+    "p_kaba_vs_gercek": 0.23173732552095316,
+    "p_kaba_vs_uretilen": 0.5099141109240009,
+    "p_uretilen_vs_gercek": 0.3611039877814619
+  },
+  "chroma_clarity": {
+    "mean": {
+      "gercek": 0.1875310980808138,
+      "kaba_gercek": 0.16658054381811355,
+      "uretilen": 0.21007820067747662
+    },
+    "p_kaba_vs_gercek": 6.9107463787076995e-06,
+    "p_kaba_vs_uretilen": 0.03944668134499807,
+    "p_uretilen_vs_gercek": 0.30106151267864334
+  },
+  "quiet_fraction": {
+    "mean": {
+      "gercek": 0.00023219814241486335,
+      "kaba_gercek": 0.00021284829721362198,
+      "uretilen": 0.06348684210526316
+    },
+    "p_kaba_vs_gercek": 0.7054569861112734,
+    "p_kaba_vs_uretilen": 6.766424437962461e-07,
+    "p_uretilen_vs_gercek": 5.372005190565124e-07
+  }
+}
+listening groups=20 -> experiments/kaba_seviye_testi_transformer_style10\dinleme\sayfa

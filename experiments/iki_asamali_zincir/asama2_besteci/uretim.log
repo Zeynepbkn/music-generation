@@ -1,0 +1,68 @@
+﻿2026-12-05 01:32:31 calistir: 45,6 GB free on C:
+2026-12-05 01:32:36 egit: preregistration sha256=765655cbb559f12ae237aeec61179068da8f25f4a240a1763dc485bb168f621d; 120.1M params (random start), train 3001 val 299, max_steps 135903, val every 4000, patience 10
+2026-12-05 01:33:01 egit: step 0 val_flow 1.81895
+2026-12-05 01:33:12 egit: untrained composer (step 0): continuity median 0.000, highest 0.010 (each check needs a median above this)
+2026-12-05 02:13:28 egit: step 4000/135903 val_flow 0.80490 best 0.80490 NEW BEST (0.66 h); continuity median -0.001 (monitoring only)
+2026-12-05 02:53:33 egit: step 8000/135903 val_flow 0.47232 best 0.47232 NEW BEST (1.33 h); continuity median 0.007 (monitoring only)
+2026-12-05 03:33:40 egit: step 12000/135903 val_flow 0.41928 best 0.41928 NEW BEST (1.99 h); continuity median 0.030 (monitoring only)
+2026-12-05 04:13:45 egit: step 16000/135903 val_flow 0.34356 best 0.34356 NEW BEST (2.65 h); continuity median 0.488 (monitoring only)
+2026-12-05 04:53:50 egit: step 20000/135903 val_flow 0.29358 best 0.29358 NEW BEST (3.31 h); continuity median 0.907 (monitoring only)
+2026-12-05 05:33:55 egit: step 24000/135903 val_flow 0.28062 best 0.28062 NEW BEST (3.97 h); continuity median 0.944 (monitoring only)
+2026-12-05 06:13:59 egit: step 28000/135903 val_flow 0.27445 best 0.27445 NEW BEST (4.63 h); continuity median 0.943 (monitoring only)
+2026-12-05 06:54:04 egit: step 32000/135903 val_flow 0.27104 best 0.27104 NEW BEST (5.29 h); continuity median 0.952 (monitoring only)
+2026-12-05 07:34:08 egit: step 36000/135903 val_flow 0.26802 best 0.26802 NEW BEST (5.96 h); continuity median 0.953 (monitoring only)
+2026-12-05 08:14:13 egit: step 40000/135903 val_flow 0.26569 best 0.26569 NEW BEST (6.62 h); continuity median 0.953 (monitoring only)
+2026-12-05 08:54:18 egit: step 44000/135903 val_flow 0.26377 best 0.26377 NEW BEST (7.28 h); continuity median 0.951 (monitoring only)
+2026-12-05 09:34:23 egit: step 48000/135903 val_flow 0.26213 best 0.26213 NEW BEST (7.94 h); continuity median 0.942 (monitoring only)
+2026-12-05 10:14:29 egit: step 52000/135903 val_flow 0.26067 best 0.26067 NEW BEST (8.60 h); continuity median 0.942 (monitoring only)
+2026-12-05 10:54:25 egit: step 56000/135903 val_flow 0.25944 best 0.25944 NEW BEST (9.26 h); continuity median 0.941 (monitoring only)
+2026-12-05 11:34:14 egit: step 60000/135903 val_flow 0.25833 best 0.25833 NEW BEST (9.92 h); continuity median 0.935 (monitoring only)
+2026-12-05 12:14:02 egit: step 64000/135903 val_flow 0.25735 best 0.25735 NEW BEST (10.58 h); continuity median 0.936 (monitoring only)
+2026-12-05 12:53:50 egit: step 68000/135903 val_flow 0.25655 best 0.25655 NEW BEST (11.23 h); continuity median 0.938 (monitoring only)
+2026-12-05 13:33:37 egit: step 72000/135903 val_flow 0.25579 best 0.25579 NEW BEST (11.89 h); continuity median 0.944 (monitoring only)
+2026-12-05 14:13:25 egit: step 76000/135903 val_flow 0.25515 best 0.25515 NEW BEST (12.55 h); continuity median 0.938 (monitoring only)
+2026-12-05 14:14:31 egit: check 1/2 'is it learning?' (12 h) at step 76000 (12.55 h): continuity median 0.938 (needs > untrained max 0.010) -> PASS; reported only: real-level rolls 10/10, chain silent/NaN 0/10, PQ 7.443 (noise 5.428)
+2026-12-05 14:54:19 egit: step 80000/135903 val_flow 0.25456 best 0.25456 NEW BEST (13.20 h); continuity median 0.930 (monitoring only)
+2026-12-05 15:34:07 egit: step 84000/135903 val_flow 0.25396 best 0.25396 NEW BEST (13.86 h); continuity median 0.939 (monitoring only)
+2026-12-05 16:13:54 egit: step 88000/135903 val_flow 0.25343 best 0.25343 NEW BEST (14.52 h); continuity median 0.941 (monitoring only)
+2026-12-05 16:53:42 egit: step 92000/135903 val_flow 0.25296 best 0.25296 NEW BEST (15.17 h); continuity median 0.941 (monitoring only)
+2026-12-05 17:33:29 egit: step 96000/135903 val_flow 0.25269 best 0.25269 NEW BEST (15.83 h); continuity median 0.941 (monitoring only)
+2026-12-05 18:13:16 egit: step 100000/135903 val_flow 0.25237 best 0.25237 NEW BEST (16.49 h); continuity median 0.940 (monitoring only)
+2026-12-05 18:53:04 egit: step 104000/135903 val_flow 0.25210 best 0.25210 NEW BEST (17.14 h); continuity median 0.940 (monitoring only)
+2026-12-05 19:32:54 egit: step 108000/135903 val_flow 0.25185 best 0.25185 NEW BEST (17.80 h); continuity median 0.946 (monitoring only)
+2026-12-05 20:12:41 egit: step 112000/135903 val_flow 0.25165 best 0.25165 NEW BEST (18.46 h); continuity median 0.951 (monitoring only)
+2026-12-05 20:52:38 egit: step 116000/135903 val_flow 0.25149 best 0.25149 NEW BEST (19.12 h); continuity median 0.945 (monitoring only)
+2026-12-05 21:32:43 egit: step 120000/135903 val_flow 0.25135 best 0.25135 NEW BEST (19.78 h); continuity median 0.943 (monitoring only)
+2026-12-05 22:12:39 egit: step 124000/135903 val_flow 0.25124 best 0.25124 NEW BEST (20.44 h); continuity median 0.946 (monitoring only)
+2026-12-05 22:52:40 egit: step 128000/135903 val_flow 0.25112 best 0.25112 NEW BEST (21.10 h); continuity median 0.944 (monitoring only)
+2026-12-05 23:32:42 egit: step 132000/135903 val_flow 0.25106 best 0.25106 NEW BEST (21.76 h); continuity median 0.943 (monitoring only)
+2026-12-06 00:11:32 egit: step 135903/135903 val_flow 0.25094 best 0.25094 NEW BEST (22.40 h); continuity median 0.941 (monitoring only)
+2026-12-06 00:11:34 egit: training ended before a pending check -> it runs now on best.pt (§3)
+2026-12-06 00:12:14 egit: check 2/2 'is it learning?' (24 h) at step 135903 (22.40 h): continuity median 0.941 (needs > untrained max 0.010) -> PASS; reported only: real-level rolls 10/10, chain silent/NaN 0/10, PQ 7.397 (noise 5.428)
+2026-12-06 00:12:14 egit: done at step 135903, best val_flow 0.25094, rollbacks 0, max_steps reached
+2026-12-06 00:12:16 calistir: training finished -> measurement set (Â§6)
+2026-12-06 00:17:10 uret: olcum zincir 99 clips (99 new) -> kesitler\olcum\zincir (besteci step 135903, seslestirici step 142248)
+2026-12-06 00:17:22 olc: referans 180 validation clips (listening and measurement tracks left out)
+2026-12-06 00:18:29 olc: referans: 180 clips embedded
+2026-12-06 00:18:52 olc: gercek: 99 clips embedded
+2026-12-06 00:19:13 olc: seslestirici: 99 clips embedded
+2026-12-06 00:19:35 olc: zincir: 99 clips embedded
+2026-12-06 00:19:57 olc: hibrit_v2: 100 clips embedded
+2026-12-06 00:20:21 olc: sifirdan: 100 clips embedded
+2026-12-06 00:20:24 olc: referans: FAD 0.154 KAD 2.16 CLAP-stil 0.337 (0.36) KL 0.504 PQ 7.83 E1 2/180
+2026-12-06 00:20:24 olc: gercek: FAD 0.143 KAD 6.76 CLAP-stil 0.279 (0.19) KL 0.457 PQ 7.71 E1 2/99
+2026-12-06 00:20:24 olc: seslestirici: FAD 0.389 KAD 26.13 CLAP-stil 0.251 (0.15) KL 0.402 PQ 7.87 E1 0/99
+2026-12-06 00:20:25 olc: zincir: FAD 0.538 KAD 90.11 CLAP-stil 0.272 (0.19) KL 0.442 PQ 7.38 E1 8/99
+2026-12-06 00:20:25 olc: hibrit_v2: FAD 0.331 KAD 25.91 CLAP-stil 0.299 (0.33) KL 0.392 PQ 7.50 E1 7/100
+2026-12-06 00:20:25 olc: sifirdan: FAD 0.724 KAD 161.32 CLAP-stil 0.242 (0.27) KL 0.579 PQ 6.88 E1 16/100
+2026-12-06 00:20:57 melodi_olc: zincir (99): nota 0.855, baslangic/s 8.62, entropi 2.525, ton 0.717
+2026-12-06 00:21:31 rulo_olc: E1_rulo bank 671123 train windows from 3001 tracks
+2026-12-06 00:21:35 rulo_olc: referans (180): sureklilik 0.942, nota 0.33 s, aktif 0.898, cok_ses 2.78, baslangic/s 9.05, perde 53.3, entropi 2.583, ton 0.800, train max r 0.615, E1_rulo 0/180
+2026-12-06 00:21:35 rulo_olc: gercek (99): sureklilik 0.943, nota 0.33 s, aktif 0.901, cok_ses 2.73, baslangic/s 8.55, perde 54.4, entropi 2.397, ton 0.813, train max r 0.659, E1_rulo 3/99
+2026-12-06 00:21:35 rulo_olc: besteci (99): sureklilik 0.949, nota 0.35 s, aktif 0.765, cok_ses 1.93, baslangic/s 5.70, perde 54.5, entropi 2.243, ton 0.704, train max r 0.636, E1_rulo 3/99
+2026-12-06 00:23:37 uret: dinleme 20 groups, new clips {'zincir': 20, 'hibrit_v2': 20, 'gercek': 20, 'besteci_piyano': 20, 'gercek_piyano': 20} -> kesitler\dinleme (besteci step 135903, seslestirici step 142248)
+2026-12-06 00:26:33 sifirdan_uret: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt step 100000: 20 clips (20 new) -> kesitler\dinleme\sifirdan
+2026-12-06 00:26:41 dinleme_sayfasi: ana: 20 groups x 4 clips -> dinleme\sayfa
+2026-12-06 00:26:44 dinleme_sayfasi: piyano: 20 groups x 2 clips -> piyano_dinleme\sayfa
+2026-12-06 00:26:44 calistir: listening pages ready. Main first: python src/eval/listening_server.py --page experiments\iki_asamali_zincir\asama2_besteci\dinleme\sayfa --out experiments\iki_asamali_zincir\asama2_besteci\dinleme\puanlar_zeynep.csv --port 8609 ; piano check after it: python src/eval/listening_server.py --page experiments\iki_asamali_zincir\asama2_besteci\piyano_dinleme\sayfa --out experiments\iki_asamali_zincir\asama2_besteci\piyano_dinleme\puanlar_zeynep.csv --port 8610
+2026-12-06 14:34:58 analiz: zeynep groups=20 -> Daha kötü: sonuç raporlanır -> ince ayar yolu

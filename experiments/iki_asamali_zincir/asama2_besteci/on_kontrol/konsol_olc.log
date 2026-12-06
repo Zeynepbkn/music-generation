@@ -1,0 +1,13 @@
+WARNING:root:Coremltools is not installed. If you plan to use a CoreML Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[coreml]'`
+WARNING:root:tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
+WARNING:root:Tensorflow is not installed. If you plan to use a TF Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[tf]'`
+on_kontrol: taban: F1 0.750, kroma r 0.945, PQ 7.867
+on_kontrol: tekrar: F1 0.749, kroma r 0.944, PQ 7.842
+on_kontrol: kaydir_-6: F1 0.709, kroma r 0.910, PQ 5.666
+on_kontrol: kaydir_-4: F1 0.729, kroma r 0.923, PQ 6.056
+on_kontrol: kaydir_-2: F1 0.736, kroma r 0.926, PQ 6.672
+on_kontrol: kaydir_+2: F1 0.758, kroma r 0.948, PQ 7.461
+on_kontrol: kaydir_+4: F1 0.755, kroma r 0.946, PQ 7.416
+on_kontrol: kaydir_+6: F1 0.755, kroma r 0.945, PQ 7.473
+on_kontrol: keskin: F1 0.289, kroma r 0.479, PQ 6.791
+on_kontrol: decision K=0 -> transpozisyon yok; keskin -> besteci yumuşak rulo üretmeli

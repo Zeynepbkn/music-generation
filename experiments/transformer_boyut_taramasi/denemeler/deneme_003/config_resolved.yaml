@@ -1,0 +1,74 @@
+seed: 0
+run_name: deneme_003
+preregistration: []
+out_dir: experiments/transformer_boyut_taramasi\denemeler
+renderer_checkpoint: experiments/renderer_flow_main/checkpoints/best.pt
+data:
+  manifest: data/manifests/tracks.csv
+  token_dir: data/cache/tokens/vqvae_rvq4_x4_main
+  batch_size: 16
+  workers: 4
+  style_balance_power: 0.5
+  artist_balance_power: 0.5
+  condition: style
+  min_tag_count: 5
+  max_tags: 32
+  edge_crop_prob: 0.1
+  tag_drop_prob: 0.0
+  null_condition_prob: 0.15
+  pitch_shift:
+    prob: 0.5
+    token_dirs:
+    - data/cache/tokens/vqvae_rvq4_x4_main_ton-2
+    - data/cache/tokens/vqvae_rvq4_x4_main_ton-1
+    - data/cache/tokens/vqvae_rvq4_x4_main_ton+1
+    - data/cache/tokens/vqvae_rvq4_x4_main_ton+2
+model:
+  levels: 4
+  codebook_size: 1024
+  window: 1024
+  dim: 768
+  layers: 12
+  heads: 12
+  ff_mult: 4
+  dropout: 0.2
+  max_seconds: 1200
+  fourier_features: 16
+train:
+  lr: 0.0002
+  warmup_steps: 2000
+  max_steps: 15000
+  weight_decay: 0.1
+  grad_clip: 1.0
+  log_every: 50
+  val_every: 1000
+  patience: 1000
+  sample_seconds: 10
+  sample_total_seconds: 180
+  cfg_scale: 3.0
+  temperature: 1.0
+  top_k: 250
+  griffin_lim_iters: 32
+  sample_prompts:
+    jazz:
+    - genre:jazz
+    ambient:
+    - genre:ambient
+    electronic:
+    - genre:electronic
+    classical:
+    - genre:classical
+  save_samples: false
+tag_vocab:
+- genre:ambient
+- genre:chillout
+- genre:classical
+- genre:easylistening
+- genre:electronic
+- genre:jazz
+- genre:lofi
+- genre:newage
+- genre:other
+- genre:soundtrack
+git_hash: no commit
+torch: 2.11.0+cu130

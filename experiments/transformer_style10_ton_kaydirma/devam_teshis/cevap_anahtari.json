@@ -1,0 +1,98 @@
+{
+  "grup01_X": {
+    "version": "real_tokens_renderer_vocos",
+    "style": "jazz",
+    "track_id": "track_0021502",
+    "start_token": 1016,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup01_Y": {
+    "version": "prompted_continuation_only_renderer_vocos",
+    "style": "jazz",
+    "track_id": "track_0021502",
+    "start_token": 1016,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup01_Z": {
+    "version": "free_generation_renderer_vocos",
+    "style": "jazz",
+    "track_id": "track_0021502",
+    "start_token": 1016,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup02_X": {
+    "version": "free_generation_renderer_vocos",
+    "style": "ambient",
+    "track_id": "track_0087487",
+    "start_token": 1444,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup02_Y": {
+    "version": "prompted_continuation_only_renderer_vocos",
+    "style": "ambient",
+    "track_id": "track_0087487",
+    "start_token": 1444,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup02_Z": {
+    "version": "real_tokens_renderer_vocos",
+    "style": "ambient",
+    "track_id": "track_0087487",
+    "start_token": 1444,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup03_X": {
+    "version": "real_tokens_renderer_vocos",
+    "style": "electronic",
+    "track_id": "track_0029862",
+    "start_token": 2072,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup03_Y": {
+    "version": "prompted_continuation_only_renderer_vocos",
+    "style": "electronic",
+    "track_id": "track_0029862",
+    "start_token": 2072,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup03_Z": {
+    "version": "free_generation_renderer_vocos",
+    "style": "electronic",
+    "track_id": "track_0029862",
+    "start_token": 2072,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup04_X": {
+    "version": "real_tokens_renderer_vocos",
+    "style": "classical",
+    "track_id": "track_0183448",
+    "start_token": 2240,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup04_Y": {
+    "version": "free_generation_renderer_vocos",
+    "style": "classical",
+    "track_id": "track_0183448",
+    "start_token": 2240,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  },
+  "grup04_Z": {
+    "version": "prompted_continuation_only_renderer_vocos",
+    "style": "classical",
+    "track_id": "track_0183448",
+    "start_token": 2240,
+    "prompt_frames": 108,
+    "scored_frames": 215
+  }
+}

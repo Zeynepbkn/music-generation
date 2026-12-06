@@ -1,0 +1,74 @@
+{
+  "sealed_on": "2026-11-05",
+  "manifest": "data/manifests/tracks.csv",
+  "note": "Validation ve test, 2026-11-05 itibarıyla sabit. Yeni veri yalnızca train'e, stil oranları korunarak eklenir; validation/test sanatçılarının yeni parçaları dışlanır. Test token'ları mühürlenirken yoktu; yalnızca son değerlendirmede üretilir.",
+  "mel_dir": "data/cache/mel",
+  "token_dir": "data/cache/tokens/vqvae_rvq4_x4_main",
+  "stats_path": "data/cache/mel_stats.npz",
+  "stats_sha256": "67bd5d88a7c97ac2e91fc7d21f9f7223c398d6117ee44820a7795c01cb31a9a3",
+  "artist_groups": {
+    "Dee Yan-Key": "artist_428874"
+  },
+  "splits": {
+    "validation": {
+      "tracks": 299,
+      "artists": 81,
+      "hours": 20.5
+    },
+    "test": {
+      "tracks": 297,
+      "artists": 100,
+      "hours": 19.6
+    }
+  },
+  "files": {
+    "validation.csv": "a6a75cf236972b29510863227414dd18a8d67abf8cc947a327f8c1561867581d",
+    "test.csv": "53129a31dc1d6831e64c93b0acb64194b3c616f7a87561dcff4dd0dac05a8ab3"
+  },
+  "style_reference": {
+    "ambient": {
+      "tracks": 0.1493288590604027,
+      "hours": 0.1903756250888034
+    },
+    "chillout": {
+      "tracks": 0.11241610738255034,
+      "hours": 0.11340834976555925
+    },
+    "classical": {
+      "tracks": 0.10570469798657718,
+      "hours": 0.09750033788583966
+    },
+    "easylistening": {
+      "tracks": 0.1174496644295302,
+      "hours": 0.10341247370555066
+    },
+    "electronic": {
+      "tracks": 0.05201342281879195,
+      "hours": 0.05188401678686162
+    },
+    "jazz": {
+      "tracks": 0.25838926174496646,
+      "hours": 0.2711833628478057
+    },
+    "lofi": {
+      "tracks": 0.05704697986577181,
+      "hours": 0.0361645278781809
+    },
+    "newage": {
+      "tracks": 0.04194630872483222,
+      "hours": 0.04485044652913269
+    },
+    "other": {
+      "tracks": 0.0436241610738255,
+      "hours": 0.03794371341736006
+    },
+    "soundtrack": {
+      "tracks": 0.06208053691275168,
+      "hours": 0.05327714609490607
+    }
+  },
+  "style_tolerance": {
+    "tracks": 0.02,
+    "hours": 0.03
+  }
+}

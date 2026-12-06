@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nota Dinlemesi (sade ton)</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:28px 0 8px; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+.meta { color:var(--muted); font-size:13px; } audio { width:100%; } label { margin-right:10px; white-space:nowrap; display:inline-block; }
+.clip { margin:10px 0 14px; } .q { margin:2px 0; } .q b { display:inline-block; min-width:130px; font-weight:500; }
+</style></head><body>
+<header><h1>Nota Dinlemesi (sade ton)</h1><div><span id="progress"></span> <span id="autosave" class="meta"></span></div></header>
+<p class="meta">Her grupta aynı stil için dört kesit var (W, X, Y, Z); sıraları her grupta rastgele. Her kesiti üç soruda 1–5 puanla.
+<b>Melodi:</b> 1 = hiç melodi yok (uğultu, doku), 3 = parça parça, 5 = net, takip edilebilir bir melodi.
+<b>Ses kalitesi:</b> 1 = çok bozuk (cızırtı, metalik ses, kopukluk), 5 = temiz, profesyonel kayıt gibi.
+<b>Stile uygunluk:</b> grubun başında yazan stile ne kadar uyuyor; 1 = hiç, 5 = tam o stil.
+Cevaplar otomatik olarak proje klasörüne kaydedilir.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "a2piyano01", "style": "soundtrack", "clips": [{"letter": "A", "file": "audio/a2piyano01_A.wav"}, {"letter": "B", "file": "audio/a2piyano01_B.wav"}]}, {"id": "a2piyano02", "style": "new age", "clips": [{"letter": "A", "file": "audio/a2piyano02_A.wav"}, {"letter": "B", "file": "audio/a2piyano02_B.wav"}]}, {"id": "a2piyano03", "style": "lofi hip hop", "clips": [{"letter": "A", "file": "audio/a2piyano03_A.wav"}, {"letter": "B", "file": "audio/a2piyano03_B.wav"}]}, {"id": "a2piyano04", "style": "ambient", "clips": [{"letter": "A", "file": "audio/a2piyano04_A.wav"}, {"letter": "B", "file": "audio/a2piyano04_B.wav"}]}, {"id": "a2piyano05", "style": "jazz", "clips": [{"letter": "A", "file": "audio/a2piyano05_A.wav"}, {"letter": "B", "file": "audio/a2piyano05_B.wav"}]}, {"id": "a2piyano06", "style": "easy listening", "clips": [{"letter": "A", "file": "audio/a2piyano06_A.wav"}, {"letter": "B", "file": "audio/a2piyano06_B.wav"}]}, {"id": "a2piyano07", "style": "electronic", "clips": [{"letter": "A", "file": "audio/a2piyano07_A.wav"}, {"letter": "B", "file": "audio/a2piyano07_B.wav"}]}, {"id": "a2piyano08", "style": "ambient", "clips": [{"letter": "A", "file": "audio/a2piyano08_A.wav"}, {"letter": "B", "file": "audio/a2piyano08_B.wav"}]}, {"id": "a2piyano09", "style": "instrumental", "clips": [{"letter": "A", "file": "audio/a2piyano09_A.wav"}, {"letter": "B", "file": "audio/a2piyano09_B.wav"}]}, {"id": "a2piyano10", "style": "instrumental", "clips": [{"letter": "A", "file": "audio/a2piyano10_A.wav"}, {"letter": "B", "file": "audio/a2piyano10_B.wav"}]}, {"id": "a2piyano11", "style": "chillout", "clips": [{"letter": "A", "file": "audio/a2piyano11_A.wav"}, {"letter": "B", "file": "audio/a2piyano11_B.wav"}]}, {"id": "a2piyano12", "style": "classical", "clips": [{"letter": "A", "file": "audio/a2piyano12_A.wav"}, {"letter": "B", "file": "audio/a2piyano12_B.wav"}]}, {"id": "a2piyano13", "style": "easy listening", "clips": [{"letter": "A", "file": "audio/a2piyano13_A.wav"}, {"letter": "B", "file": "audio/a2piyano13_B.wav"}]}, {"id": "a2piyano14", "style": "lofi hip hop", "clips": [{"letter": "A", "file": "audio/a2piyano14_A.wav"}, {"letter": "B", "file": "audio/a2piyano14_B.wav"}]}, {"id": "a2piyano15", "style": "new age", "clips": [{"letter": "A", "file": "audio/a2piyano15_A.wav"}, {"letter": "B", "file": "audio/a2piyano15_B.wav"}]}, {"id": "a2piyano16", "style": "soundtrack", "clips": [{"letter": "A", "file": "audio/a2piyano16_A.wav"}, {"letter": "B", "file": "audio/a2piyano16_B.wav"}]}, {"id": "a2piyano17", "style": "jazz", "clips": [{"letter": "A", "file": "audio/a2piyano17_A.wav"}, {"letter": "B", "file": "audio/a2piyano17_B.wav"}]}, {"id": "a2piyano18", "style": "classical", "clips": [{"letter": "A", "file": "audio/a2piyano18_A.wav"}, {"letter": "B", "file": "audio/a2piyano18_B.wav"}]}, {"id": "a2piyano19", "style": "electronic", "clips": [{"letter": "A", "file": "audio/a2piyano19_A.wav"}, {"letter": "B", "file": "audio/a2piyano19_B.wav"}]}, {"id": "a2piyano20", "style": "chillout", "clips": [{"letter": "A", "file": "audio/a2piyano20_A.wav"}, {"letter": "B", "file": "audio/a2piyano20_B.wav"}]}];
+const QUESTIONS = [["melodi", "Melodi"]];
+const KEY = "asama2-piyano";
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const clips = ITEMS.flatMap(i => i.clips.map(c => i.id + "_" + c.letter));
+function csvText() {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  return [["id"].concat(QUESTIONS.map(q => q[0])).join(",")].concat(clips.map(c =>
+    [c].concat(QUESTIONS.map(q => saved[c + "|" + q[0]])).map(esc).join(","))).join("\n");
+}
+let timer = null;
+function push() { clearTimeout(timer); timer = setTimeout(() => { const st = document.getElementById("autosave");
+  fetch("kaydet", {method:"POST", headers:{"Content-Type":"text/csv; charset=utf-8"}, body: csvText()})
+    .then(r => { st.textContent = r.ok ? "✓ proje klasörüne kaydedildi" : "otomatik kayıt yapılamadı"; })
+    .catch(() => { st.textContent = "otomatik kayıt yok"; }); }, 400); }
+const update = () => { document.getElementById("progress").textContent =
+  clips.filter(c => QUESTIONS.every(q => saved[c + "|" + q[0]])).length + " / " + clips.length + " kesit tamam"; push(); };
+const list = document.getElementById("list");
+for (const it of ITEMS) {
+  const h = document.createElement("h2"); h.textContent = it.id + " · stil: " + it.style; list.appendChild(h);
+  const d = document.createElement("div"); d.className = "item";
+  for (const c of it.clips) {
+    const key = it.id + "_" + c.letter, box = document.createElement("div"); box.className = "clip";
+    const l = document.createElement("div"); l.className = "meta"; l.textContent = c.letter;
+    const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = c.file;
+    au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+    box.append(l, au);
+    for (const [q, label] of QUESTIONS) {
+      const row = document.createElement("div"); row.className = "q"; const b = document.createElement("b"); b.textContent = label;
+      row.appendChild(b);
+      for (const v of [1,2,3,4,5]) { const lab = document.createElement("label"); const r = document.createElement("input");
+        r.type = "radio"; r.name = key + "|" + q; r.checked = saved[key + "|" + q] === String(v);
+        r.addEventListener("change", () => { saved[key + "|" + q] = String(v); store(); update(); });
+        lab.append(r, " " + v); row.appendChild(lab); }
+      box.appendChild(row);
+    }
+    d.appendChild(box);
+  }
+  list.appendChild(d);
+}
+update();
+</script></body></html>

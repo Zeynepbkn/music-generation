@@ -1,0 +1,97 @@
+{
+  "id": "nota11_30db94",
+  "source": {
+    "id": "aday15_c60b08",
+    "track_id": "fma_086484",
+    "style": "newage",
+    "artist": "Andrea Carri",
+    "source_path": "data/raw/fma/newage/086484.mp3",
+    "source_split": "train",
+    "clean_start_seconds": "82.9881179138322",
+    "start_token": "1787",
+    "duration": "15.000090702947846",
+    "audio_file": "experiments\\melodi_kaynak_secimi\\tur_basina_2\\sayfa\\audio\\aday15_c60b08.wav",
+    "excerpt_sha256": "c60b0831d726d6f42d2d7a91f3eb2b61bcf7623d6a9fa66feb05b337a5997f94",
+    "review_note": "",
+    "source_human_selected": true,
+    "notes_human_verified": false,
+    "source_collection": "experiments\\melodi_kaynak_secimi\\tur_basina_2"
+  },
+  "style": "newage",
+  "track_id": "fma_086484",
+  "duration": 15.000090702947846,
+  "source_audio_sha256": "30db94f3af50aa1483c753060959a3bc773dfb98d40c41ce8ee7b7608eb60106",
+  "notes": 4,
+  "coverage": 0.024767783565934655,
+  "events": [
+    {
+      "start": 0.365714,
+      "end": 0.470204,
+      "midi": 44,
+      "note": "G#2",
+      "voicing_probability": 0.7726064500093737,
+      "clean_source_start": 83.3538319138322,
+      "clean_source_end": 83.4583219138322,
+      "human_verified": false
+    },
+    {
+      "start": 5.845624,
+      "end": 5.938503,
+      "midi": 80,
+      "note": "G#5",
+      "voicing_probability": 0.84958891248474,
+      "clean_source_start": 88.8337419138322,
+      "clean_source_end": 88.9266209138322,
+      "human_verified": false
+    },
+    {
+      "start": 6.054603,
+      "end": 6.135873,
+      "midi": 79,
+      "note": "G5",
+      "voicing_probability": 0.8153009296787095,
+      "clean_source_start": 89.0427209138322,
+      "clean_source_end": 89.1239909138322,
+      "human_verified": false
+    },
+    {
+      "start": 13.101859,
+      "end": 13.194739,
+      "midi": 80,
+      "note": "G#5",
+      "voicing_probability": 0.8254104367095072,
+      "clean_source_start": 96.0899769138322,
+      "clean_source_end": 96.1828569138322,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 0.365714,
+      "label": "unknown"
+    },
+    {
+      "start": 0.470204,
+      "end": 5.845624,
+      "label": "unknown"
+    },
+    {
+      "start": 5.938503,
+      "end": 6.054603,
+      "label": "unknown"
+    },
+    {
+      "start": 6.135873,
+      "end": 13.101859,
+      "label": "unknown"
+    },
+    {
+      "start": 13.194739,
+      "end": 15.000090702947846,
+      "label": "unknown"
+    }
+  ],
+  "source_human_selected": true,
+  "notes_human_verified": false
+}

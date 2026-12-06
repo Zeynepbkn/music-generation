@@ -1,0 +1,25 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İki kesitte nota çıkarımı karşılaştırması</title><style>body{max-width:860px;margin:auto;padding:20px;font:17px/1.6 system-ui;background:#f6f6f2;color:#20252b}
+header{position:sticky;top:0;background:#f6f6f2;padding:10px 0}h1{font-size:23px;margin:0}h2{font-size:20px}section{background:white;border:1px solid #ddd;border-radius:12px;padding:18px;margin:24px 0}
+audio{width:100%}label{display:block;margin:8px 0}.meta{color:#56616c;font-size:14px}</style></head><body>
+<header><h1>Yeni nota çıkarıcı: aynı iki kayıt</h1><span id="status"></span></header>
+<p>Basic Pitch yalnızca hazır nota çıkarıcısı olarak kullanıldı. Müzik üreticisi eğitilmedi veya değiştirilmedi.
+Önce orijinali, sonra eski ve yeni notaları dinle. Basit tını her iki çıkarıcıda aynıdır.</p>
+<p><b>Yeni çıkarım aynı anda birden fazla nota içerebilir; ana melodi ayrıca ayrılmış değildir.</b>
+Daha çok ses veya daha az boşluk, doğru nota çıkarımı anlamına gelmez. Nota hareketi, oktav, zamanlama ve eşliğe dikkat et.</p>
+<main id="list"></main><script>
+const ITEMS=[{"id": "ornek01", "source_id": "nota14_a99362", "track_id": "track_1056577", "style": "soundtrack", "source_sha256": "a993628d9fe5b491931a86138bff07aabf2f96c4369017f521b102e9f79de184", "duration": 15.000090702947846, "pyin_notes": 2, "pyin_coverage": 0.08436535652089781, "basic_pitch_notes": 41, "basic_pitch_coverage": 0.9920852179276315, "main_melody_separated": false, "human_verified": false}, {"id": "ornek02", "source_id": "nota31_449f0c", "track_id": "track_0061455", "style": "newage", "source_sha256": "449f0cf2e91872ca542edd2ebd17197caf4777737311f2a1dfb28e083f826c0f", "duration": 15.000090702947846, "pyin_notes": 19, "pyin_coverage": 0.19969039249951648, "basic_pitch_notes": 110, "basic_pitch_coverage": 0.9920852179276316, "main_melody_separated": false, "human_verified": false}],KEY='basic-pitch-comparison-bf02b55cd7c47ea8';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function csv(){return 'id,choice\n'+ITEMS.map(i=>i.id+','+(saved[i.id]||'')).join('\n')+'\n'}
+let timer;function save(){localStorage.setItem(KEY,JSON.stringify(saved));clearTimeout(timer);timer=setTimeout(()=>{
+fetch('kaydet',{method:'POST',headers:{'Content-Type':'text/csv'},body:csv()}).then(r=>document.getElementById('status').textContent=ITEMS.filter(i=>saved[i.id]).length+'/2 değerlendirildi · '+(r.ok?'kaydedildi':'kayıt başarısız'))
+.catch(()=>document.getElementById('status').textContent='Sunucuya kayıt yapılamadı');},300)}
+const list=document.getElementById('list');
+for(const it of ITEMS){const box=document.createElement('section'),h=document.createElement('h2');h.textContent=it.id+' · '+it.style;box.append(h);
+for(const [suffix,title] of [['original','1. Orijinal müzik'],['pyin','2. Eski pYIN notaları'],['basicpitch','3. Yeni Basic Pitch notaları (çok sesli)'],['overlay','4. Orijinal + yeni notalar birlikte']]){
+const p=document.createElement('p'),a=document.createElement('audio');p.textContent=title;a.controls=true;a.preload='none';a.src='audio/'+it.id+'_'+suffix+'.wav';box.append(p,a)}
+const q=document.createElement('p');q.textContent='Yeni nota çıktısı orijinaldeki notaları ne kadar takip ediyor?';box.append(q);
+for(const [value,label] of [['takip_ediyor','Büyük ölçüde takip ediyor'],['kismen','Kısmen; eksikler veya yanlış notalar var'],['takip_etmiyor','Takip etmiyor / kullanılabilir değil']]){
+const l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name=it.id;r.checked=saved[it.id]===value;r.onchange=()=>{saved[it.id]=value;save()};l.append(r,' '+label);box.append(l)}
+const link=document.createElement('a');link.href='notes/'+it.id+'.mid';link.download='';link.textContent='Tahmini MIDI indir';box.append(link);list.append(box)}
+document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()})));save();
+</script></body></html>

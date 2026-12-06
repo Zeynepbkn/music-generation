@@ -1,0 +1,10 @@
+{
+  "source_reviews": {
+    "experiments\\melodi_kaynak_secimi\\tur_basina_2\\approved_clips.csv": "1f9b1661f92dab5cb92c58e6f84e5a20e13b7a65773ad1e7a85535326d026a53",
+    "experiments\\melodi_kaynak_secimi\\liste_2_tur_basina_3\\approved_clips.csv": "c3d6fb2c965495b60e7fe1df01e3cb8bc52f60b4217768ea39c52b1f30e011d3"
+  },
+  "extractor_sha256": "a323f6dc101490629131d7645b0a13e101d40b099061bddebcf7216e579e65bb",
+  "voicing_threshold": 0.7,
+  "min_note_seconds": 0.07,
+  "training_started": false
+}

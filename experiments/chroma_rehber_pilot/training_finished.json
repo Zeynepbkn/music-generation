@@ -1,0 +1,8 @@
+{
+  "step": 2000,
+  "best": 5.234416389465332,
+  "seconds": 184.81584000587463,
+  "adapter_only": true,
+  "base_frozen": true,
+  "test_used": false
+}

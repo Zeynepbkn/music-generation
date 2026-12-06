@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazır Model Tanı Testi</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:28px 0 8px; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+.meta { color:var(--muted); font-size:13px; } audio { width:100%; } label { margin-right:10px; white-space:nowrap; display:inline-block; }
+.clip { margin:10px 0 14px; } .q { margin:2px 0; } .q b { display:inline-block; min-width:130px; font-weight:500; }
+</style></head><body>
+<header><h1>Hazır Model Tanı Testi</h1><div><span id="progress"></span> <span id="autosave" class="meta"></span></div></header>
+<p class="meta">Her grupta aynı stil için dört kesit var (W, X, Y, Z); sıraları her grupta rastgele. Her kesiti iki soruda 1–5 puanla (melodi sorulmuyor).
+<b>Melodi:</b> 1 = hiç melodi yok (uğultu, doku), 3 = parça parça, 5 = net, takip edilebilir bir melodi.
+<b>Ses kalitesi:</b> 1 = çok bozuk (cızırtı, metalik ses, kopukluk), 5 = temiz, profesyonel kayıt gibi.
+<b>Stile uygunluk:</b> grubun başında yazan stile ne kadar uyuyor; 1 = hiç, 5 = tam o stil.
+Cevaplar otomatik olarak proje klasörüne kaydedilir.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "tani01", "style": "classical", "clips": [{"letter": "W", "file": "audio/tani01_W.wav"}, {"letter": "X", "file": "audio/tani01_X.wav"}, {"letter": "Y", "file": "audio/tani01_Y.wav"}, {"letter": "Z", "file": "audio/tani01_Z.wav"}]}, {"id": "tani02", "style": "lofi hip hop", "clips": [{"letter": "W", "file": "audio/tani02_W.wav"}, {"letter": "X", "file": "audio/tani02_X.wav"}, {"letter": "Y", "file": "audio/tani02_Y.wav"}, {"letter": "Z", "file": "audio/tani02_Z.wav"}]}, {"id": "tani03", "style": "ambient", "clips": [{"letter": "W", "file": "audio/tani03_W.wav"}, {"letter": "X", "file": "audio/tani03_X.wav"}, {"letter": "Y", "file": "audio/tani03_Y.wav"}, {"letter": "Z", "file": "audio/tani03_Z.wav"}]}, {"id": "tani04", "style": "chillout", "clips": [{"letter": "W", "file": "audio/tani04_W.wav"}, {"letter": "X", "file": "audio/tani04_X.wav"}, {"letter": "Y", "file": "audio/tani04_Y.wav"}, {"letter": "Z", "file": "audio/tani04_Z.wav"}]}, {"id": "tani05", "style": "jazz", "clips": [{"letter": "W", "file": "audio/tani05_W.wav"}, {"letter": "X", "file": "audio/tani05_X.wav"}, {"letter": "Y", "file": "audio/tani05_Y.wav"}, {"letter": "Z", "file": "audio/tani05_Z.wav"}]}, {"id": "tani06", "style": "electronic", "clips": [{"letter": "W", "file": "audio/tani06_W.wav"}, {"letter": "X", "file": "audio/tani06_X.wav"}, {"letter": "Y", "file": "audio/tani06_Y.wav"}, {"letter": "Z", "file": "audio/tani06_Z.wav"}]}, {"id": "tani07", "style": "easy listening", "clips": [{"letter": "W", "file": "audio/tani07_W.wav"}, {"letter": "X", "file": "audio/tani07_X.wav"}, {"letter": "Y", "file": "audio/tani07_Y.wav"}, {"letter": "Z", "file": "audio/tani07_Z.wav"}]}, {"id": "tani08", "style": "soundtrack", "clips": [{"letter": "W", "file": "audio/tani08_W.wav"}, {"letter": "X", "file": "audio/tani08_X.wav"}, {"letter": "Y", "file": "audio/tani08_Y.wav"}, {"letter": "Z", "file": "audio/tani08_Z.wav"}]}, {"id": "tani09", "style": "instrumental", "clips": [{"letter": "W", "file": "audio/tani09_W.wav"}, {"letter": "X", "file": "audio/tani09_X.wav"}, {"letter": "Y", "file": "audio/tani09_Y.wav"}, {"letter": "Z", "file": "audio/tani09_Z.wav"}]}, {"id": "tani10", "style": "new age", "clips": [{"letter": "W", "file": "audio/tani10_W.wav"}, {"letter": "X", "file": "audio/tani10_X.wav"}, {"letter": "Y", "file": "audio/tani10_Y.wav"}, {"letter": "Z", "file": "audio/tani10_Z.wav"}]}];
+const QUESTIONS = [["kalite", "Ses kalitesi"], ["stil", "Stile uygunluk"]];
+const KEY = "hazir-model-tani";
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const clips = ITEMS.flatMap(i => i.clips.map(c => i.id + "_" + c.letter));
+function csvText() {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  return [["id"].concat(QUESTIONS.map(q => q[0])).join(",")].concat(clips.map(c =>
+    [c].concat(QUESTIONS.map(q => saved[c + "|" + q[0]])).map(esc).join(","))).join("\n");
+}
+let timer = null;
+function push() { clearTimeout(timer); timer = setTimeout(() => { const st = document.getElementById("autosave");
+  fetch("kaydet", {method:"POST", headers:{"Content-Type":"text/csv; charset=utf-8"}, body: csvText()})
+    .then(r => { st.textContent = r.ok ? "✓ proje klasörüne kaydedildi" : "otomatik kayıt yapılamadı"; })
+    .catch(() => { st.textContent = "otomatik kayıt yok"; }); }, 400); }
+const update = () => { document.getElementById("progress").textContent =
+  clips.filter(c => QUESTIONS.every(q => saved[c + "|" + q[0]])).length + " / " + clips.length + " kesit tamam"; push(); };
+const list = document.getElementById("list");
+for (const it of ITEMS) {
+  const h = document.createElement("h2"); h.textContent = it.id + " · stil: " + it.style; list.appendChild(h);
+  const d = document.createElement("div"); d.className = "item";
+  for (const c of it.clips) {
+    const key = it.id + "_" + c.letter, box = document.createElement("div"); box.className = "clip";
+    const l = document.createElement("div"); l.className = "meta"; l.textContent = c.letter;
+    const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = c.file;
+    au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+    box.append(l, au);
+    for (const [q, label] of QUESTIONS) {
+      const row = document.createElement("div"); row.className = "q"; const b = document.createElement("b"); b.textContent = label;
+      row.appendChild(b);
+      for (const v of [1,2,3,4,5]) { const lab = document.createElement("label"); const r = document.createElement("input");
+        r.type = "radio"; r.name = key + "|" + q; r.checked = saved[key + "|" + q] === String(v);
+        r.addEventListener("change", () => { saved[key + "|" + q] = String(v); store(); update(); });
+        lab.append(r, " " + v); row.appendChild(lab); }
+      box.appendChild(row);
+    }
+    d.appendChild(box);
+  }
+  list.appendChild(d);
+}
+update();
+</script></body></html>

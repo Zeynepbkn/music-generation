@@ -1,0 +1,13 @@
+Eğitimde ne değişmeli
+Önerdiğim sıra:
+
+Önce ölçümü düzelt (eğitim yok, birkaç dakika). Tanı şu an stil başına tek kesit ölçüyor ve bu sonuç, bunun modelleri karşılaştırmaya yetmediğini gösterdi. Her iki modelin ses ölçümlerini stil başına 4 kesitle (--wavs-per-style 4, 40 kesit) yeniden alalım. Yoksa sonraki eğitimin işe yarayıp yaramadığını da göremeyiz.
+
+Ç7 örnekleme taraması, style10 üzerinde (eğitim yok). Etiketsiz (CFG kapalı) üretim biraz daha iyi çıktı: melodi +0,4, davul −1,1, daha az sessizlik. Fark anlamlı değil, ama CFG 3'ün üretimi daralttığına işaret ediyor olabilir. CFG 1,5 ve sıcaklık ayarlarını eğitimden önce denemek ucuz.
+
+Ç9: ezberlemeye karşı düzenlileştirme (ilk eğitim değişikliği). style10'un sonunda eğitim kaybı yaklaşık 4,08, validation kaybı 5,44; aradaki büyük fark model 2.310 parçayı ezberliyor demek. Önerim:
+
+Taban olarak style10 config'i (stil takibi orada daha iyi).
+Dropout 0,1'den 0,2'ye.
+Önce 12.000 adımlık kısa bir deneme, sonra gerekirse daha küçük bir model (8 katman).
+Melodi için koşullamayla daha fazla uğraşma. Koşul değişikliği melodiyi etkilemedi. Ç9 da melodi açığını kapatmazsa darboğaz büyük olasılıkla veri miktarı ya da token temsili (Ç2) olur.

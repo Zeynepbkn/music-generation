@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melodi ve Vuruş Dinlemesi</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --accent:#2f6f5e; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --accent:#6fc2a9; --card:#1e2226; } }
+body { margin:0 auto; max-width:860px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; }
+.intro { color:var(--muted); font-size:14px; margin:12px 0; }
+button { font:inherit; padding:6px 12px; border:1px solid var(--accent); background:transparent; color:var(--accent); border-radius:6px; cursor:pointer; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:10px 0; }
+.item h2 { font-size:16px; margin:0; }
+.row { margin:6px 0; } .q { display:block; color:var(--muted); font-size:14px; }
+audio { width:100%; margin:6px 0; }
+label { margin-right:12px; white-space:nowrap; }
+details { margin:8px 0; } summary { cursor:pointer; color:var(--accent); font-size:14px; }
+.part { color:var(--muted); font-size:14px; margin-top:6px; }
+input[type=text] { font:inherit; padding:3px 6px; background:transparent; color:inherit; border:1px solid var(--line); border-radius:4px; width:100%; box-sizing:border-box; }
+</style></head><body>
+<header><h1>Melodi ve Vuruş Dinlemesi</h1><div><span id="progress"></span> <button id="save">Sonuçları CSV indir</button></div></header>
+<p class="intro">Her parça 30 saniye; hepsi aynı ses seviyesine getirildi. Bazıları gerçek müzik, bazıları modelin ürettiği,
+bazıları da aradaki ses dönüşüm adımlarından geçmiş halleri; hangisinin hangisi olduğu gizli. Her parça için önce üç soruyu
+karışık sese göre cevapla. Sonra istersen "Ayrıştırmayı dinle" kısmını aç: bilgisayarın sesi melodi/akor (harmonik) ve
+davul/vuruş (vurmalı) diye nasıl ayırdığını duyar, ayrımın doğru olup olmadığını işaretlersin. Cevaplar bu tarayıcıda
+otomatik saklanır, ara verebilirsin; bitince "Sonuçları CSV indir"e bas.</p>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "parca_01", "file": "audio/parca_01.wav", "harmonic": "audio/parca_01_harmonic.wav", "percussive": "audio/parca_01_percussive.wav"}, {"id": "parca_02", "file": "audio/parca_02.wav", "harmonic": "audio/parca_02_harmonic.wav", "percussive": "audio/parca_02_percussive.wav"}, {"id": "parca_03", "file": "audio/parca_03.wav", "harmonic": "audio/parca_03_harmonic.wav", "percussive": "audio/parca_03_percussive.wav"}, {"id": "parca_04", "file": "audio/parca_04.wav", "harmonic": "audio/parca_04_harmonic.wav", "percussive": "audio/parca_04_percussive.wav"}, {"id": "parca_05", "file": "audio/parca_05.wav", "harmonic": "audio/parca_05_harmonic.wav", "percussive": "audio/parca_05_percussive.wav"}, {"id": "parca_06", "file": "audio/parca_06.wav", "harmonic": "audio/parca_06_harmonic.wav", "percussive": "audio/parca_06_percussive.wav"}, {"id": "parca_07", "file": "audio/parca_07.wav", "harmonic": "audio/parca_07_harmonic.wav", "percussive": "audio/parca_07_percussive.wav"}, {"id": "parca_08", "file": "audio/parca_08.wav", "harmonic": "audio/parca_08_harmonic.wav", "percussive": "audio/parca_08_percussive.wav"}, {"id": "parca_09", "file": "audio/parca_09.wav", "harmonic": "audio/parca_09_harmonic.wav", "percussive": "audio/parca_09_percussive.wav"}, {"id": "parca_10", "file": "audio/parca_10.wav", "harmonic": "audio/parca_10_harmonic.wav", "percussive": "audio/parca_10_percussive.wav"}, {"id": "parca_11", "file": "audio/parca_11.wav", "harmonic": "audio/parca_11_harmonic.wav", "percussive": "audio/parca_11_percussive.wav"}, {"id": "parca_12", "file": "audio/parca_12.wav", "harmonic": "audio/parca_12_harmonic.wav", "percussive": "audio/parca_12_percussive.wav"}, {"id": "parca_13", "file": "audio/parca_13.wav", "harmonic": "audio/parca_13_harmonic.wav", "percussive": "audio/parca_13_percussive.wav"}, {"id": "parca_14", "file": "audio/parca_14.wav", "harmonic": "audio/parca_14_harmonic.wav", "percussive": "audio/parca_14_percussive.wav"}, {"id": "parca_15", "file": "audio/parca_15.wav", "harmonic": "audio/parca_15_harmonic.wav", "percussive": "audio/parca_15_percussive.wav"}, {"id": "parca_16", "file": "audio/parca_16.wav", "harmonic": "audio/parca_16_harmonic.wav", "percussive": "audio/parca_16_percussive.wav"}, {"id": "parca_17", "file": "audio/parca_17.wav", "harmonic": "audio/parca_17_harmonic.wav", "percussive": "audio/parca_17_percussive.wav"}, {"id": "parca_18", "file": "audio/parca_18.wav", "harmonic": "audio/parca_18_harmonic.wav", "percussive": "audio/parca_18_percussive.wav"}, {"id": "parca_19", "file": "audio/parca_19.wav", "harmonic": "audio/parca_19_harmonic.wav", "percussive": "audio/parca_19_percussive.wav"}, {"id": "parca_20", "file": "audio/parca_20.wav", "harmonic": "audio/parca_20_harmonic.wav", "percussive": "audio/parca_20_percussive.wav"}, {"id": "parca_21", "file": "audio/parca_21.wav", "harmonic": "audio/parca_21_harmonic.wav", "percussive": "audio/parca_21_percussive.wav"}, {"id": "parca_22", "file": "audio/parca_22.wav", "harmonic": "audio/parca_22_harmonic.wav", "percussive": "audio/parca_22_percussive.wav"}, {"id": "parca_23", "file": "audio/parca_23.wav", "harmonic": "audio/parca_23_harmonic.wav", "percussive": "audio/parca_23_percussive.wav"}, {"id": "parca_24", "file": "audio/parca_24.wav", "harmonic": "audio/parca_24_harmonic.wav", "percussive": "audio/parca_24_percussive.wav"}, {"id": "parca_25", "file": "audio/parca_25.wav", "harmonic": "audio/parca_25_harmonic.wav", "percussive": "audio/parca_25_percussive.wav"}, {"id": "parca_26", "file": "audio/parca_26.wav", "harmonic": "audio/parca_26_harmonic.wav", "percussive": "audio/parca_26_percussive.wav"}, {"id": "parca_27", "file": "audio/parca_27.wav", "harmonic": "audio/parca_27_harmonic.wav", "percussive": "audio/parca_27_percussive.wav"}, {"id": "parca_28", "file": "audio/parca_28.wav", "harmonic": "audio/parca_28_harmonic.wav", "percussive": "audio/parca_28_percussive.wav"}, {"id": "parca_29", "file": "audio/parca_29.wav", "harmonic": "audio/parca_29_harmonic.wav", "percussive": "audio/parca_29_percussive.wav"}, {"id": "parca_30", "file": "audio/parca_30.wav", "harmonic": "audio/parca_30_harmonic.wav", "percussive": "audio/parca_30_percussive.wav"}, {"id": "parca_31", "file": "audio/parca_31.wav", "harmonic": "audio/parca_31_harmonic.wav", "percussive": "audio/parca_31_percussive.wav"}, {"id": "parca_32", "file": "audio/parca_32.wav", "harmonic": "audio/parca_32_harmonic.wav", "percussive": "audio/parca_32_percussive.wav"}, {"id": "parca_33", "file": "audio/parca_33.wav", "harmonic": "audio/parca_33_harmonic.wav", "percussive": "audio/parca_33_percussive.wav"}, {"id": "parca_34", "file": "audio/parca_34.wav", "harmonic": "audio/parca_34_harmonic.wav", "percussive": "audio/parca_34_percussive.wav"}, {"id": "parca_35", "file": "audio/parca_35.wav", "harmonic": "audio/parca_35_harmonic.wav", "percussive": "audio/parca_35_percussive.wav"}, {"id": "parca_36", "file": "audio/parca_36.wav", "harmonic": "audio/parca_36_harmonic.wav", "percussive": "audio/parca_36_percussive.wav"}, {"id": "parca_37", "file": "audio/parca_37.wav", "harmonic": "audio/parca_37_harmonic.wav", "percussive": "audio/parca_37_percussive.wav"}, {"id": "parca_38", "file": "audio/parca_38.wav", "harmonic": "audio/parca_38_harmonic.wav", "percussive": "audio/parca_38_percussive.wav"}, {"id": "parca_39", "file": "audio/parca_39.wav", "harmonic": "audio/parca_39_harmonic.wav", "percussive": "audio/parca_39_percussive.wav"}, {"id": "parca_40", "file": "audio/parca_40.wav", "harmonic": "audio/parca_40_harmonic.wav", "percussive": "audio/parca_40_percussive.wav"}, {"id": "parca_41", "file": "audio/parca_41.wav", "harmonic": "audio/parca_41_harmonic.wav", "percussive": "audio/parca_41_percussive.wav"}, {"id": "parca_42", "file": "audio/parca_42.wav", "harmonic": "audio/parca_42_harmonic.wav", "percussive": "audio/parca_42_percussive.wav"}, {"id": "parca_43", "file": "audio/parca_43.wav", "harmonic": "audio/parca_43_harmonic.wav", "percussive": "audio/parca_43_percussive.wav"}, {"id": "parca_44", "file": "audio/parca_44.wav", "harmonic": "audio/parca_44_harmonic.wav", "percussive": "audio/parca_44_percussive.wav"}, {"id": "parca_45", "file": "audio/parca_45.wav", "harmonic": "audio/parca_45_harmonic.wav", "percussive": "audio/parca_45_percussive.wav"}, {"id": "parca_46", "file": "audio/parca_46.wav", "harmonic": "audio/parca_46_harmonic.wav", "percussive": "audio/parca_46_percussive.wav"}, {"id": "parca_47", "file": "audio/parca_47.wav", "harmonic": "audio/parca_47_harmonic.wav", "percussive": "audio/parca_47_percussive.wav"}, {"id": "parca_48", "file": "audio/parca_48.wav", "harmonic": "audio/parca_48_harmonic.wav", "percussive": "audio/parca_48_percussive.wav"}, {"id": "parca_49", "file": "audio/parca_49.wav", "harmonic": "audio/parca_49_harmonic.wav", "percussive": "audio/parca_49_percussive.wav"}, {"id": "parca_50", "file": "audio/parca_50.wav", "harmonic": "audio/parca_50_harmonic.wav", "percussive": "audio/parca_50_percussive.wav"}], KEY = "harmonic-listening-harmonik_vurmali_olcum_transformer_main";
+const SCALES = {
+  melody: ["Melodi / akor ne kadar duyuluyor?", "hiç", "çok net"],
+  drums: ["Davul / vuruş sesleri ne kadar baskın?", "hiç yok", "her şeyi bastırıyor"],
+  noise: ["Uğultu / hışırtı / gürültü ne kadar var?", "hiç yok", "çok fazla"]};
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const set = (id, field, value) => { saved[id] = {...(saved[id] || {}), [field]: value}; store(); update(); };
+const list = document.getElementById("list"), progress = document.getElementById("progress");
+const complete = s => s && s.melody && s.drums && s.noise;
+const update = () => { progress.textContent = ITEMS.filter(i => complete(saved[i.id])).length + " / " + ITEMS.length + " tamamlandı"; };
+function player(src) {
+  const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = src;
+  au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); }));
+  return au;
+}
+function radios(it, field, options) {
+  const box = document.createElement("div");
+  options.forEach(([v, t]) => {
+    const l = document.createElement("label"), r = document.createElement("input");
+    r.type = "radio"; r.name = it.id + field; r.checked = (saved[it.id] || {})[field] === v;
+    r.addEventListener("change", () => set(it.id, field, v));
+    l.append(r, " " + t); box.appendChild(l);
+  });
+  return box;
+}
+function row(question, control) {
+  const d = document.createElement("div"); d.className = "row";
+  const q = document.createElement("span"); q.className = "q"; q.textContent = question;
+  d.append(q, control); return d;
+}
+const scale = (low, high) => ["1", "2", "3", "4", "5"].map(v => [v, v === "1" ? "1 " + low : v === "5" ? "5 " + high : v]);
+ITEMS.forEach((it, n) => {
+  const cur = saved[it.id] || {};
+  const d = document.createElement("div"); d.className = "item";
+  const h = document.createElement("h2"); h.textContent = "Parça " + (n + 1);
+  d.append(h, player(it.file));
+  Object.entries(SCALES).forEach(([field, [q, low, high]]) => d.append(row(q, radios(it, field, scale(low, high)))));
+  const more = document.createElement("details"), sum = document.createElement("summary");
+  sum.textContent = "Ayrıştırmayı dinle (önce üstteki soruları cevapla)";
+  const ph = document.createElement("div"); ph.className = "part"; ph.textContent = "Yalnız harmonik kısım (melodi, akor):";
+  const pp = document.createElement("div"); pp.className = "part"; pp.textContent = "Yalnız vurmalı kısım (davul, vuruş):";
+  more.append(sum, ph, player(it.harmonic), pp, player(it.percussive),
+    row("Ayrıştırma doğru mu? (melodi harmonikte, davul vurmalıda mı?)",
+        radios(it, "split_ok", [["evet", "evet"], ["kismen", "kısmen"], ["hayir", "hayır"]])));
+  const note = document.createElement("input"); note.type = "text"; note.placeholder = "Not (isteğe bağlı)"; note.value = cur.note || "";
+  note.addEventListener("input", () => set(it.id, "note", note.value));
+  d.append(more, note);
+  list.appendChild(d);
+});
+update();
+document.getElementById("save").addEventListener("click", () => {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  const fields = ["id", "melody", "drums", "noise", "split_ok", "note"];
+  const rows = [fields.join(",")].concat(ITEMS.map(i => fields.map(f => f === "id" ? i.id : (saved[i.id] || {})[f]).map(esc).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.join("\n")], {type: "text/csv;charset=utf-8"}));
+  a.download = "melodi_vurus_harmonik_vurmali_olcum_transformer_main.csv"; a.click();
+});
+</script></body></html>

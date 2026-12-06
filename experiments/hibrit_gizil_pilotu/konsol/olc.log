@@ -1,0 +1,8 @@
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+olc: reference 438 windows, sigma 0.2573; 18004 train windows, E1 threshold 0.9992
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+olc: hibrit PQ 7.143 KAD 28.606 E1 0/40
+olc: ace_sifir PQ 8.115 KAD 97.510 E1 0/40
+olc: E1 0/40 (limit > 8) -> E1 passed: listening

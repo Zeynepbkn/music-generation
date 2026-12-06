@@ -1,0 +1,23 @@
+{
+  "checkpoint": "experiments/vqvae_kisa_seviye_birakma_kroma/checkpoints/best.pt",
+  "step": 8000,
+  "tracks": 299,
+  "level_dropout": 0.5,
+  "chroma_weight": 1.0,
+  "levels_0-0": {
+    "l1_db": 4.985154999538409,
+    "chroma_corr": 0.7143275768383843
+  },
+  "levels_0-1": {
+    "l1_db": 4.271959288064453,
+    "chroma_corr": 0.7792023696651206
+  },
+  "levels_0-2": {
+    "l1_db": 3.9934224029847214,
+    "chroma_corr": 0.796280532651401
+  },
+  "levels_0-3": {
+    "l1_db": 3.888456067113972,
+    "chroma_corr": 0.8024347750605954
+  }
+}

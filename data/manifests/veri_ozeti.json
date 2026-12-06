@@ -1,0 +1,280 @@
+{
+  "updated": "2026-11-17 19:48",
+  "manifest": "data/manifests/tracks.csv",
+  "note": "Saatler ham parça süresi (sessiz bölümler kırpılmadan). Validation ve test 2026-11-05'ten beri mühürlü (data/manifests/sealed/seal.json); yeni veri yalnız train'e girer.",
+  "splits": {
+    "train": {
+      "tracks": 3001,
+      "hours": 202.6,
+      "artists": 828
+    },
+    "validation": {
+      "tracks": 299,
+      "hours": 20.5,
+      "artists": 81
+    },
+    "test": {
+      "tracks": 297,
+      "hours": 19.6,
+      "artists": 100
+    }
+  },
+  "not_used": {
+    "tracks": 1021,
+    "reasons": {
+      "excessive_trimming": 1,
+      "listening_rejected": 38,
+      "listening_vocal": 5,
+      "not_calm_tagged": 966,
+      "mix_genre_filter": 1,
+      "under_min_duration": 2,
+      "ai_generated": 8
+    }
+  },
+  "train_by_style": {
+    "ambient": {
+      "tracks": 433,
+      "hours": 34.0,
+      "share": 0.1443,
+      "sealed_share": 0.1493
+    },
+    "chillout": {
+      "tracks": 333,
+      "hours": 23.2,
+      "share": 0.111,
+      "sealed_share": 0.1124
+    },
+    "classical": {
+      "tracks": 339,
+      "hours": 20.1,
+      "share": 0.113,
+      "sealed_share": 0.1057
+    },
+    "easylistening": {
+      "tracks": 354,
+      "hours": 21.8,
+      "share": 0.118,
+      "sealed_share": 0.1174
+    },
+    "electronic": {
+      "tracks": 155,
+      "hours": 11.3,
+      "share": 0.0516,
+      "sealed_share": 0.052
+    },
+    "jazz": {
+      "tracks": 743,
+      "hours": 52.8,
+      "share": 0.2476,
+      "sealed_share": 0.2584
+    },
+    "lofi": {
+      "tracks": 139,
+      "hours": 7.2,
+      "share": 0.0463,
+      "sealed_share": 0.057
+    },
+    "newage": {
+      "tracks": 146,
+      "hours": 10.6,
+      "share": 0.0487,
+      "sealed_share": 0.0419
+    },
+    "other": {
+      "tracks": 152,
+      "hours": 9.3,
+      "share": 0.0506,
+      "sealed_share": 0.0436
+    },
+    "soundtrack": {
+      "tracks": 207,
+      "hours": 12.3,
+      "share": 0.069,
+      "sealed_share": 0.0621
+    }
+  },
+  "train_by_source": {
+    "fma_full": {
+      "tracks": 67,
+      "hours": 5.2
+    },
+    "mtg-jamendo (m-a-p/MTG)": {
+      "tracks": 2177,
+      "hours": 150.8
+    },
+    "mtg-jamendo (m-a-p/MTG), ethno": {
+      "tracks": 37,
+      "hours": 2.4
+    },
+    "mtg-jamendo (m-a-p/MTG), neutral": {
+      "tracks": 519,
+      "hours": 33.5
+    },
+    "mtg-jamendo (m-a-p/MTG), reggae": {
+      "tracks": 34,
+      "hours": 2.5
+    },
+    "mtg-jamendo (m-a-p/MTG), ukulele": {
+      "tracks": 34,
+      "hours": 1.4
+    },
+    "user_collected": {
+      "tracks": 133,
+      "hours": 6.9
+    }
+  },
+  "listening_rounds": {
+    "jamendo_notr_1": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_notr_dinleme",
+      "candidates": 100,
+      "added_to_train": 49,
+      "hours_added": 3.3,
+      "by_style": {
+        "ambient": 6,
+        "chillout": 6,
+        "classical": 8,
+        "easylistening": 5,
+        "electronic": 5,
+        "jazz": 6,
+        "newage": 7,
+        "soundtrack": 6
+      }
+    },
+    "jamendo_notr_2": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_notr_dinleme_2",
+      "candidates": 124,
+      "added_to_train": 68,
+      "hours_added": 4.0,
+      "by_style": {
+        "ambient": 4,
+        "chillout": 10,
+        "classical": 14,
+        "easylistening": 8,
+        "electronic": 5,
+        "jazz": 12,
+        "newage": 6,
+        "soundtrack": 9
+      }
+    },
+    "jamendo_notr_3": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_notr_dinleme_3",
+      "candidates": 130,
+      "added_to_train": 74,
+      "hours_added": 4.4,
+      "by_style": {
+        "ambient": 6,
+        "chillout": 9,
+        "classical": 15,
+        "easylistening": 6,
+        "electronic": 4,
+        "jazz": 11,
+        "newage": 13,
+        "soundtrack": 10
+      }
+    },
+    "jamendo_notr_4": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_notr_dinleme_4",
+      "candidates": 50,
+      "added_to_train": 30,
+      "hours_added": 1.7,
+      "by_style": {
+        "chillout": 3,
+        "classical": 8,
+        "easylistening": 3,
+        "electronic": 1,
+        "newage": 11,
+        "soundtrack": 4
+      }
+    },
+    "jamendo_etnik": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_ethno_dinleme",
+      "candidates": 72,
+      "added_to_train": 37,
+      "hours_added": 2.4,
+      "by_style": {
+        "ambient": 10,
+        "chillout": 1,
+        "classical": 1,
+        "electronic": 7,
+        "jazz": 3,
+        "newage": 3,
+        "soundtrack": 12
+      }
+    },
+    "jamendo_notr_5": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_notr_dinleme_5",
+      "candidates": 189,
+      "added_to_train": 114,
+      "hours_added": 7.2,
+      "by_style": {
+        "ambient": 6,
+        "chillout": 19,
+        "classical": 30,
+        "easylistening": 13,
+        "electronic": 9,
+        "newage": 14,
+        "soundtrack": 23
+      }
+    },
+    "jamendo_notr_6": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_notr_dinleme_6",
+      "candidates": 200,
+      "added_to_train": 133,
+      "hours_added": 9.4,
+      "by_style": {
+        "ambient": 30,
+        "easylistening": 40,
+        "jazz": 63
+      }
+    },
+    "jamendo_reggae": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_notr_dinleme_6",
+      "candidates": 100,
+      "added_to_train": 34,
+      "hours_added": 2.5,
+      "by_style": {
+        "other": 34
+      }
+    },
+    "jamendo_ukulele": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_ukulele_dinleme",
+      "candidates": 75,
+      "added_to_train": 34,
+      "hours_added": 1.4,
+      "by_style": {
+        "easylistening": 11,
+        "other": 21,
+        "soundtrack": 2
+      }
+    },
+    "jamendo_notr_7": {
+      "listened_folder": "experiments/veri_kontrolleri/jamendo_notr_dinleme_7",
+      "candidates": 100,
+      "added_to_train": 51,
+      "hours_added": 3.5,
+      "by_style": {
+        "ambient": 11,
+        "chillout": 8,
+        "electronic": 4,
+        "jazz": 28
+      }
+    },
+    "fma": {
+      "listened_folder": "experiments/veri_kontrolleri/fma_dinleme",
+      "candidates": 1531,
+      "added_to_train": 67,
+      "hours_added": 5.2,
+      "by_style": {
+        "ambient": 7,
+        "chillout": 13,
+        "classical": 12,
+        "easylistening": 8,
+        "electronic": 3,
+        "jazz": 10,
+        "lofi": 6,
+        "newage": 7,
+        "soundtrack": 1
+      }
+    }
+  }
+}

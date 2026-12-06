@@ -1,0 +1,402 @@
+[
+  {
+    "index": 0,
+    "clip": "ambient_01",
+    "style": "ambient",
+    "track_id": "track_0786775",
+    "artist": "artist_369180",
+    "path": "data/raw/jamendo/mixed/786775.low.flac",
+    "caption": "ambient, instrumental, electronic, soundtrack, piano, dream, emotional, inspiring",
+    "listening": true
+  },
+  {
+    "index": 1,
+    "clip": "ambient_02",
+    "style": "ambient",
+    "track_id": "track_1093426",
+    "artist": "artist_352416",
+    "path": "data/raw/jamendo/ambient/1093426.low.flac",
+    "caption": "ambient, instrumental, lounge, drummachine, synthesizer, cool, relaxing, romantic",
+    "listening": true
+  },
+  {
+    "index": 2,
+    "clip": "ambient_03",
+    "style": "ambient",
+    "track_id": "track_1225627",
+    "artist": "artist_365532",
+    "path": "data/raw/jamendo/ambient/1225627.low.flac",
+    "caption": "ambient, instrumental, atmospheric, synthpop, synthesizer, meditative, travel",
+    "listening": false
+  },
+  {
+    "index": 3,
+    "clip": "ambient_04",
+    "style": "ambient",
+    "track_id": "track_1212593",
+    "artist": "artist_462186",
+    "path": "data/raw/jamendo/ambient/1212593.low.flac",
+    "caption": "ambient, instrumental, downtempo, new age, dream, meditative",
+    "listening": false
+  },
+  {
+    "index": 4,
+    "clip": "chillout_01",
+    "style": "chillout",
+    "track_id": "track_1317803",
+    "artist": "artist_485295",
+    "path": "data/raw/jamendo/chillout/1317803.low.flac",
+    "caption": "chillout, instrumental, hip hop, lounge",
+    "listening": true
+  },
+  {
+    "index": 5,
+    "clip": "chillout_02",
+    "style": "chillout",
+    "track_id": "track_1326630",
+    "artist": "artist_466436",
+    "path": "data/raw/jamendo/chillout/1326630.low.flac",
+    "caption": "chillout, instrumental, lounge",
+    "listening": true
+  },
+  {
+    "index": 6,
+    "clip": "chillout_03",
+    "style": "chillout",
+    "track_id": "track_1254633",
+    "artist": "artist_479140",
+    "path": "data/raw/jamendo/chillout/1254633.low.flac",
+    "caption": "chillout, instrumental, indie, poprock, love",
+    "listening": false
+  },
+  {
+    "index": 7,
+    "clip": "chillout_04",
+    "style": "chillout",
+    "track_id": "track_1326651",
+    "artist": "artist_466436",
+    "path": "data/raw/jamendo/chillout/1326651.low.flac",
+    "caption": "chillout, instrumental, pop, soul, guitar",
+    "listening": false
+  },
+  {
+    "index": 8,
+    "clip": "classical_01",
+    "style": "classical",
+    "track_id": "track_0352748",
+    "artist": "artist_350716",
+    "path": "data/raw/jamendo/classical/352748.low.flac",
+    "caption": "classical, instrumental, piano, dream, nature",
+    "listening": true
+  },
+  {
+    "index": 9,
+    "clip": "classical_02",
+    "style": "classical",
+    "track_id": "track_1001063",
+    "artist": "artist_349709",
+    "path": "data/raw/jamendo/classical/1001063.low.flac",
+    "caption": "classical, instrumental, world, christmas, dream",
+    "listening": true
+  },
+  {
+    "index": 10,
+    "clip": "classical_03",
+    "style": "classical",
+    "track_id": "track_0429043",
+    "artist": "artist_352022",
+    "path": "data/raw/jamendo/classical/429043.low.flac",
+    "caption": "classical, instrumental",
+    "listening": false
+  },
+  {
+    "index": 11,
+    "clip": "classical_04",
+    "style": "classical",
+    "track_id": "track_1287604",
+    "artist": "artist_473461",
+    "path": "data/raw/jamendo/mixed/1287604.low.flac",
+    "caption": "classical, instrumental, easy listening, electronic, guitar, piano, dream",
+    "listening": false
+  },
+  {
+    "index": 12,
+    "clip": "easylistening_01",
+    "style": "easylistening",
+    "track_id": "track_0004559",
+    "artist": "artist_000332",
+    "path": "data/raw/jamendo/easylistening/4559.low.flac",
+    "caption": "easy listening, instrumental, electronic",
+    "listening": true
+  },
+  {
+    "index": 13,
+    "clip": "easylistening_02",
+    "style": "easylistening",
+    "track_id": "track_1098632",
+    "artist": "artist_361044",
+    "path": "data/raw/jamendo/easylistening/1098632.low.flac",
+    "caption": "easy listening, instrumental, new age, piano, viola, violin, children, documentary, emotional",
+    "listening": true
+  },
+  {
+    "index": 14,
+    "clip": "easylistening_03",
+    "style": "easylistening",
+    "track_id": "track_1131178",
+    "artist": "artist_352428",
+    "path": "data/raw/jamendo/easylistening/1131178.low.flac",
+    "caption": "easy listening, instrumental, new age, popfolk, bass, piano, nature",
+    "listening": false
+  },
+  {
+    "index": 15,
+    "clip": "easylistening_04",
+    "style": "easylistening",
+    "track_id": "track_0087478",
+    "artist": "artist_003177",
+    "path": "data/raw/jamendo/easylistening/87478.low.flac",
+    "caption": "easy listening, instrumental, new age, piano, emotional, soft",
+    "listening": false
+  },
+  {
+    "index": 16,
+    "clip": "electronic_01",
+    "style": "electronic",
+    "track_id": "track_0029866",
+    "artist": "artist_002020",
+    "path": "data/raw/jamendo/electronic/29866.low.flac",
+    "caption": "electronic, instrumental, atmospheric, deep, mellow",
+    "listening": true
+  },
+  {
+    "index": 17,
+    "clip": "electronic_02",
+    "style": "electronic",
+    "track_id": "track_0728928",
+    "artist": "artist_004934",
+    "path": "data/raw/jamendo/electronic/728928.low.flac",
+    "caption": "electronic, instrumental, trip hop, piano, deep, dream",
+    "listening": true
+  },
+  {
+    "index": 18,
+    "clip": "electronic_03",
+    "style": "electronic",
+    "track_id": "track_1176656",
+    "artist": "artist_458008",
+    "path": "data/raw/jamendo/electronic/1176656.low.flac",
+    "caption": "electronic, instrumental, lounge, trip hop, acoustic guitar, bass, guitar, melancholic, mellow",
+    "listening": false
+  },
+  {
+    "index": 19,
+    "clip": "electronic_04",
+    "style": "electronic",
+    "track_id": "track_0029865",
+    "artist": "artist_002020",
+    "path": "data/raw/jamendo/electronic/29865.low.flac",
+    "caption": "electronic, instrumental, atmospheric, deep, mellow",
+    "listening": false
+  },
+  {
+    "index": 20,
+    "clip": "jazz_01",
+    "style": "jazz",
+    "track_id": "track_1027605",
+    "artist": "artist_339312",
+    "path": "data/raw/jamendo/jazz/1027605.low.flac",
+    "caption": "jazz, instrumental, electronic, pop, drums, electric piano, synthesizer",
+    "listening": true
+  },
+  {
+    "index": 21,
+    "clip": "jazz_02",
+    "style": "jazz",
+    "track_id": "track_0118774",
+    "artist": "artist_337593",
+    "path": "data/raw/jamendo/mixed/118774.low.flac",
+    "caption": "jazz, instrumental, electronic, fusion, soundtrack",
+    "listening": true
+  },
+  {
+    "index": 22,
+    "clip": "jazz_03",
+    "style": "jazz",
+    "track_id": "track_1227364",
+    "artist": "artist_470592",
+    "path": "data/raw/jamendo/mixed/1227364.low.flac",
+    "caption": "jazz, instrumental, chillout, lounge, drums, rhodes, saxophone",
+    "listening": false
+  },
+  {
+    "index": 23,
+    "clip": "jazz_04",
+    "style": "jazz",
+    "track_id": "track_1227360",
+    "artist": "artist_470592",
+    "path": "data/raw/jamendo/mixed/1227360.low.flac",
+    "caption": "jazz, instrumental, chillout, lounge, beat, rhodes, strings",
+    "listening": false
+  },
+  {
+    "index": 24,
+    "clip": "lofi_01",
+    "style": "lofi",
+    "track_id": "lofi_f8ba45e30a",
+    "artist": "Databend",
+    "path": "data/raw/lofi/Databend - Mellow Chill Relaxing Lo Fi Hip Hop.mp3.mp3",
+    "caption": "lofi hip hop, instrumental",
+    "listening": true
+  },
+  {
+    "index": 25,
+    "clip": "lofi_02",
+    "style": "lofi",
+    "track_id": "lofi_34e1d909f0",
+    "artist": "Databend",
+    "path": "data/raw/lofi/Databend - Lo Fi Hip Hop Trip Hop Ambient.mp3.mp3",
+    "caption": "lofi hip hop, instrumental",
+    "listening": true
+  },
+  {
+    "index": 26,
+    "clip": "lofi_03",
+    "style": "lofi",
+    "track_id": "lofi_7f95fa72be",
+    "artist": "Databend",
+    "path": "data/raw/lofi/Databend - Lo Fi Hip Hop Downtempo Electronic - No Vocal Samples.mp3.mp3",
+    "caption": "lofi hip hop, instrumental",
+    "listening": false
+  },
+  {
+    "index": 27,
+    "clip": "lofi_04",
+    "style": "lofi",
+    "track_id": "lofi_9a5adfb384",
+    "artist": "Tintamare",
+    "path": "data/raw/lofi/Tintamare - La Fin des Haricots.mp3",
+    "caption": "lofi hip hop, instrumental",
+    "listening": false
+  },
+  {
+    "index": 28,
+    "clip": "newage_01",
+    "style": "newage",
+    "track_id": "track_1089301",
+    "artist": "artist_420796",
+    "path": "data/raw/jamendo/newage/1089301.low.flac",
+    "caption": "new age, instrumental, symphonic, meditative, soundscape",
+    "listening": true
+  },
+  {
+    "index": 29,
+    "clip": "newage_02",
+    "style": "newage",
+    "track_id": "track_0250378",
+    "artist": "artist_344869",
+    "path": "data/raw/jamendo/newage/250378.low.flac",
+    "caption": "new age, instrumental, indie, orchestral, pop",
+    "listening": true
+  },
+  {
+    "index": 30,
+    "clip": "newage_03",
+    "style": "newage",
+    "track_id": "track_1089299",
+    "artist": "artist_420796",
+    "path": "data/raw/jamendo/newage/1089299.low.flac",
+    "caption": "new age, instrumental, symphonic, meditative, soundscape",
+    "listening": false
+  },
+  {
+    "index": 31,
+    "clip": "newage_04",
+    "style": "newage",
+    "track_id": "track_0021494",
+    "artist": "artist_003177",
+    "path": "data/raw/jamendo/newage/21494.low.flac",
+    "caption": "new age, instrumental, contemporary, folk, world, funny, happy, positive",
+    "listening": false
+  },
+  {
+    "index": 32,
+    "clip": "other_01",
+    "style": "other",
+    "track_id": "track_0347604",
+    "artist": "artist_341393",
+    "path": "data/raw/jamendo/mixed/347604.low.flac",
+    "caption": "instrumental, folk, pop, popfolk, acoustic bass guitar, acoustic guitar, drums, emotional, soft",
+    "listening": true
+  },
+  {
+    "index": 33,
+    "clip": "other_02",
+    "style": "other",
+    "track_id": "track_0604701",
+    "artist": "artist_341393",
+    "path": "data/raw/jamendo/mixed/604701.low.flac",
+    "caption": "instrumental, pop, poprock, acoustic guitar, bass, drums, emotional, romantic, soft",
+    "listening": true
+  },
+  {
+    "index": 34,
+    "clip": "other_03",
+    "style": "other",
+    "track_id": "track_0347566",
+    "artist": "artist_341393",
+    "path": "data/raw/jamendo/mixed/347566.low.flac",
+    "caption": "instrumental, folk, pop, popfolk, acoustic bass guitar, acoustic guitar, drums, emotional, soft",
+    "listening": false
+  },
+  {
+    "index": 35,
+    "clip": "other_04",
+    "style": "other",
+    "track_id": "track_1340341",
+    "artist": "artist_481897",
+    "path": "data/raw/jamendo/mixed/1340341.low.flac",
+    "caption": "instrumental, hip hop, rnb, trip hop, bass, drums, guitar, meditative",
+    "listening": false
+  },
+  {
+    "index": 36,
+    "clip": "soundtrack_01",
+    "style": "soundtrack",
+    "track_id": "track_0025381",
+    "artist": "artist_002740",
+    "path": "data/raw/jamendo/soundtrack/25381.low.flac",
+    "caption": "soundtrack, instrumental, orchestral, inspiring, uplifting",
+    "listening": true
+  },
+  {
+    "index": 37,
+    "clip": "soundtrack_02",
+    "style": "soundtrack",
+    "track_id": "track_1167875",
+    "artist": "artist_456650",
+    "path": "data/raw/jamendo/soundtrack/1167875.low.flac",
+    "caption": "soundtrack, instrumental, pop, singersongwriter, calm",
+    "listening": true
+  },
+  {
+    "index": 38,
+    "clip": "soundtrack_03",
+    "style": "soundtrack",
+    "track_id": "track_1044813",
+    "artist": "artist_362473",
+    "path": "data/raw/jamendo/soundtrack/1044813.low.flac",
+    "caption": "soundtrack, instrumental, electronic, new age, dream, emotional",
+    "listening": false
+  },
+  {
+    "index": 39,
+    "clip": "soundtrack_04",
+    "style": "soundtrack",
+    "track_id": "track_1044817",
+    "artist": "artist_362473",
+    "path": "data/raw/jamendo/soundtrack/1044817.low.flac",
+    "caption": "soundtrack, instrumental, acidjazz, electronic, experimental, dream, emotional",
+    "listening": false
+  }
+]

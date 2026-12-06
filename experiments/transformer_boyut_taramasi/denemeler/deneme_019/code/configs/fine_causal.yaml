@@ -1,0 +1,51 @@
+# Stage 2, second design (src/models/fine_causal.py): levels 1-3 left to right, seeing all of level 0.
+# Replaces the bidirectional masked model (experiments/asama2_ince_seviye_modeli), dropped at its step-10,000 checkpoint.
+# Optimiser, batch, window, data balancing and total depth (4 + 8 = 12 blocks) as transformer_style10.
+seed: 0
+run_name: asama2_nedensel_ince_seviye_modeli
+out_dir: experiments
+renderer_checkpoint: experiments/renderer_flow_main/checkpoints/best.pt
+preregistration:
+  - experiments/asama2_ince_seviye_modeli/on_kayit_karar_kurali.md
+  - experiments/asama2_nedensel_ince_seviye_modeli/on_kayit_ek_degisiklik.md
+
+data:
+  manifest: data/manifests/tracks.csv
+  token_dir: data/cache/tokens/vqvae_rvq4_x4_main
+  batch_size: 16
+  workers: 4
+  style_balance_power: 0.5
+  artist_balance_power: 0.5
+  condition: style
+  edge_crop_prob: 0.1
+  null_condition_prob: 0.15
+
+model:
+  type: causal
+  levels: 4
+  codebook_size: 1024
+  window: 1024          # 47.6 s
+  dim: 512
+  encoder_layers: 4     # bidirectional over level 0 (RoPE + conv)
+  decoder_layers: 8     # causal over levels 1-3
+  heads: 8
+  ff_mult: 4
+  dropout: 0.1
+  input_conv: 5
+
+train:
+  lr: 0.0003
+  warmup_steps: 2000
+  max_steps: 60000
+  weight_decay: 0.1
+  grad_clip: 1.0
+  log_every: 50
+  val_every: 2000
+  patience: 8
+  sample_styles: [jazz, ambient, classical, lofi]
+
+# The same sampling as transformer_style10 (and the "eski" version of the test), so the test compares the models.
+sampling:
+  cfg_scale: 3.0
+  temperature: 1.0
+  top_k: 250

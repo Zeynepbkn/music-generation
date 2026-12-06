@@ -1,0 +1,9 @@
+{
+  "total": 20,
+  "answered": 20,
+  "approved": 15,
+  "uncertain": 0,
+  "rejected": 5,
+  "training_started": false,
+  "note_labels_verified": false
+}

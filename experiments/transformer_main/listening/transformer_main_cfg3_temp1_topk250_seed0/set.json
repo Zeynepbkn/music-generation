@@ -1,0 +1,21 @@
+{
+  "run": "transformer_main",
+  "sampling": "cfg3_temp1_topk250",
+  "seed": 0,
+  "name": "transformer_main_cfg3_temp1_topk250_seed0",
+  "clips": 30,
+  "lufs": -26.97,
+  "max_peak": 0.99,
+  "styles": [
+    "ambient",
+    "chillout",
+    "classical",
+    "easylistening",
+    "electronic",
+    "jazz",
+    "lofi",
+    "newage",
+    "other",
+    "soundtrack"
+  ]
+}

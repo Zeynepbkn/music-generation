@@ -1,0 +1,175 @@
+{
+  "metadata": {
+    "id": "klasik_04",
+    "track_id": "track_1086690",
+    "source_path": "data/raw/jamendo/classical/1086690.low.flac",
+    "tags": "genre:classical|instrument:violin",
+    "source_split": "train",
+    "instrument": "violin",
+    "clean_start_seconds": 78.43700680272109,
+    "start_token": 1689,
+    "duration": 11.981496598639456,
+    "mel_alignment_db": 0.03110504150390625,
+    "excerpt_sha256": "090abfed6092cbaf68c251ffffd3ed047ccbcaaa155a2eca1185965db7825196",
+    "notes": 10,
+    "voiced_fraction": 0.8944820909970959,
+    "retained_note_seconds": 2.530975000000001,
+    "mean_voicing_probability": 0.38754582141163596,
+    "human_verified": false,
+    "transcription_accuracy_unknown": true
+  },
+  "events": [
+    {
+      "start": 0.029025,
+      "end": 0.121905,
+      "midi": 67,
+      "note": "G4",
+      "voicing_probability": 0.7832257929395393,
+      "clean_source_start": 78.466032,
+      "clean_source_end": 78.558912,
+      "human_verified": false
+    },
+    {
+      "start": 1.712472,
+      "end": 1.851791,
+      "midi": 59,
+      "note": "B3",
+      "voicing_probability": 0.7977067151172536,
+      "clean_source_start": 80.149479,
+      "clean_source_end": 80.288798,
+      "human_verified": false
+    },
+    {
+      "start": 3.628118,
+      "end": 3.790658,
+      "midi": 71,
+      "note": "B4",
+      "voicing_probability": 0.8692352372347097,
+      "clean_source_start": 82.065125,
+      "clean_source_end": 82.227665,
+      "human_verified": false
+    },
+    {
+      "start": 5.381224,
+      "end": 5.485714,
+      "midi": 71,
+      "note": "B4",
+      "voicing_probability": 0.891682896338078,
+      "clean_source_start": 83.818231,
+      "clean_source_end": 83.922721,
+      "human_verified": false
+    },
+    {
+      "start": 5.485714,
+      "end": 6.008163,
+      "midi": 72,
+      "note": "C5",
+      "voicing_probability": 0.9450345157969823,
+      "clean_source_start": 83.922721,
+      "clean_source_end": 84.44517,
+      "human_verified": false
+    },
+    {
+      "start": 6.460952,
+      "end": 6.681542,
+      "midi": 57,
+      "note": "A3",
+      "voicing_probability": 0.8530705262227422,
+      "clean_source_start": 84.897959,
+      "clean_source_end": 85.118549,
+      "human_verified": false
+    },
+    {
+      "start": 6.727982,
+      "end": 7.4478,
+      "midi": 57,
+      "note": "A3",
+      "voicing_probability": 0.8550921602701907,
+      "clean_source_start": 85.164989,
+      "clean_source_end": 85.884807,
+      "human_verified": false
+    },
+    {
+      "start": 7.45941,
+      "end": 7.57551,
+      "midi": 57,
+      "note": "A3",
+      "voicing_probability": 0.7849635036009454,
+      "clean_source_start": 85.896417,
+      "clean_source_end": 86.012517,
+      "human_verified": false
+    },
+    {
+      "start": 7.87737,
+      "end": 8.005079,
+      "midi": 60,
+      "note": "C4",
+      "voicing_probability": 0.8316150097721977,
+      "clean_source_start": 86.314377,
+      "clean_source_end": 86.442086,
+      "human_verified": false
+    },
+    {
+      "start": 11.093333,
+      "end": 11.418413,
+      "midi": 71,
+      "note": "B4",
+      "voicing_probability": 0.9356284418302628,
+      "clean_source_start": 89.53034,
+      "clean_source_end": 89.85542,
+      "human_verified": false
+    }
+  ],
+  "unlabelled_intervals": [
+    {
+      "start": 0.0,
+      "end": 0.029025,
+      "label": "unknown"
+    },
+    {
+      "start": 0.121905,
+      "end": 1.712472,
+      "label": "unknown"
+    },
+    {
+      "start": 1.851791,
+      "end": 3.628118,
+      "label": "unknown"
+    },
+    {
+      "start": 3.790658,
+      "end": 5.381224,
+      "label": "unknown"
+    },
+    {
+      "start": 6.008163,
+      "end": 6.460952,
+      "label": "unknown"
+    },
+    {
+      "start": 6.681542,
+      "end": 6.727982,
+      "label": "unknown"
+    },
+    {
+      "start": 7.4478,
+      "end": 7.45941,
+      "label": "unknown"
+    },
+    {
+      "start": 7.57551,
+      "end": 7.87737,
+      "label": "unknown"
+    },
+    {
+      "start": 8.005079,
+      "end": 11.093333,
+      "label": "unknown"
+    },
+    {
+      "start": 11.418413,
+      "end": 11.981496598639456,
+      "label": "unknown"
+    }
+  ]
+}

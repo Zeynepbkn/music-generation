@@ -1,0 +1,20 @@
+{
+  "labeler": "Spotify Basic Pitch",
+  "pretrained_labeler": true,
+  "generator_weights_modified": false,
+  "basic_pitch_version": "0.4.0",
+  "onnxruntime_version": "1.26.0",
+  "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "model_path": "C:\\Users\\zeyne\\Desktop\\music_creating_model_project\\.deps\\basic_pitch\\basic_pitch\\saved_models\\icassp_2022\\nmp.onnx",
+  "runtime": "CPUExecutionProvider",
+  "onset_threshold": 0.5,
+  "frame_threshold": 0.3,
+  "minimum_note_length_ms": 127.7,
+  "melodia_trick": true,
+  "basic_pitch_inference_sha256": "b2dd343a318b85ee91c6d660eae2f48d7e39a8678d82575ab606c1c3617a6269",
+  "fixed_source_ids": [
+    "nota14_a99362",
+    "nota31_449f0c"
+  ],
+  "selection_before_inference": true
+}

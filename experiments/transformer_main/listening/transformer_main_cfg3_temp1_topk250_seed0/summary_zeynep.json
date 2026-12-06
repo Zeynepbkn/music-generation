@@ -1,0 +1,75 @@
+{
+  "listener": "zeynep",
+  "rated": 30,
+  "of": 30,
+  "chance_style_accuracy": 0.1,
+  "conditions": {
+    "gercek": {
+      "clips": 10,
+      "judged_real": 0.8,
+      "style_accuracy": 0.2,
+      "style_accuracy_p": 0.26390107090000015,
+      "musicality": 4.4,
+      "musicality_std": 1.2649110640673518,
+      "repetitive": 0.1,
+      "quiet_fraction": 0.0,
+      "style_guesses": {
+        "newage": 3,
+        "ambient": 3,
+        "easylistening": 2,
+        "lofi": 1,
+        "classical": 1
+      }
+    },
+    "etiketli": {
+      "clips": 10,
+      "judged_real": 0.1,
+      "style_accuracy": 0.1,
+      "style_accuracy_p": 0.6513215599000001,
+      "musicality": 2.0,
+      "musicality_std": 1.247219128924647,
+      "repetitive": 0.0,
+      "quiet_fraction": 0.003018575851393189,
+      "style_guesses": {
+        "emin_degilim": 5,
+        "soundtrack": 2,
+        "jazz": 1,
+        "chillout": 1,
+        "classical": 1
+      }
+    },
+    "etiketsiz": {
+      "clips": 10,
+      "judged_real": 0.0,
+      "style_accuracy": 0.0,
+      "style_accuracy_p": 1.0,
+      "musicality": 1.6,
+      "musicality_std": 0.6992058987801011,
+      "repetitive": 0.1,
+      "quiet_fraction": 0.07515479876160991,
+      "style_guesses": {
+        "emin_degilim": 6,
+        "electronic": 2,
+        "jazz": 1,
+        "classical": 1
+      }
+    }
+  },
+  "real_vs_generated_accuracy": 0.9,
+  "real_vs_generated_p": 4.215165972709656e-06,
+  "generated_musicality_spearman": {
+    "quiet_fraction": {
+      "rho": -0.4972786225914096,
+      "p": 0.02569239765700129
+    },
+    "usage_l0": {
+      "rho": 0.5225160121846874,
+      "p": 0.018098878347664157
+    },
+    "repeat_l0": {
+      "rho": -0.2748380056426773,
+      "p": 0.2409058013258977
+    },
+    "n": 20
+  }
+}

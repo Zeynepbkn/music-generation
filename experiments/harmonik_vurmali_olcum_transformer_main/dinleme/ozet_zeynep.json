@@ -1,0 +1,233 @@
+{
+  "set": "harmonik_vurmali_olcum_transformer_main",
+  "listener": "zeynep",
+  "rated": 50,
+  "of": 50,
+  "per_condition": {
+    "orijinal": {
+      "clips": 10,
+      "melody": 4.9,
+      "drums": 1.0,
+      "noise": 1.2
+    },
+    "mel_griffinlim": {
+      "clips": 10,
+      "melody": 4.5,
+      "drums": 1.2,
+      "noise": 1.3
+    },
+    "gercek_tokenler": {
+      "clips": 10,
+      "melody": 4.2,
+      "drums": 1.0,
+      "noise": 1.9
+    },
+    "etiketli": {
+      "clips": 10,
+      "melody": 1.7,
+      "drums": 1.8888888888888888,
+      "noise": 4.1
+    },
+    "etiketsiz": {
+      "clips": 10,
+      "melody": 1.5,
+      "drums": 1.9,
+      "noise": 3.8
+    }
+  },
+  "chain_tests": {
+    "orijinal->mel_griffinlim:melody": {
+      "n": 10,
+      "mean_diff": -0.4,
+      "p": 0.125
+    },
+    "orijinal->mel_griffinlim:drums": {
+      "n": 10,
+      "mean_diff": 0.2,
+      "p": 0.5
+    },
+    "orijinal->mel_griffinlim:noise": {
+      "n": 10,
+      "mean_diff": 0.1,
+      "p": 1.0
+    },
+    "mel_griffinlim->gercek_tokenler:melody": {
+      "n": 10,
+      "mean_diff": -0.3,
+      "p": 0.375
+    },
+    "mel_griffinlim->gercek_tokenler:drums": {
+      "n": 10,
+      "mean_diff": -0.2,
+      "p": 0.5
+    },
+    "mel_griffinlim->gercek_tokenler:noise": {
+      "n": 10,
+      "mean_diff": 0.6,
+      "p": 0.1875
+    },
+    "gercek_tokenler->etiketli:melody": {
+      "n": 10,
+      "mean_diff": -2.5,
+      "p": 0.001953125
+    },
+    "gercek_tokenler->etiketli:drums": {
+      "n": 9,
+      "mean_diff": 0.8888888888888888,
+      "p": 0.125
+    },
+    "gercek_tokenler->etiketli:noise": {
+      "n": 10,
+      "mean_diff": 2.2,
+      "p": 0.015625
+    },
+    "etiketli->etiketsiz:melody": {
+      "n": 10,
+      "mean_diff": -0.2,
+      "p": 0.75
+    },
+    "etiketli->etiketsiz:drums": {
+      "n": 9,
+      "mean_diff": 0.0,
+      "p": 1.0
+    },
+    "etiketli->etiketsiz:noise": {
+      "n": 10,
+      "mean_diff": -0.3,
+      "p": 0.69921875
+    }
+  },
+  "correlations": {
+    "chroma_clarity~melody": {
+      "expected": "+",
+      "all": {
+        "rho": 0.6173975151816513,
+        "p": 1.7901889773379335e-06,
+        "n": 50
+      },
+      "real": {
+        "rho": 0.3561242957315268,
+        "p": 0.053414714300572055,
+        "n": 30
+      },
+      "generated": {
+        "rho": 0.4586592374593976,
+        "p": 0.04194794276593337,
+        "n": 20
+      }
+    },
+    "pitch_change~melody": {
+      "expected": "+",
+      "all": {
+        "rho": 0.7643684353007977,
+        "p": 1.0507939047969665e-10,
+        "n": 50
+      },
+      "real": {
+        "rho": 0.39008990775216373,
+        "p": 0.03308346909673086,
+        "n": 30
+      },
+      "generated": {
+        "rho": 0.48866498196608715,
+        "p": 0.028793407783038173,
+        "n": 20
+      }
+    },
+    "pitch_change~noise": {
+      "expected": "-",
+      "all": {
+        "rho": -0.6622446237283256,
+        "p": 1.6242907894875633e-07,
+        "n": 50
+      },
+      "real": {
+        "rho": -0.24801296309700469,
+        "p": 0.186348426824536,
+        "n": 30
+      },
+      "generated": {
+        "rho": -0.14411118143122364,
+        "p": 0.544405426074161,
+        "n": 20
+      }
+    },
+    "harmonic_ratio~melody": {
+      "expected": "+",
+      "all": {
+        "rho": -0.18825040514582653,
+        "p": 0.19046525091562197,
+        "n": 50
+      },
+      "real": {
+        "rho": 0.0030877829109669953,
+        "p": 0.9870797449372757,
+        "n": 30
+      },
+      "generated": {
+        "rho": 0.11830836405494739,
+        "p": 0.619348456001432,
+        "n": 20
+      }
+    },
+    "harmonic_ratio~drums": {
+      "expected": "-",
+      "all": {
+        "rho": 0.13350110201716597,
+        "p": 0.36046164445347256,
+        "n": 49
+      },
+      "real": {
+        "rho": 0.13895023099351478,
+        "p": 0.46399353781886704,
+        "n": 30
+      },
+      "generated": {
+        "rho": -0.14089621907616245,
+        "p": 0.5650608309963717,
+        "n": 19
+      }
+    },
+    "flatness~noise": {
+      "expected": "+",
+      "all": {
+        "rho": 0.17494017392731764,
+        "p": 0.22431915747064365,
+        "n": 50
+      },
+      "real": {
+        "rho": 0.22313140369245085,
+        "p": 0.2359283655021109,
+        "n": 30
+      },
+      "generated": {
+        "rho": 0.1216938865419222,
+        "p": 0.6092843507812747,
+        "n": 20
+      }
+    },
+    "quiet_fraction~melody": {
+      "expected": "-",
+      "all": {
+        "rho": -0.6883593671293514,
+        "p": 3.3030736504899096e-08,
+        "n": 50
+      },
+      "real": {
+        "rho": NaN,
+        "p": NaN,
+        "n": 30
+      },
+      "generated": {
+        "rho": -0.6239097375552601,
+        "p": 0.0032838152497548295,
+        "n": 20
+      }
+    }
+  },
+  "split_ok": {
+    "evet": 0,
+    "kismen": 0,
+    "hayir": 0
+  }
+}

@@ -1,0 +1,26 @@
+﻿preregistration experiments/seviye_merdiveni_testi_transformer_style10/on_kayit_karar_kurali.md sha256=2c45dd9416e24f2c6ccb8fcd7a0705a8ddc8a92a7b9a9e54b0b4dafe06afef1d
+checkpoint=experiments/transformer_style10/checkpoints/best.pt step=44000 tracks=20 excluded=83 frames=646 cfg=3.0 T=1.0 top_k=250 seed=2
+generated C: levels 0-2 real
+generated B: levels 0-1 real
+generated A: levels 0-0 real
+rendered ambient_01 track_0116618
+rendered ambient_02 track_0369922
+rendered chillout_01 track_0599963
+rendered chillout_02 track_1227367
+rendered classical_01 track_0356463
+rendered classical_02 track_1374308
+rendered easylistening_01 track_0400870
+rendered easylistening_02 track_0400863
+rendered electronic_01 track_0029868
+rendered electronic_02 track_0029869
+rendered jazz_01 track_0118773
+rendered jazz_02 track_0428528
+rendered lofi_01 lofi_e8da22749d
+rendered lofi_02 lofi_e8702e1c2b
+rendered newage_01 track_0725228
+rendered newage_02 track_1089303
+rendered other_01 track_0604701
+rendered other_02 track_0604700
+rendered soundtrack_01 track_1044822
+rendered soundtrack_02 track_1044813
+listening groups=20 -> experiments/seviye_merdiveni_testi_transformer_style10\dinleme\sayfa

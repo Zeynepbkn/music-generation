@@ -1,0 +1,97 @@
+{
+  "checkpoint": "experiments/transformer_style10_yari_veri/checkpoints/best.pt",
+  "step": 18000,
+  "best_val_loss": 6.007982789424428,
+  "tracks": 299,
+  "seed": 0,
+  "loss": 6.007845803646738,
+  "loss_std": 0.5791613304009812,
+  "uncond_loss": 6.071956475044174,
+  "uncond_loss_std": 0.6528139927408784,
+  "mismatch_loss": 6.003035896199204,
+  "mismatch_loss_std": 0.6038552701008831,
+  "accuracy": 0.041642010878509904,
+  "accuracy_std": 0.015088495732892587,
+  "top5_accuracy": 0.1229494754474199,
+  "top5_accuracy_std": 0.0357438927894063,
+  "cond_gain": 0.06411067139743562,
+  "cond_gain_std": 0.24888878021103442,
+  "tag_specificity": -0.004809907447534261,
+  "tag_specificity_std": 0.30981627911494436,
+  "level0_loss": 5.129823672731584,
+  "level0_loss_std": 0.6838654338616328,
+  "level1_loss": 6.016063492433682,
+  "level1_loss_std": 0.6193114139232765,
+  "level2_loss": 6.2846559696771624,
+  "level2_loss_std": 0.5837775659140937,
+  "level3_loss": 6.600856218050954,
+  "level3_loss_std": 0.5245539608144731,
+  "loss_start": 5.905219931267576,
+  "loss_start_std": 0.49860257983144635,
+  "loss_middle": 6.133685885464467,
+  "loss_middle_std": 0.7008822160102469,
+  "loss_end": 5.984631133318745,
+  "loss_end_std": 0.5995465624201491,
+  "per_style": {
+    "ambient": {
+      "loss": 5.729608485039244,
+      "cond_gain": 0.09525943309702772,
+      "tag_specificity": 0.08668157902169735,
+      "accuracy": 0.04921729288044128
+    },
+    "chillout": {
+      "loss": 5.908997956444235,
+      "cond_gain": 0.017468971364638385,
+      "tag_specificity": -0.0965563970453599,
+      "accuracy": 0.0465135223177426
+    },
+    "classical": {
+      "loss": 6.23473233561362,
+      "cond_gain": -0.02516226614675214,
+      "tag_specificity": -0.1372002940024099,
+      "accuracy": 0.04166009730749553
+    },
+    "easylistening": {
+      "loss": 6.260213476238829,
+      "cond_gain": -0.014991254517526337,
+      "tag_specificity": -0.12357703122225674,
+      "accuracy": 0.03928088337521662
+    },
+    "electronic": {
+      "loss": 5.84566131234169,
+      "cond_gain": -0.0826738178730011,
+      "tag_specificity": -0.136007159948349,
+      "accuracy": 0.04335695691406727
+    },
+    "jazz": {
+      "loss": 5.94380721067771,
+      "cond_gain": 0.17976625760396323,
+      "tag_specificity": 0.18010285573127943,
+      "accuracy": 0.040595157692829766
+    },
+    "lofi": {
+      "loss": 6.032008591820212,
+      "cond_gain": 0.35116442512063417,
+      "tag_specificity": 0.09378469691557043,
+      "accuracy": 0.03842025600812014
+    },
+    "newage": {
+      "loss": 6.0156330628828565,
+      "cond_gain": -0.10470992868596857,
+      "tag_specificity": -0.3017859025435014,
+      "accuracy": 0.04180366782979532
+    },
+    "other": {
+      "loss": 6.3041486740112305,
+      "cond_gain": -0.11114828927176339,
+      "tag_specificity": -0.15258056776864187,
+      "accuracy": 0.02618931247187512
+    },
+    "soundtrack": {
+      "loss": 6.231271346410115,
+      "cond_gain": -0.032677941852145724,
+      "tag_specificity": -0.1060279475318061,
+      "accuracy": 0.03493265983545118
+    }
+  }
+}

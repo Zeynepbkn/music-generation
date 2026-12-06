@@ -1,0 +1,67 @@
+{
+  "checkpoint": "experiments/transformer_style10/checkpoints/best.pt",
+  "step": 44000,
+  "sampling": {
+    "cfg_scale": 3.0,
+    "temperature": 1.1,
+    "top_k": 250
+  },
+  "total_seconds_condition": 180,
+  "prompts": 40,
+  "per_style": 4,
+  "gen_seconds": 30,
+  "seed": 0,
+  "chance_style_accuracy": 0.1,
+  "real": {
+    "usage_l0": 0.30673828125,
+    "entropy_l0": 0.7903986764620077,
+    "usage_l1": 0.39150390625,
+    "entropy_l1": 0.8403410669340697,
+    "usage_l2": 0.4005859375,
+    "entropy_l2": 0.8421168145051843,
+    "usage_l3": 0.3963134765625,
+    "entropy_l3": 0.8394699221783585,
+    "repeat_l0": 0.007945736434108527,
+    "ngram4_repeat_l0": 0.001827371695178845,
+    "style_correct": 0.375,
+    "js_own_style": 0.4843482111266798
+  },
+  "conditional": {
+    "usage_l0": 0.300244140625,
+    "entropy_l0": 0.7828330213464373,
+    "usage_l1": 0.35830078125,
+    "entropy_l1": 0.8211444924114737,
+    "usage_l2": 0.3808349609375,
+    "entropy_l2": 0.8309729499499345,
+    "usage_l3": 0.3805419921875,
+    "entropy_l3": 0.8313101783765827,
+    "repeat_l0": 0.012325581395348837,
+    "ngram4_repeat_l0": 0.0003110419906687395,
+    "style_correct": 0.425,
+    "js_own_style": 0.4952298288213126
+  },
+  "audio": {
+    "clips_per_kind": 40,
+    "measures": [
+      "pitch_change",
+      "chroma_clarity",
+      "quiet_fraction"
+    ],
+    "real": {
+      "pitch_change": 0.25136465169489386,
+      "chroma_clarity": 0.19562147508534783,
+      "quiet_fraction": 0.0038119195046439625,
+      "pitch_change_std": 0.06473629301665197,
+      "chroma_clarity_std": 0.06312469453039987,
+      "quiet_fraction_std": 0.018000834191746688
+    },
+    "conditional": {
+      "pitch_change": 0.19981620255857707,
+      "chroma_clarity": 0.16355622572466333,
+      "quiet_fraction": 0.023103715170278642,
+      "pitch_change_std": 0.06388467530530019,
+      "chroma_clarity_std": 0.08370543821816831,
+      "quiet_fraction_std": 0.04740001817988308
+    }
+  }
+}

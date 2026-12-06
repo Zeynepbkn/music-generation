@@ -1,0 +1,155 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; font-family: "Sora", "Segoe UI", sans-serif; color: #ece9ff; overflow: hidden; }
+  .wrap { position: relative; height: 100vh; border-radius: 20px; overflow: hidden;
+    background: radial-gradient(ellipse at center, #120d2e 0%, #07050f 75%); border: 1px solid rgba(180, 170, 255, 0.18); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .title { position: absolute; top: 14px; left: 18px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #b4afd6; }
+  .ui { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 12px;
+    background: rgba(12, 9, 30, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(180, 170, 255, 0.18); border-radius: 16px; padding: 8px 12px; }
+  button { width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; font-size: 18px; color: #0b0820; font-weight: 800;
+    background: linear-gradient(115deg, #61f4ff, #9b7bff 30%, #ff61d8 60%, #ffe27a 85%); background-size: 300% 100%;
+    animation: sheen 5s linear infinite; box-shadow: 0 0 22px rgba(255, 97, 216, .45); flex: none; }
+  button:focus-visible { outline: 2px solid #61f4ff; outline-offset: 3px; }
+  @keyframes sheen { to { background-position: 300% 0; } }
+  .bar { position: relative; flex: 1; height: 8px; border-radius: 8px; background: rgba(255, 255, 255, .08); cursor: pointer; }
+  .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 8px;
+    background: linear-gradient(90deg, #61f4ff, #9b7bff, #ff61d8); box-shadow: 0 0 12px rgba(97, 244, 255, .6); }
+  .time { font-variant-numeric: tabular-nums; font-size: 13px; color: #b4afd6; min-width: 92px; text-align: right; }
+  .vol { width: 80px; accent-color: #ff61d8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="c"></canvas>
+  <div class="title">__TITLE__</div>
+  <div class="ui">
+    <button id="play" aria-label="Çal / duraklat">▶</button>
+    <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+    <span class="time" id="time">0:00 / 0:00</span>
+    <input class="vol" id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Ses düzeyi">
+  </div>
+  <audio id="audio" preload="auto" src="data:__MIME__;base64,__SRC__"></audio>
+</div>
+<script>
+const audio = document.getElementById("audio"), canvas = document.getElementById("c"), g = canvas.getContext("2d");
+const playBtn = document.getElementById("play"), fill = document.getElementById("fill"), bar = document.getElementById("bar");
+const timeEl = document.getElementById("time"), vol = document.getElementById("vol");
+const GLYPHS = ["♪", "♫", "♬", "♩", "𝄞"];
+let ctx, analyser, freq, wave, notes = [], lastSpawn = 0, w = 0, h = 0, dpr = 1;
+
+function resize() {
+  dpr = window.devicePixelRatio || 1; w = canvas.clientWidth; h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resize); resize();
+
+function fmt(s) { if (!isFinite(s)) return "0:00"; const m = Math.floor(s / 60); return m + ":" + String(Math.floor(s % 60)).padStart(2, "0"); }
+
+function setupAudio() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = ctx.createMediaElementSource(audio);
+  analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.82;
+  src.connect(analyser); analyser.connect(ctx.destination);
+  freq = new Uint8Array(analyser.frequencyBinCount); wave = new Uint8Array(analyser.fftSize);
+}
+
+playBtn.onclick = async () => {
+  if (!ctx) setupAudio();
+  if (ctx.state === "suspended") await ctx.resume();
+  audio.paused ? audio.play() : audio.pause();
+};
+audio.onplay = () => playBtn.textContent = "❚❚";
+audio.onpause = audio.onended = () => playBtn.textContent = "▶";
+vol.oninput = () => audio.volume = vol.value; audio.volume = vol.value;
+bar.onclick = e => { const r = bar.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; };
+audio.ontimeupdate = audio.onloadedmetadata = () => {
+  fill.style.width = (audio.duration ? audio.currentTime / audio.duration * 100 : 0) + "%";
+  timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+};
+
+function spawn(cx, cy, r, energy) {
+  const a = Math.random() * Math.PI * 2;
+  notes.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, vx: Math.cos(a) * (0.6 + energy * 2.5), vy: Math.sin(a) * (0.6 + energy * 2.5) - 0.3,
+    life: 1, size: 16 + Math.random() * 18 + energy * 16, rot: (Math.random() - .5) * .6, spin: (Math.random() - .5) * .03,
+    hue: Math.random() * 360, glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)] });
+}
+
+function draw(now) {
+  const t = now / 1000, playing = analyser && !audio.paused;
+  const N = 128, bins = new Float32Array(N);
+  if (playing) {
+    analyser.getByteFrequencyData(freq); analyser.getByteTimeDomainData(wave);
+    for (let i = 0; i < N; i++) { const k = Math.floor(Math.pow(i / N, 1.7) * freq.length * 0.7); bins[i] = freq[k] / 255; }
+  } else {
+    for (let i = 0; i < N; i++) bins[i] = 0.12 + 0.08 * Math.sin(t * 1.6 + i * 0.35) * Math.sin(t * 0.7 + i * 0.11);
+  }
+  let bass = 0; for (let i = 0; i < 10; i++) bass += bins[i]; bass /= 10;
+
+  g.fillStyle = "rgba(6, 4, 16, 0.28)"; g.fillRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2 - 18, base = Math.min(w, h) * 0.2, r = base * (1 + bass * 0.18);
+
+  // holographic disc
+  const conic = g.createConicGradient ? g.createConicGradient(t * 0.6, cx, cy) : null;
+  if (conic) {
+    ["#61f4ff", "#9b7bff", "#ff61d8", "#ffe27a", "#79ffc8", "#61f4ff"].forEach((c, i, arr) => conic.addColorStop(i / (arr.length - 1), c));
+    g.globalAlpha = 0.16 + bass * 0.25; g.fillStyle = conic; g.beginPath(); g.arc(cx, cy, r * 0.92, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+  }
+  const core = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+  core.addColorStop(0, "rgba(255,255,255,0.10)"); core.addColorStop(1, "rgba(155,123,255,0)");
+  g.fillStyle = core; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+
+  // radial spectrum, mirrored
+  g.lineCap = "round"; g.shadowBlur = 14;
+  for (let s = 0; s < 2; s++) for (let i = 0; i < N; i++) {
+    const a = (s ? -1 : 1) * (i / N) * Math.PI - Math.PI / 2 + t * 0.15;
+    const len = 6 + bins[i] * base * 1.25, hue = (i / N * 300 + t * 50) % 360;
+    g.strokeStyle = g.shadowColor = `hsla(${hue}, 100%, 68%, ${0.55 + bins[i] * 0.45})`;
+    g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * (r + 4), cy + Math.sin(a) * (r + 4));
+    g.lineTo(cx + Math.cos(a) * (r + 4 + len), cy + Math.sin(a) * (r + 4 + len)); g.stroke();
+  }
+  g.shadowBlur = 0;
+
+  // waveform ring
+  if (playing) {
+    g.beginPath();
+    for (let i = 0; i <= 180; i++) {
+      const a = i / 180 * Math.PI * 2, v = (wave[Math.floor(i / 180 * (wave.length - 1))] - 128) / 128;
+      const rr = r * 0.78 + v * r * 0.25, x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+      i ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    g.strokeStyle = "rgba(236,233,255,0.55)"; g.lineWidth = 1.5; g.stroke();
+  }
+
+  // center clef
+  const grad = g.createLinearGradient(cx - 30, cy - 30, cx + 30, cy + 30);
+  grad.addColorStop(0, `hsl(${(t * 60) % 360}, 100%, 72%)`); grad.addColorStop(1, `hsl(${(t * 60 + 140) % 360}, 100%, 72%)`);
+  g.fillStyle = grad; g.font = `${Math.round(r * 0.75)}px serif`; g.textAlign = "center"; g.textBaseline = "middle";
+  g.shadowColor = "rgba(155,123,255,0.8)"; g.shadowBlur = 24; g.fillText("𝄞", cx, cy + 4); g.shadowBlur = 0;
+
+  // note particles: bursts on bass hits, a slow drizzle when idle
+  if ((playing && bass > 0.55 && now - lastSpawn > 120) || (!playing && now - lastSpawn > 900)) { spawn(cx, cy, r, playing ? bass : 0.1); lastSpawn = now; }
+  notes = notes.filter(n => n.life > 0);
+  for (const n of notes) {
+    n.x += n.vx; n.y += n.vy; n.vy -= 0.01; n.rot += n.spin; n.life -= 0.006;
+    g.save(); g.translate(n.x, n.y); g.rotate(n.rot); g.globalAlpha = Math.max(0, n.life);
+    g.fillStyle = `hsl(${(n.hue + t * 40) % 360}, 100%, 72%)`; g.shadowColor = g.fillStyle; g.shadowBlur = 16;
+    g.font = `${n.size}px serif`; g.fillText(n.glyph, 0, 0); g.restore();
+  }
+  g.globalAlpha = 1;
+
+  // drifting scan line
+  const sy = (t * 60) % (h + 80) - 40, scan = g.createLinearGradient(0, sy - 30, 0, sy + 30);
+  scan.addColorStop(0, "rgba(97,244,255,0)"); scan.addColorStop(0.5, "rgba(97,244,255,0.06)"); scan.addColorStop(1, "rgba(97,244,255,0)");
+  g.fillStyle = scan; g.fillRect(0, sy - 30, w, 60);
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

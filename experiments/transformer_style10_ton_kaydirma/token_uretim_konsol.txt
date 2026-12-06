@@ -1,0 +1,194 @@
+start tool=rubberband shifts=[-2, -1, 1, 2] train=3001 pending=3001 workers=7 checkpoint=experiments/vqvae_rvq4_x4_main/checkpoints/best.pt
+20/3001 tracks | 5.1 h shifted audio | 47x realtime | ETA ~17.2 h
+40/3001 tracks | 10.8 h shifted audio | 50x realtime | ETA ~16.1 h
+60/3001 tracks | 16.5 h shifted audio | 52x realtime | ETA ~15.3 h
+80/3001 tracks | 21.9 h shifted audio | 51x realtime | ETA ~15.3 h
+100/3001 tracks | 29.2 h shifted audio | 55x realtime | ETA ~14.3 h
+120/3001 tracks | 35.6 h shifted audio | 55x realtime | ETA ~14.0 h
+140/3001 tracks | 41.8 h shifted audio | 54x realtime | ETA ~14.2 h
+160/3001 tracks | 48.8 h shifted audio | 55x realtime | ETA ~13.8 h
+180/3001 tracks | 55.6 h shifted audio | 55x realtime | ETA ~13.8 h
+200/3001 tracks | 60.9 h shifted audio | 55x realtime | ETA ~13.7 h
+220/3001 tracks | 67.3 h shifted audio | 53x realtime | ETA ~14.0 h
+240/3001 tracks | 73.5 h shifted audio | 53x realtime | ETA ~14.0 h
+260/3001 tracks | 77.9 h shifted audio | 53x realtime | ETA ~13.6 h
+280/3001 tracks | 81.9 h shifted audio | 54x realtime | ETA ~13.4 h
+300/3001 tracks | 85.4 h shifted audio | 54x realtime | ETA ~13.3 h
+320/3001 tracks | 90.4 h shifted audio | 56x realtime | ETA ~12.9 h
+340/3001 tracks | 94.6 h shifted audio | 56x realtime | ETA ~12.7 h
+360/3001 tracks | 98.3 h shifted audio | 57x realtime | ETA ~12.5 h
+380/3001 tracks | 102.2 h shifted audio | 57x realtime | ETA ~12.3 h
+400/3001 tracks | 107.1 h shifted audio | 57x realtime | ETA ~12.2 h
+420/3001 tracks | 114.1 h shifted audio | 59x realtime | ETA ~11.8 h
+440/3001 tracks | 118.6 h shifted audio | 59x realtime | ETA ~11.8 h
+460/3001 tracks | 123.5 h shifted audio | 59x realtime | ETA ~11.6 h
+480/3001 tracks | 128.1 h shifted audio | 58x realtime | ETA ~11.7 h
+500/3001 tracks | 134.8 h shifted audio | 58x realtime | ETA ~11.7 h
+520/3001 tracks | 142.6 h shifted audio | 58x realtime | ETA ~11.5 h
+540/3001 tracks | 148.2 h shifted audio | 58x realtime | ETA ~11.4 h
+560/3001 tracks | 154.0 h shifted audio | 58x realtime | ETA ~11.3 h
+580/3001 tracks | 159.1 h shifted audio | 58x realtime | ETA ~11.2 h
+600/3001 tracks | 165.2 h shifted audio | 58x realtime | ETA ~11.1 h
+620/3001 tracks | 171.4 h shifted audio | 58x realtime | ETA ~11.0 h
+640/3001 tracks | 179.1 h shifted audio | 58x realtime | ETA ~10.9 h
+660/3001 tracks | 186.8 h shifted audio | 57x realtime | ETA ~10.8 h
+680/3001 tracks | 195.0 h shifted audio | 57x realtime | ETA ~10.7 h
+700/3001 tracks | 201.7 h shifted audio | 58x realtime | ETA ~10.5 h
+720/3001 tracks | 207.1 h shifted audio | 58x realtime | ETA ~10.4 h
+740/3001 tracks | 214.3 h shifted audio | 58x realtime | ETA ~10.2 h
+760/3001 tracks | 219.2 h shifted audio | 58x realtime | ETA ~10.2 h
+780/3001 tracks | 225.3 h shifted audio | 58x realtime | ETA ~10.1 h
+800/3001 tracks | 230.6 h shifted audio | 57x realtime | ETA ~10.0 h
+820/3001 tracks | 235.6 h shifted audio | 57x realtime | ETA ~10.0 h
+840/3001 tracks | 242.0 h shifted audio | 57x realtime | ETA ~9.9 h
+860/3001 tracks | 247.8 h shifted audio | 57x realtime | ETA ~9.9 h
+880/3001 tracks | 253.4 h shifted audio | 57x realtime | ETA ~9.8 h
+900/3001 tracks | 258.9 h shifted audio | 56x realtime | ETA ~9.7 h
+920/3001 tracks | 264.0 h shifted audio | 56x realtime | ETA ~9.6 h
+940/3001 tracks | 270.1 h shifted audio | 56x realtime | ETA ~9.5 h
+960/3001 tracks | 274.9 h shifted audio | 56x realtime | ETA ~9.4 h
+980/3001 tracks | 279.0 h shifted audio | 56x realtime | ETA ~9.4 h
+1000/3001 tracks | 282.8 h shifted audio | 56x realtime | ETA ~9.3 h
+1020/3001 tracks | 287.2 h shifted audio | 56x realtime | ETA ~9.2 h
+1040/3001 tracks | 291.7 h shifted audio | 56x realtime | ETA ~9.1 h
+1060/3001 tracks | 295.8 h shifted audio | 56x realtime | ETA ~9.1 h
+1080/3001 tracks | 299.8 h shifted audio | 56x realtime | ETA ~9.0 h
+1100/3001 tracks | 305.4 h shifted audio | 57x realtime | ETA ~8.8 h
+1120/3001 tracks | 310.0 h shifted audio | 57x realtime | ETA ~8.7 h
+1140/3001 tracks | 314.9 h shifted audio | 57x realtime | ETA ~8.7 h
+1160/3001 tracks | 321.4 h shifted audio | 57x realtime | ETA ~8.5 h
+1180/3001 tracks | 326.5 h shifted audio | 57x realtime | ETA ~8.4 h
+1200/3001 tracks | 331.1 h shifted audio | 57x realtime | ETA ~8.3 h
+1220/3001 tracks | 335.8 h shifted audio | 57x realtime | ETA ~8.3 h
+1240/3001 tracks | 340.7 h shifted audio | 57x realtime | ETA ~8.2 h
+1260/3001 tracks | 348.4 h shifted audio | 57x realtime | ETA ~8.0 h
+1280/3001 tracks | 353.8 h shifted audio | 57x realtime | ETA ~7.9 h
+1300/3001 tracks | 357.9 h shifted audio | 57x realtime | ETA ~7.8 h
+1320/3001 tracks | 362.4 h shifted audio | 57x realtime | ETA ~7.7 h
+1340/3001 tracks | 368.2 h shifted audio | 57x realtime | ETA ~7.6 h
+1360/3001 tracks | 373.5 h shifted audio | 57x realtime | ETA ~7.5 h
+1380/3001 tracks | 379.9 h shifted audio | 57x realtime | ETA ~7.4 h
+1400/3001 tracks | 386.5 h shifted audio | 58x realtime | ETA ~7.3 h
+1420/3001 tracks | 392.5 h shifted audio | 58x realtime | ETA ~7.2 h
+1440/3001 tracks | 398.3 h shifted audio | 58x realtime | ETA ~7.1 h
+1460/3001 tracks | 403.8 h shifted audio | 58x realtime | ETA ~7.0 h
+1480/3001 tracks | 409.7 h shifted audio | 57x realtime | ETA ~6.9 h
+1500/3001 tracks | 416.3 h shifted audio | 58x realtime | ETA ~6.8 h
+1520/3001 tracks | 421.9 h shifted audio | 58x realtime | ETA ~6.7 h
+1540/3001 tracks | 427.3 h shifted audio | 57x realtime | ETA ~6.6 h
+1560/3001 tracks | 432.2 h shifted audio | 57x realtime | ETA ~6.5 h
+1580/3001 tracks | 437.6 h shifted audio | 58x realtime | ETA ~6.4 h
+1600/3001 tracks | 443.0 h shifted audio | 58x realtime | ETA ~6.3 h
+1620/3001 tracks | 449.4 h shifted audio | 57x realtime | ETA ~6.2 h
+1640/3001 tracks | 455.3 h shifted audio | 57x realtime | ETA ~6.1 h
+1660/3001 tracks | 459.8 h shifted audio | 57x realtime | ETA ~6.0 h
+1680/3001 tracks | 464.7 h shifted audio | 57x realtime | ETA ~5.9 h
+1700/3001 tracks | 470.0 h shifted audio | 57x realtime | ETA ~5.9 h
+1720/3001 tracks | 475.4 h shifted audio | 57x realtime | ETA ~5.8 h
+1740/3001 tracks | 481.2 h shifted audio | 57x realtime | ETA ~5.7 h
+1760/3001 tracks | 487.6 h shifted audio | 57x realtime | ETA ~5.6 h
+1780/3001 tracks | 492.4 h shifted audio | 57x realtime | ETA ~5.5 h
+1800/3001 tracks | 495.8 h shifted audio | 57x realtime | ETA ~5.4 h
+1820/3001 tracks | 499.8 h shifted audio | 57x realtime | ETA ~5.3 h
+1840/3001 tracks | 505.3 h shifted audio | 57x realtime | ETA ~5.2 h
+1860/3001 tracks | 511.0 h shifted audio | 57x realtime | ETA ~5.1 h
+1880/3001 tracks | 515.9 h shifted audio | 57x realtime | ETA ~5.0 h
+1900/3001 tracks | 522.3 h shifted audio | 57x realtime | ETA ~4.9 h
+1920/3001 tracks | 528.6 h shifted audio | 57x realtime | ETA ~4.8 h
+1940/3001 tracks | 533.1 h shifted audio | 57x realtime | ETA ~4.7 h
+1960/3001 tracks | 538.6 h shifted audio | 57x realtime | ETA ~4.6 h
+1980/3001 tracks | 543.4 h shifted audio | 57x realtime | ETA ~4.5 h
+2000/3001 tracks | 547.8 h shifted audio | 57x realtime | ETA ~4.5 h
+2020/3001 tracks | 552.7 h shifted audio | 57x realtime | ETA ~4.4 h
+2040/3001 tracks | 557.8 h shifted audio | 57x realtime | ETA ~4.3 h
+2060/3001 tracks | 562.9 h shifted audio | 57x realtime | ETA ~4.2 h
+2080/3001 tracks | 567.5 h shifted audio | 57x realtime | ETA ~4.1 h
+2100/3001 tracks | 572.9 h shifted audio | 57x realtime | ETA ~4.0 h
+2120/3001 tracks | 578.7 h shifted audio | 57x realtime | ETA ~3.9 h
+2140/3001 tracks | 585.1 h shifted audio | 57x realtime | ETA ~3.8 h
+2160/3001 tracks | 590.5 h shifted audio | 57x realtime | ETA ~3.7 h
+2180/3001 tracks | 596.1 h shifted audio | 57x realtime | ETA ~3.6 h
+2200/3001 tracks | 600.2 h shifted audio | 57x realtime | ETA ~3.5 h
+2220/3001 tracks | 604.4 h shifted audio | 57x realtime | ETA ~3.5 h
+2240/3001 tracks | 608.6 h shifted audio | 57x realtime | ETA ~3.4 h
+2260/3001 tracks | 612.8 h shifted audio | 57x realtime | ETA ~3.3 h
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+2280/3001 tracks | 617.2 h shifted audio | 57x realtime | ETA ~3.3 h
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+[C:\vcpkg\buildtrees\mpg123\src\-66150af195.clean\src\libmpg123\id3.c:process_comment():587] error: No comment text / valid description?
+2300/3001 tracks | 621.3 h shifted audio | 57x realtime | ETA ~3.2 h
+2320/3001 tracks | 625.3 h shifted audio | 57x realtime | ETA ~3.1 h
+Note: Illegal Audio-MPEG-Header 0x50455441 at offset 7032143.
+Note: Trying to resync...
+Note: Hit end of (available) data during resync.
+2340/3001 tracks | 632.2 h shifted audio | 57x realtime | ETA ~3.0 h
+2360/3001 tracks | 638.3 h shifted audio | 57x realtime | ETA ~2.9 h
+2380/3001 tracks | 643.7 h shifted audio | 57x realtime | ETA ~2.8 h
+2400/3001 tracks | 649.2 h shifted audio | 57x realtime | ETA ~2.7 h
+2420/3001 tracks | 654.3 h shifted audio | 57x realtime | ETA ~2.6 h
+2440/3001 tracks | 659.9 h shifted audio | 57x realtime | ETA ~2.5 h
+2460/3001 tracks | 663.7 h shifted audio | 57x realtime | ETA ~2.4 h
+2480/3001 tracks | 668.9 h shifted audio | 57x realtime | ETA ~2.3 h
+2500/3001 tracks | 674.1 h shifted audio | 57x realtime | ETA ~2.2 h
+2520/3001 tracks | 678.1 h shifted audio | 57x realtime | ETA ~2.2 h
+2540/3001 tracks | 682.1 h shifted audio | 57x realtime | ETA ~2.1 h
+2560/3001 tracks | 686.8 h shifted audio | 57x realtime | ETA ~2.0 h
+2580/3001 tracks | 692.2 h shifted audio | 57x realtime | ETA ~1.9 h
+2600/3001 tracks | 696.7 h shifted audio | 57x realtime | ETA ~1.8 h
+2620/3001 tracks | 702.5 h shifted audio | 57x realtime | ETA ~1.7 h
+2640/3001 tracks | 707.1 h shifted audio | 57x realtime | ETA ~1.6 h
+2660/3001 tracks | 713.5 h shifted audio | 57x realtime | ETA ~1.5 h
+2680/3001 tracks | 717.6 h shifted audio | 57x realtime | ETA ~1.5 h
+2700/3001 tracks | 722.3 h shifted audio | 57x realtime | ETA ~1.4 h
+2720/3001 tracks | 727.3 h shifted audio | 57x realtime | ETA ~1.3 h
+2740/3001 tracks | 732.0 h shifted audio | 57x realtime | ETA ~1.2 h
+2760/3001 tracks | 737.5 h shifted audio | 57x realtime | ETA ~1.1 h
+2780/3001 tracks | 744.4 h shifted audio | 57x realtime | ETA ~1.0 h
+2800/3001 tracks | 749.3 h shifted audio | 57x realtime | ETA ~0.9 h
+2820/3001 tracks | 754.1 h shifted audio | 57x realtime | ETA ~0.8 h
+2840/3001 tracks | 759.5 h shifted audio | 57x realtime | ETA ~0.7 h
+2860/3001 tracks | 764.9 h shifted audio | 57x realtime | ETA ~0.6 h
+2880/3001 tracks | 770.7 h shifted audio | 57x realtime | ETA ~0.5 h
+2900/3001 tracks | 776.3 h shifted audio | 57x realtime | ETA ~0.4 h
+2920/3001 tracks | 782.3 h shifted audio | 57x realtime | ETA ~0.3 h
+2940/3001 tracks | 785.7 h shifted audio | 57x realtime | ETA ~0.3 h
+2960/3001 tracks | 789.8 h shifted audio | 57x realtime | ETA ~0.2 h
+2980/3001 tracks | 795.3 h shifted audio | 57x realtime | ETA ~0.1 h
+3000/3001 tracks | 800.6 h shifted audio | 57x realtime | ETA ~0.0 h
+3001/3001 tracks | 801.2 h shifted audio | 57x realtime | ETA ~0.0 h
+done 3001 tracks in 838.0 min

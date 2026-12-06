@@ -1,0 +1,97 @@
+﻿tracks=40 frames=646 old: cfg=3.0 T=1.0 top_k=250 | new: {'cfg_scale': 3.0, 'temperature': 1.0, 'top_k': 250}
+ambient_01 0.779 0.697
+ambient_02 0.641 0.644
+ambient_03 0.648 0.794
+ambient_04 0.718 0.808
+chillout_01 0.788 0.706
+chillout_02 0.655 0.657
+chillout_03 0.728 0.688
+chillout_04 0.765 0.755
+classical_01 0.769 0.748
+classical_02 0.775 0.77
+classical_03 0.738 0.716
+classical_04 0.723 0.707
+easylistening_01 0.653 0.646
+easylistening_02 0.939 0.949
+easylistening_03 0.661 0.6
+easylistening_04 0.937 1.039
+electronic_01 0.662 0.642
+electronic_02 0.649 0.676
+electronic_03 0.659 0.642
+electronic_04 0.672 0.642
+jazz_01 0.684 0.637
+jazz_02 0.71 0.736
+jazz_03 0.617 0.61
+jazz_04 0.705 0.683
+lofi_01 0.634 0.587
+lofi_02 0.648 0.646
+lofi_03 0.74 0.65
+lofi_04 0.776 0.758
+newage_01 0.616 0.61
+newage_02 0.806 0.816
+newage_03 0.674 0.662
+newage_04 0.683 0.627
+other_01 0.658 0.659
+other_02 0.68 0.668
+other_03 0.713 0.692
+other_04 0.766 0.765
+soundtrack_01 0.767 0.749
+soundtrack_02 0.665 0.666
+soundtrack_03 0.681 0.693
+soundtrack_04 0.721 0.698
+{
+  "old_checkpoint": "experiments/transformer_style10/checkpoints/best.pt",
+  "new_checkpoint": "experiments/asama2_nedensel_ince_seviye_modeli/checkpoints/best.pt",
+  "new_step": 56000,
+  "tracks": 40,
+  "seconds": 30,
+  "seed": 1,
+  "stft_to_gercek": {
+    "eski": 0.7125862886508305,
+    "yeni": 0.7034199198087057,
+    "p_yeni_vs_eski": 0.010628069954691455
+  },
+  "level1_match": {
+    "eski": 0.0035990711068734525,
+    "yeni": 0.005572755262255669,
+    "p_yeni_vs_eski": 0.002279425922663515
+  },
+  "level2_match": {
+    "eski": 0.0021284829126670957,
+    "yeni": 0.0016640866408124567,
+    "p_yeni_vs_eski": 0.3115208567947193
+  },
+  "level3_match": {
+    "eski": 0.0017414860194548965,
+    "yeni": 0.0015479875728487968,
+    "p_yeni_vs_eski": 0.6255180352955969
+  },
+  "pitch_change": {
+    "mean": {
+      "gercek": 0.25775798708200454,
+      "eski": 0.2405283436179161,
+      "yeni": 0.21892970614135265
+    },
+    "p_yeni_vs_eski": 2.822944225044921e-07,
+    "p_yeni_vs_gercek": 6.460686563514173e-08
+  },
+  "chroma_clarity": {
+    "mean": {
+      "gercek": 0.21087919542700745,
+      "eski": 0.19022192285005848,
+      "yeni": 0.1801737576099971
+    },
+    "p_yeni_vs_eski": 0.06414752090131515,
+    "p_yeni_vs_gercek": 5.371159204514697e-06
+  },
+  "quiet_fraction": {
+    "mean": {
+      "gercek": 0.002534829721362228,
+      "eski": 0.0030185758513931902,
+      "yeni": 0.0021478328173374613
+    },
+    "p_yeni_vs_eski": 0.140016503197169,
+    "p_yeni_vs_gercek": 0.28504940740261275
+  }
+}
+listening groups=40 -> experiments/asama2_nedensel_ince_seviye_modeli\dinleme\sayfa
