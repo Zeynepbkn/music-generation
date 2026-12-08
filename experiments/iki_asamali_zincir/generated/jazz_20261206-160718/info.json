@@ -1,0 +1,12 @@
+{
+  "engine": "zincir",
+  "style": "jazz",
+  "seed": 0,
+  "seconds": 20.0,
+  "besteci_step": 135903,
+  "seslestirici_step": 142248,
+  "besteci_steps": 50,
+  "besteci_cfg": 3.0,
+  "load_seconds": 17.6,
+  "generate_seconds": 7.0
+}

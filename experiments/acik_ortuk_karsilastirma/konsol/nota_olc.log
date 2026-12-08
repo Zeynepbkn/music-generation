@@ -1,0 +1,14 @@
+WARNING:root:Coremltools is not installed. If you plan to use a CoreML Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[coreml]'`
+WARNING:root:tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
+WARNING:root:Tensorflow is not installed. If you plan to use a TF Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[tf]'`
+nota_olc: gercek: nota F1 0.900, kare F1 0.952, kroma doğruluk 0.971
+nota_olc: vae_tavan: nota F1 0.507, kare F1 0.745, kroma doğruluk 0.855
+nota_olc: seslestirici: nota F1 0.510, kare F1 0.742, kroma doğruluk 0.837
+nota_olc: zincir: nota F1 0.466, kare F1 0.707, kroma doğruluk 0.826
+nota_olc: vae_tavan: OA ort 0.791
+nota_olc: seslestirici: OA ort 0.708
+nota_olc: zincir: OA ort 0.688
+nota_olc: v2b: OA ort 0.771
+nota_olc: v2: OA ort 0.739
+nota_olc: sifirdan: OA ort 0.752
+nota_olc exit 0

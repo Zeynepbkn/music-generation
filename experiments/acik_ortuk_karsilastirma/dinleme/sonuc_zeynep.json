@@ -1,0 +1,208 @@
+{
+  "preregistration_sha256": "00515de3dd20c3496add9496982dd9c7654e2e69de1628f8a4cab1ab5460501a",
+  "listener": "zeynep",
+  "complete_groups": 30,
+  "groups": 30,
+  "mean": {
+    "gercek": {
+      "melodi": 4.767,
+      "kalite": 4.8
+    },
+    "seslestirici": {
+      "melodi": 4.167,
+      "kalite": 3.567
+    },
+    "zincir": {
+      "melodi": 2.133,
+      "kalite": 1.967
+    },
+    "v2b": {
+      "melodi": 2.833,
+      "kalite": 2.6
+    },
+    "sifirdan": {
+      "melodi": 1.833,
+      "kalite": 1.667
+    }
+  },
+  "primary": {
+    "H1": {
+      "mean_diff": 1.333,
+      "ci95": [
+        0.867,
+        1.767
+      ],
+      "higher": 24,
+      "equal": 3,
+      "lower": 3,
+      "p": 9.251713772155577e-05,
+      "p_holm": 0.00018503427544311153,
+      "comparison": "seslestirici - v2b, melodi",
+      "outcome": "Açık yol daha iyi"
+    },
+    "H2": {
+      "mean_diff": -0.7,
+      "ci95": [
+        -1.167,
+        -0.167
+      ],
+      "higher": 5,
+      "equal": 5,
+      "lower": 20,
+      "p": 0.016994284908412722,
+      "p_holm": 0.016994284908412722,
+      "comparison": "zincir - v2b, melodi",
+      "outcome": "Örtük hizalama daha iyi"
+    }
+  },
+  "reported_exploratory": {
+    "zincir - sifirdan melodi": {
+      "mean_diff": 0.3,
+      "ci95": [
+        -0.2,
+        0.767
+      ],
+      "higher": 13,
+      "equal": 10,
+      "lower": 7,
+      "p": 0.24952398853579794
+    },
+    "v2b - sifirdan melodi": {
+      "mean_diff": 1.0,
+      "ci95": [
+        0.5,
+        1.533
+      ],
+      "higher": 18,
+      "equal": 7,
+      "lower": 5,
+      "p": 0.0017219949932982422
+    },
+    "seslestirici - zincir melodi": {
+      "mean_diff": 2.033,
+      "ci95": [
+        1.633,
+        2.433
+      ],
+      "higher": 27,
+      "equal": 3,
+      "lower": 0,
+      "p": 4.396600351913738e-06
+    },
+    "seslestirici - v2b kalite": {
+      "mean_diff": 0.967,
+      "ci95": [
+        0.5,
+        1.433
+      ],
+      "higher": 22,
+      "equal": 3,
+      "lower": 5,
+      "p": 0.0010523061221945657
+    },
+    "zincir - v2b kalite": {
+      "mean_diff": -0.633,
+      "ci95": [
+        -1.167,
+        -0.067
+      ],
+      "higher": 7,
+      "equal": 4,
+      "lower": 19,
+      "p": 0.048852436074969245
+    },
+    "seslestirici - gercek melodi": {
+      "mean_diff": -0.6,
+      "ci95": [
+        -1.033,
+        -0.167
+      ],
+      "higher": 4,
+      "equal": 10,
+      "lower": 16,
+      "p": 0.0204727084262311
+    },
+    "seslestirici - gercek kalite": {
+      "mean_diff": -1.233,
+      "ci95": [
+        -1.6,
+        -0.867
+      ],
+      "higher": 3,
+      "equal": 2,
+      "lower": 25,
+      "p": 2.8725094488442847e-05
+    },
+    "zincir - gercek melodi": {
+      "mean_diff": -2.633,
+      "ci95": [
+        -3.1,
+        -2.133
+      ],
+      "higher": 1,
+      "equal": 2,
+      "lower": 27,
+      "p": 4.178522346423816e-06
+    },
+    "zincir - gercek kalite": {
+      "mean_diff": -2.833,
+      "ci95": [
+        -3.233,
+        -2.367
+      ],
+      "higher": 1,
+      "equal": 0,
+      "lower": 29,
+      "p": 2.195265586500458e-06
+    },
+    "v2b - gercek melodi": {
+      "mean_diff": -1.933,
+      "ci95": [
+        -2.3,
+        -1.533
+      ],
+      "higher": 1,
+      "equal": 1,
+      "lower": 28,
+      "p": 3.3145740637765484e-06
+    },
+    "v2b - gercek kalite": {
+      "mean_diff": -2.2,
+      "ci95": [
+        -2.633,
+        -1.767
+      ],
+      "higher": 0,
+      "equal": 3,
+      "lower": 27,
+      "p": 4.7011506655841275e-06
+    },
+    "sifirdan - gercek melodi": {
+      "mean_diff": -2.933,
+      "ci95": [
+        -3.267,
+        -2.567
+      ],
+      "higher": 0,
+      "equal": 0,
+      "lower": 30,
+      "p": 1.2800247948698333e-06
+    },
+    "sifirdan - gercek kalite": {
+      "mean_diff": -3.133,
+      "ci95": [
+        -3.467,
+        -2.767
+      ],
+      "higher": 0,
+      "equal": 0,
+      "lower": 30,
+      "p": 1.1504884486040684e-06
+    }
+  },
+  "clips_with_one_score_for_all_questions": "99/150",
+  "decision": {
+    "H1": "Açık yol daha iyi",
+    "H2": "Örtük hizalama daha iyi"
+  }
+}

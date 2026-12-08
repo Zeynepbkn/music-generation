@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Açık / Örtük Karşılaştırma Dinlemesi · Oturum 2</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5f6b76; --line:#dcdcd4; --card:#fff; --accent:#2f6fb2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16191c; --fg:#e7e9ea; --muted:#9aa5af; --line:#30363c; --card:#1e2226; --accent:#7fb2ea; } }
+body { margin:0 auto; max-width:880px; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+header { position:sticky; top:0; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); z-index:1; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:30px 0 8px; } h3 { font-size:15px; margin:10px 0 4px; color:var(--accent); }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+.meta { color:var(--muted); font-size:13px; } audio { width:100%; } label { margin-right:10px; white-space:nowrap; display:inline-block; }
+.clip { margin:8px 0 12px; } .q { margin:2px 0; } .q b { display:inline-block; min-width:120px; font-weight:500; }
+.locked { color:var(--muted); font-style:italic; } table.scale { border-collapse:collapse; font-size:13px; margin:6px 0 10px; }
+table.scale td, table.scale th { border:1px solid var(--line); padding:2px 6px; text-align:left; }
+</style></head><body>
+<header><h1>Açık / Örtük Karşılaştırma Dinlemesi · Oturum 2</h1><div><span id="progress"></span> <span id="autosave" class="meta"></span></div></header>
+<p class="meta">Her grupta aynı stil için beş kesit var (V, W, X, Y, Z); sıraları her grupta rastgele. Kulaklıkla dinle.
+Her grupta <b>önce yalnızca melodiyi</b> puanla; beş kesitin melodisi puanlanınca aynı grubun <b>ses kalitesi</b>
+bölümü açılır. Kesitleri istediğin kadar tekrar dinleyebilirsin. Cevaplar otomatik olarak proje klasörüne kaydedilir.</p>
+<table class="scale"><tr><th>Puan</th><th>Melodi</th><th>Ses kalitesi</th></tr><tr><td>1</td><td>takip edilebilir melodi yok</td><td>çok bozuk / gürültülü</td></tr><tr><td>2</td><td>arada kısa melodi parçaları</td><td></td></tr><tr><td>3</td><td>melodi parçaları var ama dağınık</td><td>belirgin kusurlar var</td></tr><tr><td>4</td><td>çoğunlukla takip edilebilir melodi</td><td></td></tr><tr><td>5</td><td>tutarlı, takip edilebilir melodi</td><td>temiz, kusursuz</td></tr></table>
+<main id="list"></main>
+<script>
+const ITEMS = [{"id": "grup16", "style": "Lo-fi", "clips": [{"letter": "V", "file": "audio/grup16_V.wav"}, {"letter": "W", "file": "audio/grup16_W.wav"}, {"letter": "X", "file": "audio/grup16_X.wav"}, {"letter": "Y", "file": "audio/grup16_Y.wav"}, {"letter": "Z", "file": "audio/grup16_Z.wav"}]}, {"id": "grup17", "style": "Caz", "clips": [{"letter": "V", "file": "audio/grup17_V.wav"}, {"letter": "W", "file": "audio/grup17_W.wav"}, {"letter": "X", "file": "audio/grup17_X.wav"}, {"letter": "Y", "file": "audio/grup17_Y.wav"}, {"letter": "Z", "file": "audio/grup17_Z.wav"}]}, {"id": "grup18", "style": "Hafif müzik", "clips": [{"letter": "V", "file": "audio/grup18_V.wav"}, {"letter": "W", "file": "audio/grup18_W.wav"}, {"letter": "X", "file": "audio/grup18_X.wav"}, {"letter": "Y", "file": "audio/grup18_Y.wav"}, {"letter": "Z", "file": "audio/grup18_Z.wav"}]}, {"id": "grup19", "style": "Klasik", "clips": [{"letter": "V", "file": "audio/grup19_V.wav"}, {"letter": "W", "file": "audio/grup19_W.wav"}, {"letter": "X", "file": "audio/grup19_X.wav"}, {"letter": "Y", "file": "audio/grup19_Y.wav"}, {"letter": "Z", "file": "audio/grup19_Z.wav"}]}, {"id": "grup20", "style": "Lo-fi", "clips": [{"letter": "V", "file": "audio/grup20_V.wav"}, {"letter": "W", "file": "audio/grup20_W.wav"}, {"letter": "X", "file": "audio/grup20_X.wav"}, {"letter": "Y", "file": "audio/grup20_Y.wav"}, {"letter": "Z", "file": "audio/grup20_Z.wav"}]}, {"id": "grup21", "style": "Film müziği", "clips": [{"letter": "V", "file": "audio/grup21_V.wav"}, {"letter": "W", "file": "audio/grup21_W.wav"}, {"letter": "X", "file": "audio/grup21_X.wav"}, {"letter": "Y", "file": "audio/grup21_Y.wav"}, {"letter": "Z", "file": "audio/grup21_Z.wav"}]}, {"id": "grup22", "style": "Caz", "clips": [{"letter": "V", "file": "audio/grup22_V.wav"}, {"letter": "W", "file": "audio/grup22_W.wav"}, {"letter": "X", "file": "audio/grup22_X.wav"}, {"letter": "Y", "file": "audio/grup22_Y.wav"}, {"letter": "Z", "file": "audio/grup22_Z.wav"}]}, {"id": "grup23", "style": "New age", "clips": [{"letter": "V", "file": "audio/grup23_V.wav"}, {"letter": "W", "file": "audio/grup23_W.wav"}, {"letter": "X", "file": "audio/grup23_X.wav"}, {"letter": "Y", "file": "audio/grup23_Y.wav"}, {"letter": "Z", "file": "audio/grup23_Z.wav"}]}, {"id": "grup24", "style": "Ambient", "clips": [{"letter": "V", "file": "audio/grup24_V.wav"}, {"letter": "W", "file": "audio/grup24_W.wav"}, {"letter": "X", "file": "audio/grup24_X.wav"}, {"letter": "Y", "file": "audio/grup24_Y.wav"}, {"letter": "Z", "file": "audio/grup24_Z.wav"}]}, {"id": "grup25", "style": "Elektronik", "clips": [{"letter": "V", "file": "audio/grup25_V.wav"}, {"letter": "W", "file": "audio/grup25_W.wav"}, {"letter": "X", "file": "audio/grup25_X.wav"}, {"letter": "Y", "file": "audio/grup25_Y.wav"}, {"letter": "Z", "file": "audio/grup25_Z.wav"}]}, {"id": "grup26", "style": "Hafif müzik", "clips": [{"letter": "V", "file": "audio/grup26_V.wav"}, {"letter": "W", "file": "audio/grup26_W.wav"}, {"letter": "X", "file": "audio/grup26_X.wav"}, {"letter": "Y", "file": "audio/grup26_Y.wav"}, {"letter": "Z", "file": "audio/grup26_Z.wav"}]}, {"id": "grup27", "style": "Caz", "clips": [{"letter": "V", "file": "audio/grup27_V.wav"}, {"letter": "W", "file": "audio/grup27_W.wav"}, {"letter": "X", "file": "audio/grup27_X.wav"}, {"letter": "Y", "file": "audio/grup27_Y.wav"}, {"letter": "Z", "file": "audio/grup27_Z.wav"}]}, {"id": "grup28", "style": "Klasik", "clips": [{"letter": "V", "file": "audio/grup28_V.wav"}, {"letter": "W", "file": "audio/grup28_W.wav"}, {"letter": "X", "file": "audio/grup28_X.wav"}, {"letter": "Y", "file": "audio/grup28_Y.wav"}, {"letter": "Z", "file": "audio/grup28_Z.wav"}]}, {"id": "grup29", "style": "Film müziği", "clips": [{"letter": "V", "file": "audio/grup29_V.wav"}, {"letter": "W", "file": "audio/grup29_W.wav"}, {"letter": "X", "file": "audio/grup29_X.wav"}, {"letter": "Y", "file": "audio/grup29_Y.wav"}, {"letter": "Z", "file": "audio/grup29_Z.wav"}]}, {"id": "grup30", "style": "Lo-fi", "clips": [{"letter": "V", "file": "audio/grup30_V.wav"}, {"letter": "W", "file": "audio/grup30_W.wav"}, {"letter": "X", "file": "audio/grup30_X.wav"}, {"letter": "Y", "file": "audio/grup30_Y.wav"}, {"letter": "Z", "file": "audio/grup30_Z.wav"}]}];
+const QUESTIONS = [["melodi","Melodi"],["kalite","Ses kalitesi"]];
+const KEY = "acik-ortuk-oturum2";
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const clips = ITEMS.flatMap(i => i.clips.map(c => i.id + "_" + c.letter));
+function csvText() {
+  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  return [["id"].concat(QUESTIONS.map(q => q[0])).join(",")].concat(clips.map(c =>
+    [c].concat(QUESTIONS.map(q => saved[c + "|" + q[0]])).map(esc).join(","))).join("\n");
+}
+let timer = null;
+function push() { clearTimeout(timer); timer = setTimeout(() => { const st = document.getElementById("autosave");
+  fetch("kaydet", {method:"POST", headers:{"Content-Type":"text/csv; charset=utf-8"}, body: csvText()})
+    .then(r => { st.textContent = r.ok ? "✓ proje klasörüne kaydedildi" : "otomatik kayıt yapılamadı"; })
+    .catch(() => { st.textContent = "otomatik kayıt yok"; }); }, 400); }
+function player(file) { const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = file;
+  au.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => { if (a !== au) a.pause(); })); return au; }
+function radios(key, q, label, onchange) { const row = document.createElement("div"); row.className = "q";
+  const b = document.createElement("b"); b.textContent = label; row.appendChild(b);
+  for (const v of [1,2,3,4,5]) { const lab = document.createElement("label"); const r = document.createElement("input");
+    r.type = "radio"; r.name = key + "|" + q; r.checked = saved[key + "|" + q] === String(v);
+    r.addEventListener("change", () => { saved[key + "|" + q] = String(v); store(); onchange(); });
+    lab.append(r, " " + v); row.appendChild(lab); } return row; }
+const parts = [];
+function refresh() {
+  for (const p of parts) { const open = p.item.clips.every(c => saved[p.item.id + "_" + c.letter + "|melodi"]);
+    p.lock.style.display = open ? "none" : ""; p.body.style.display = open ? "" : "none"; }
+  document.getElementById("progress").textContent =
+    clips.filter(c => QUESTIONS.every(q => saved[c + "|" + q[0]])).length + " / " + clips.length + " kesit tamam";
+  push();
+}
+const list = document.getElementById("list");
+for (const it of ITEMS) {
+  const h = document.createElement("h2"); h.textContent = it.id + " · stil: " + it.style; list.appendChild(h);
+  const d = document.createElement("div"); d.className = "item";
+  const h1 = document.createElement("h3"); h1.textContent = "1. Melodi"; d.appendChild(h1);
+  for (const c of it.clips) { const key = it.id + "_" + c.letter, box = document.createElement("div"); box.className = "clip";
+    const l = document.createElement("div"); l.className = "meta"; l.textContent = c.letter;
+    box.append(l, player(c.file), radios(key, "melodi", "Melodi", refresh)); d.appendChild(box); }
+  const h2 = document.createElement("h3"); h2.textContent = "2. Ses kalitesi"; d.appendChild(h2);
+  const lock = document.createElement("div"); lock.className = "locked";
+  lock.textContent = "Önce bu gruptaki beş kesitin melodisini puanla."; d.appendChild(lock);
+  const body = document.createElement("div");
+  for (const c of it.clips) { const key = it.id + "_" + c.letter, box = document.createElement("div"); box.className = "clip";
+    const l = document.createElement("div"); l.className = "meta"; l.textContent = c.letter;
+    box.append(l, player(c.file), radios(key, "kalite", "Ses kalitesi", refresh));
+    body.appendChild(box); }
+  d.appendChild(body); parts.push({item: it, lock, body}); list.appendChild(d);
+}
+refresh();
+</script></body></html>

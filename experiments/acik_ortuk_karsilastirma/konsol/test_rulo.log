@@ -1,0 +1,10 @@
+WARNING:root:Coremltools is not installed. If you plan to use a CoreML Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[coreml]'`
+WARNING:root:tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
+WARNING:root:Tensorflow is not installed. If you plan to use a TF Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[tf]'`
+test_hazirla: rulo 297 test tracks, 297 to do -> C:\Users\zeyne\Desktop\music_creating_model_project\data\cache\basic_pitch_roll_25fps_v2\test
+test_hazirla: rulo 50/297
+test_hazirla: rulo 100/297
+test_hazirla: rulo 150/297
+test_hazirla: rulo 200/297
+test_hazirla: rulo 250/297
+test_hazirla: rulo 297/297

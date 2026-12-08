@@ -1,0 +1,167 @@
+{
+  "following": {
+    "gercek": {
+      "nota_f1": 0.899931863995933,
+      "kare_f1": 0.951537388900226,
+      "kroma_dogruluk": 0.9711875485323538,
+      "kroma_r": 0.9934958915552768,
+      "clips": 297
+    },
+    "vae_tavan": {
+      "nota_f1": 0.5066581569484343,
+      "kare_f1": 0.7453196193905487,
+      "kroma_dogruluk": 0.8549529445014143,
+      "kroma_r": 0.9507831790722053,
+      "clips": 297
+    },
+    "seslestirici": {
+      "nota_f1": 0.5098034587479315,
+      "kare_f1": 0.7416585814238887,
+      "kroma_dogruluk": 0.8368777515471986,
+      "kroma_r": 0.9435402574493912,
+      "clips": 297
+    },
+    "zincir": {
+      "nota_f1": 0.4661672398446421,
+      "kare_f1": 0.7073876490441796,
+      "kroma_dogruluk": 0.8255040307805347,
+      "kroma_r": 0.9349748324128383,
+      "clips": 297
+    }
+  },
+  "oa": {
+    "gercek": {
+      "nota_sayisi": 0.9262999413008888,
+      "perde_sayisi": 0.9326425990336787,
+      "perde_araligi": 0.9374769105645562,
+      "perde_araligi_ort": 0.9367959821764325,
+      "ioi_ort": 0.8414243616231799,
+      "cok_seslilik": 0.9404274742566907,
+      "perde_sinifi_entropisi": 0.9062121395966707
+    },
+    "vae_tavan": {
+      "nota_sayisi": 0.6750288512987511,
+      "perde_sayisi": 0.7676657945657062,
+      "perde_araligi": 0.8554196862967175,
+      "perde_araligi_ort": 0.8756577294675885,
+      "ioi_ort": 0.6797188003315855,
+      "cok_seslilik": 0.7606737369099988,
+      "perde_sinifi_entropisi": 0.922597284834651
+    },
+    "seslestirici": {
+      "nota_sayisi": 0.6477665405900862,
+      "perde_sayisi": 0.6333000035260152,
+      "perde_araligi": 0.6073633184615533,
+      "perde_araligi_ort": 0.788512433394524,
+      "ioi_ort": 0.6090648319435275,
+      "cok_seslilik": 0.8284214114397925,
+      "perde_sinifi_entropisi": 0.8412953157460761
+    },
+    "zincir": {
+      "nota_sayisi": 0.6247578133174637,
+      "perde_sayisi": 0.6111881341146208,
+      "perde_araligi": 0.6244797981676956,
+      "perde_araligi_ort": 0.7770626133140122,
+      "ioi_ort": 0.6133378100660087,
+      "cok_seslilik": 0.7917245899038223,
+      "perde_sinifi_entropisi": 0.7731791149879205
+    },
+    "v2b": {
+      "nota_sayisi": 0.6741886512628847,
+      "perde_sayisi": 0.7403516309118399,
+      "perde_araligi": 0.8486846724073199,
+      "perde_araligi_ort": 0.8451186872035688,
+      "ioi_ort": 0.6880056755770315,
+      "cok_seslilik": 0.7085426232188212,
+      "perde_sinifi_entropisi": 0.8954620030300958
+    },
+    "v2": {
+      "nota_sayisi": 0.5915226633968242,
+      "perde_sayisi": 0.7382053869140058,
+      "perde_araligi": 0.8483375505399479,
+      "perde_araligi_ort": 0.8119480842030066,
+      "ioi_ort": 0.6543727142501722,
+      "cok_seslilik": 0.6458396634025164,
+      "perde_sinifi_entropisi": 0.885781260153743
+    },
+    "sifirdan": {
+      "nota_sayisi": 0.7620464567254192,
+      "perde_sayisi": 0.870283920570323,
+      "perde_araligi": 0.757950154376371,
+      "perde_araligi_ort": 0.7150352622202074,
+      "ioi_ort": 0.4578459735345592,
+      "cok_seslilik": 0.8009839267403712,
+      "perde_sinifi_entropisi": 0.9011936639143647
+    }
+  },
+  "feature_means": {
+    "gercek": {
+      "nota_sayisi": 148.12457912457913,
+      "perde_sayisi": 24.531986531986533,
+      "perde_araligi": 48.76094276094276,
+      "perde_araligi_ort": 13.678932331385452,
+      "ioi_ort": 0.20067211516435027,
+      "cok_seslilik": 2.929258364136102,
+      "perde_sinifi_entropisi": 2.4714865570997255
+    },
+    "vae_tavan": {
+      "nota_sayisi": 201.22222222222223,
+      "perde_sayisi": 29.02020202020202,
+      "perde_araligi": 52.22895622895623,
+      "perde_araligi_ort": 13.922341245368768,
+      "ioi_ort": 0.1476382554801862,
+      "cok_seslilik": 3.6743496859717992,
+      "perde_sinifi_entropisi": 2.5570654221015716
+    },
+    "seslestirici": {
+      "nota_sayisi": 207.5185185185185,
+      "perde_sayisi": 32.35353535353536,
+      "perde_araligi": 58.57912457912458,
+      "perde_araligi_ort": 15.257790508132992,
+      "ioi_ort": 0.13629951952470168,
+      "cok_seslilik": 3.4191145692819753,
+      "perde_sinifi_entropisi": 2.6481172706003386
+    },
+    "zincir": {
+      "nota_sayisi": 209.32323232323233,
+      "perde_sayisi": 33.562289562289564,
+      "perde_araligi": 57.5993265993266,
+      "perde_araligi_ort": 14.7161144982838,
+      "ioi_ort": 0.13612541853406285,
+      "cok_seslilik": 3.426231663332402,
+      "perde_sinifi_entropisi": 2.727799510790473
+    },
+    "v2b": {
+      "nota_sayisi": 201.34343434343435,
+      "perde_sayisi": 30.74074074074074,
+      "perde_araligi": 52.69360269360269,
+      "perde_araligi_ort": 13.782327072189002,
+      "ioi_ort": 0.147059324526442,
+      "cok_seslilik": 3.8455347512921043,
+      "perde_sinifi_entropisi": 2.6102996967640357
+    },
+    "v2": {
+      "nota_sayisi": 216.2020202020202,
+      "perde_sayisi": 31.272727272727273,
+      "perde_araligi": 52.53872053872054,
+      "perde_araligi_ort": 13.96020948883354,
+      "ioi_ort": 0.1393930624059027,
+      "cok_seslilik": 4.046682868763126,
+      "perde_sinifi_entropisi": 2.606377141467082
+    },
+    "sifirdan": {
+      "nota_sayisi": 106.28619528619528,
+      "perde_sayisi": 22.151515151515152,
+      "perde_araligi": 41.387205387205384,
+      "perde_araligi_ort": 10.86629397370375,
+      "ioi_ort": 0.4301004416992227,
+      "cok_seslilik": 2.3881687673573033,
+      "perde_sinifi_entropisi": 2.550652409032311
+    }
+  },
+  "settings": {
+    "threshold": 0.3,
+    "min_frames": 2,
+    "onset_tolerance_s": 0.05
+  }
+}

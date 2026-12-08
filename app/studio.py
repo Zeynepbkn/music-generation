@@ -11,6 +11,7 @@ import random
 import re
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime
 
@@ -46,9 +47,10 @@ STYLE_LABELS = {
     "easylistening": "Hafif müzik", "electronic": "Elektronik", "jazz": "Caz",
     "lofi": "Lo-fi", "newage": "New age", "other": "Diğer", "soundtrack": "Film müziği",
 }
-SYSTEMS = {"renderer": "Flow renderer", "decoder": "VQ-VAE dekoder", "ace": "ACE-Step", "zincir": "İki aşamalı zincir"}
+SYSTEMS = {"renderer": "Flow renderer", "decoder": "VQ-VAE dekoder", "ace": "ACE-Step", "zincir": "İki aşamalı zincir",
+           "v2b": "Örtük hizalama (v2b)"}
 ENGINES = {"scratch": "Sıfırdan model (Transformer)", "ace": "Hazır model (ACE-Step 1.5)",
-           "zincir": "İki aşamalı zincir (deneysel)"}
+           "v2b": "Örtük hizalama · v2b (MIDI-REPA)", "zincir": "İki aşamalı zincir (deneysel)"}
 # 2nd track (experiments/hazir_model_pilotu): ACE-Step runs in its own environment, called as a subprocess.
 ACE_PYTHON = os.path.join(ROOT, "tools", "acestep_env", "Scripts", "python.exe")
 ACE_OUT = "experiments/hazir_model_pilotu/generated"
@@ -59,6 +61,8 @@ ACE_MODELS = {  # key: (label, adapter folder or "", LoRA scale); the first avai
 }
 # Two-stage chain (experiments/iki_asamali_zincir): composer -> sesleştirici, also in the ACE environment.
 ZINCIR_OUT = "experiments/iki_asamali_zincir/generated"
+# Implicit alignment (experiments/acik_ortuk_karsilastirma): style-only DiT trained with MIDI-REPA, also ACE environment.
+V2B_OUT = "experiments/acik_ortuk_karsilastirma/generated"
 ACE_STYLE_TEXT = {"ambient": "ambient", "chillout": "chillout", "classical": "classical",  # as in the LoRA captions
                   "easylistening": "easy listening", "electronic": "electronic", "jazz": "jazz",
                   "lofi": "lofi hip hop", "newage": "new age", "other": "instrumental", "soundtrack": "soundtrack"}
@@ -250,6 +254,12 @@ def track_view(folder, key):
                     ("Besteci adımı", f'{info["besteci_step"]:,}'.replace(",", ".")),
                     ("Sesleştirici adımı", f'{info["seslestirici_step"]:,}'.replace(",", ".")),
                     ("Üretim", f'{info["generate_seconds"]:.0f} sn')]))
+    elif info.get("engine") == "v2b":
+        html(f'<div class="chips"><span class="chip genre">{STYLE_LABELS.get(info["style"], info["style"])}</span></div>')
+        html(stats([("Süre", f'{info["seconds"]:.0f} sn'), ("Seed", info["seed"]),
+                    ("Model adımı", f'{info["model_step"]:,}'.replace(",", ".")),
+                    ("Örnekleme", f'{info["steps"]} adım · CFG {info["cfg_scale"]}'),
+                    ("Üretim", f'{info["generate_seconds"]:.0f} sn')]))
     else:
         html(chips(info["tags"]))
         html(stats([("Süre", f'{info["seconds"]:.0f} sn'), ("Seed", info["seed"]), ("CFG", info["cfg_scale"]),
@@ -318,52 +328,77 @@ def ace_models():
             if not adapter or os.path.exists(os.path.join(adapter, "adapter_model.safetensors"))]
 
 
+class GpuWorker:
+    """app/gpu_isci.py in the ACE environment, started once per Streamlit server: it keeps the models of the ACE
+    environment (ACE-Step, chain, v2b) on the GPU, so only the first track of an engine waits for loading."""
+
+    def __init__(self):
+        self.lock, self.proc = threading.Lock(), None
+
+    def start(self):
+        if self.proc is None or self.proc.poll() is not None:
+            self.proc = subprocess.Popen(
+                [ACE_PYTHON, os.path.join(APP_DIR, "gpu_isci.py")], cwd=ROOT, stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
+                env={**os.environ, "PYTHONIOENCODING": "utf-8"}, bufsize=1)
+
+    def loaded(self):
+        return self.proc is not None and self.proc.poll() is None
+
+    def run(self, request, on_stage):
+        """Send one request; calls on_stage(text) for every STAGE line; returns the info dict or raises RuntimeError."""
+        with self.lock:
+            self.start()
+            self.proc.stdin.write(json.dumps(request, ensure_ascii=False) + "\n")
+            self.proc.stdin.flush()
+            tail = []
+            for line in self.proc.stdout:
+                line = line.rstrip()
+                if line.startswith("STAGE "):
+                    on_stage(line[6:])
+                elif line.startswith("DONE "):
+                    return json.loads(line[5:])
+                elif line.startswith("ERROR "):
+                    raise RuntimeError("\n".join(tail[-10:] + [line[6:]]))
+                elif line and not line.startswith("READY "):
+                    tail = (tail + [line])[-12:]
+            raise RuntimeError("\n".join(tail + ["GPU işçisi kapandı; bir sonraki üretimde yeniden başlar."]))
+
+
+@st.cache_resource(show_spinner=False)
+def gpu_worker():
+    return GpuWorker()
+
+
+def worker_track(request, label, progress, status, bar):
+    status.html(equalizer(f"<b>Başlatılıyor…</b> {label}"))
+
+    def on_stage(stage):
+        status.html(equalizer(f"<b>{stage}…</b> {label}"))
+        bar.progress(progress.get(stage, 0.5), text=stage)
+
+    gpu_worker().run(request, on_stage)
+    return request["out"]
+
+
 def make_ace_track(model_key, caption, seconds, seed, name, status, bar):
-    """app/ace_uret.py in the ACE environment; its STAGE lines drive the progress bar."""
     label, adapter, scale = ACE_MODELS[model_key]
-    folder = os.path.join(ACE_OUT, name)
-    cmd = [ACE_PYTHON, os.path.join(APP_DIR, "ace_uret.py"), "--caption", caption, "--seconds", str(seconds),
-           "--seed", str(seed), "--out", folder, "--model", label]
-    if adapter:
-        cmd += ["--adapter", adapter, "--scale", str(scale)]
-    progress = {"Model yükleniyor": 0.05, "LoRA yükleniyor": 0.35, "Besteleniyor": 0.45, "Tamamlandı": 1.0}
-    status.html(equalizer(f"<b>ACE-Step başlatılıyor…</b> {label}"))
-    proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                            encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-    tail = []
-    for line in proc.stdout:
-        line = line.rstrip()
-        if line.startswith("STAGE "):
-            stage = line[6:]
-            status.html(equalizer(f"<b>{stage}…</b> {label}"))
-            bar.progress(progress.get(stage, 0.5), text=stage)
-        elif line:
-            tail = (tail + [line])[-12:]
-    if proc.wait() != 0 or not os.path.exists(os.path.join(folder, "ace.wav")):
-        raise RuntimeError("\n".join(tail))
-    return folder
+    request = {"engine": "ace", "caption": caption, "seconds": seconds, "seed": seed, "out": os.path.join(ACE_OUT, name),
+               "model": label, "adapter": adapter, "scale": scale}
+    return worker_track(request, label, {"Model yükleniyor": 0.05, "LoRA yükleniyor": 0.35, "Besteleniyor": 0.45,
+                                         "Tamamlandı": 1.0}, status, bar)
 
 
 def make_zincir_track(style, seed, name, status, bar):
-    """app/zincir_uret.py in the ACE environment; its STAGE lines drive the progress bar."""
-    folder = os.path.join(ZINCIR_OUT, name)
-    cmd = [ACE_PYTHON, os.path.join(APP_DIR, "zincir_uret.py"), "--style", style, "--seed", str(seed), "--out", folder]
-    progress = {"Model yükleniyor": 0.05, "Notalar besteleniyor": 0.5, "Seslendiriliyor": 0.8, "Tamamlandı": 1.0}
-    status.html(equalizer("<b>Zincir başlatılıyor…</b> besteci → sesleştirici"))
-    proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                            encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-    tail = []
-    for line in proc.stdout:
-        line = line.rstrip()
-        if line.startswith("STAGE "):
-            stage = line[6:]
-            status.html(equalizer(f"<b>{stage}…</b> iki aşamalı zincir"))
-            bar.progress(progress.get(stage, 0.5), text=stage)
-        elif line:
-            tail = (tail + [line])[-12:]
-    if proc.wait() != 0 or not os.path.exists(os.path.join(folder, "zincir.wav")):
-        raise RuntimeError("\n".join(tail))
-    return folder
+    request = {"engine": "zincir", "style": style, "seed": seed, "out": os.path.join(ZINCIR_OUT, name)}
+    return worker_track(request, "iki aşamalı zincir", {"Model yükleniyor": 0.05, "Notalar besteleniyor": 0.4,
+                                                        "Seslendiriliyor": 0.8, "Tamamlandı": 1.0}, status, bar)
+
+
+def make_v2b_track(style, seed, name, status, bar):
+    request = {"engine": "v2b", "style": style, "seed": seed, "out": os.path.join(V2B_OUT, name)}
+    return worker_track(request, "örtük hizalama (v2b)", {"Model yükleniyor": 0.05, "Besteleniyor": 0.4,
+                                                          "Sese çevriliyor": 0.9, "Tamamlandı": 1.0}, status, bar)
 
 
 def apply_preset():
@@ -399,8 +434,9 @@ if not torch.cuda.is_available():
     st.stop()
 engine = st.sidebar.radio("Yol", list(ENGINES), format_func=ENGINES.get, key="engine",
                           help="Sıfırdan: bu projede sıfırdan eğitilen model. Hazır: ACE-Step 1.5, "
-                               "verimizle LoRA ince ayarı yapılmış hâli. Zincir: besteci nota yazar, "
-                               "sesleştirici seslendirir (dinleme testini geçemedi).")
+                               "verimizle LoRA ince ayarı yapılmış hâli. Örtük hizalama (v2b): yalnızca stilden "
+                               "ses üreten DiT, eğitimde nota rulosuna hizalandı (MIDI-REPA). Zincir: besteci nota "
+                               "yazar, sesleştirici seslendirir.")
 
 
 def seed_input():
@@ -411,59 +447,73 @@ def seed_input():
     return col_seed.number_input("Seed", 0, 99999, key="seed")
 
 
-if engine == "zincir":
+LOAD_NOTE = ("Modeller ilk üretimde yüklenir ve arayüz açık kaldıkça GPU'da kalır; sonraki üretimler beklemeden "
+             "başlar. ACE-Step'e geçince zincir/v2b modelleri boşaltılır (ve tersi).")
+STYLE_ENGINES = {  # engine: (out folder, sidebar caption, make function, warning, footer)
+    "zincir": (ZINCIR_OUT, "Besteci (Aşama 2) → sesleştirici (Aşama 1), ikisi de en iyi kayıt.", make_zincir_track,
+               "Test setindeki kör dinlemede (8 Aralık 2026, 30 grup) zincir melodide örtük hizalamanın (v2b) "
+               "gerisinde kaldı: 2,13 / 2,83 (Holm p = 0,017). Sesleştirici notaları iyi takip ediyor; sorunun "
+               "kaynağı bestecinin yazdığı notalar (gerçek notalarla aynı sesleştirici 4,17 aldı).",
+               "İki aşamalı zincir: rulo difüzyonu besteci + nota koşullu sesleştirici (ACE VAE)"),
+    "v2b": (V2B_OUT, "acik_ortuk_karsilastirma · en iyi kayıt (EMA) · 120,2M parametre.", make_v2b_track,
+            "Test setindeki kör dinlemede (8 Aralık 2026, 30 grup) üretimde nota girdisi almayan sistemler içinde "
+            "melodisi en iyi olan: 2,83 (zincir 2,13, sıfırdan 1,83; gerçek müzik 4,77).",
+            "Örtük hizalama: yalnızca stil koşullu DiT + MIDI-REPA (ACE VAE gizil uzayı)"),
+}
+
+if engine in STYLE_ENGINES:
+    out_root, model_caption, make_fn, warning, footer = STYLE_ENGINES[engine]
     if not os.path.exists(ACE_PYTHON):
-        st.error("ACE ortamı bulunamadı (tools/acestep_env); zincir bu ortamda çalışıyor.")
+        st.error("ACE ortamı bulunamadı (tools/acestep_env); bu model o ortamda çalışıyor.")
         st.stop()
     with st.sidebar:
         st.markdown("## 🎛️ Model")
-        st.caption("Besteci (Aşama 2) → sesleştirici (Aşama 1), ikisi de en iyi kayıt.")
+        st.caption(model_caption)
         seed = seed_input()
-        st.caption("Her üretimde modeller yeniden yüklenir (~10 sn). Arka planda eğitim varsa GPU paylaşılır.")
+        st.caption(LOAD_NOTE)
 
     generate_tab, gallery_tab = st.tabs(["🎼  Üret", "🎧  Galeri"])
     with generate_tab:
         with st.container(key="holo-card-compose"):
             card_title("♫", "Stil seç")
-            st.warning("Deneysel: 6 Aralık 2026 kör dinlemesinde zincir melodide hibrit v2'nin gerisinde kaldı "
-                       "(2,00 / 3,25). Sorunun kaynağı bestecinin yazdığı notalar.")
+            (st.warning if engine == "zincir" else st.info)(warning)
             st.caption("Dinleme testiyle aynı ayar · 20 sn · 48 kHz mono · süre sabit (model 30 sn'lik pencereyle "
                        "eğitildi, ortadaki 5–25 sn tutulur)")
             styles = list(STYLE_LABELS)
-            st.session_state.setdefault("zincir_style", "jazz")
-            style = st.selectbox("🎷 Müzik türü", styles, format_func=STYLE_LABELS.get, key="zincir_style")
+            st.session_state.setdefault(f"{engine}_style", "jazz")
+            style = st.selectbox("🎷 Müzik türü", styles, format_func=STYLE_LABELS.get, key=f"{engine}_style")
             name = st.text_input("Klasör adı", placeholder=default_name([f"genre:{style}"]),
-                                 help=f"Çıktılar {ZINCIR_OUT}/<ad>/ altına kaydedilir.")
+                                 help=f"Çıktılar {out_root}/<ad>/ altına kaydedilir.", key=f"{engine}_name")
             go = st.button("✦  BESTELE  ✦", type="primary", width="stretch")
         if go:
             name = re.sub(r"[^\w\-]", "_", name.strip()) or default_name([f"genre:{style}"])
             with st.container(key="holo-card-progress"):
                 status, bar = st.empty(), st.progress(0.0, text="Hazırlanıyor")
                 try:
-                    folder = make_zincir_track(style, int(seed), name, status, bar)
+                    folder = make_fn(style, int(seed), name, status, bar)
                 except RuntimeError as error:
                     status.empty()
                     st.error("Üretim başarısız oldu (GPU belleği yetmemiş olabilir). Son satırlar:")
                     st.code(str(error) or "çıktı yok")
                     st.stop()
                 status.empty()
-            st.session_state["zincir_last"] = folder
+            st.session_state[f"{engine}_last"] = folder
             st.balloons()
-        last = st.session_state.get("zincir_last")
+        last = st.session_state.get(f"{engine}_last")
         if last and os.path.exists(os.path.join(last, "info.json")):
             with st.container(key="holo-card-result"):
                 card_title("♬", f"Yeni parça · {os.path.basename(last)}")
                 track_view(last, "last")
     with gallery_tab:
-        tracks = generated_tracks(ZINCIR_OUT)
+        tracks = generated_tracks(out_root)
         with st.container(key="holo-card-gallery"):
             card_title("♪", f"Üretilen parçalar ({len(tracks)})")
             if tracks:
                 pick = st.selectbox("Parça", tracks, format_func=os.path.basename)
                 track_view(pick, "gallery")
             else:
-                st.caption(f"{ZINCIR_OUT}/ altında henüz parça yok.")
-    html('<div class="footer">♪ İki aşamalı zincir: rulo difüzyonu besteci + nota koşullu sesleştirici (ACE VAE) ♪</div>')
+                st.caption(f"{out_root}/ altında henüz parça yok.")
+    html(f'<div class="footer">♪ {footer} ♪</div>')
     st.stop()
 
 if engine == "ace":
@@ -479,7 +529,7 @@ if engine == "ace":
                                  help="LoRA v2, 20 grupluk kör dinlemede ince ayarsız modelden stilde +0,45, kalitede "
                                       "+0,45 önde; fark istatistiksel olarak anlamlı değil.")
         seed = seed_input()
-        st.caption("Her üretimde model yeniden yüklenir (~30–60 sn). Arka planda eğitim varsa GPU paylaşılır.")
+        st.caption(LOAD_NOTE)
 
     generate_tab, gallery_tab = st.tabs(["🎼  Üret", "🎧  Galeri"])
     with generate_tab:
