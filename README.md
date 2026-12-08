@@ -22,17 +22,17 @@ Literatürde bunun bilinen çaresi, modele **sembolik (nota) bilgi** vermek. Bun
 
 ```mermaid
 flowchart LR
-    subgraph K["Kaskad yolu (cascaded route)"]
-        direction LR
-        S1(["Stil"]) --> C["Besteci<br/>(composer)"]
-        C -->|"piano roll"| SY["Nota koşullu sentezleyici<br/>(note-conditioned synthesizer)"]
-        SY --> V1["Donmuş VAE<br/>çözücü"] --> A1(["Ses"])
-    end
     subgraph H["Sembolik temsil hizalama (symbolic representation alignment)"]
         direction LR
         S2(["Stil"]) --> D["Hizalanmış model<br/>(aligned model)"]
         D --> V2["Donmuş VAE<br/>çözücü"] --> A2(["Ses"])
         R[/"Piano roll<br/>yalnızca eğitimde"/] -.->|"hizalama kaybı"| D
+    end
+    subgraph K["Kaskad yolu (cascaded route)"]
+        direction LR
+        S1(["Stil"]) --> C["Besteci<br/>(composer)"]
+        C -->|"piano roll"| SY["Nota koşullu sentezleyici<br/>(note-conditioned synthesizer)"]
+        SY --> V1["Donmuş VAE<br/>çözücü"] --> A1(["Ses"])
     end
 ```
 
@@ -60,19 +60,19 @@ nota bilgisinin nasıl verildiğinden gelir.
 
 ```mermaid
 flowchart LR
-    DATA[("3.597 enstrümantal parça<br/>10 stil, sanatçıya göre bölünmüş")]
+    DATA[("3.597 enstrümantal parça<br/>10 stil, sanatçıya göre bölündü")]
     DATA --> TR["Eğitim seti<br/>3.001 parça, 202,6 sa"]
-    DATA --> VA["Doğrulama seti<br/>299 parça<br/>ön deneyler"]
-    DATA --> TE[("Test seti<br/>297 parça<br/>son karşılaştırmaya kadar mühürlü")]
-    PRE["Ön kayıt<br/>karar kuralları ve seed'ler<br/>eğitimden önce yazıldı"] -.-> GEN
-    TR --> GEN["Hizalanmış model, sentezleyici, besteci<br/>aynı DiT omurgası, her biri 24 sa"]
-    GEN --> LIS["Kör dinleme testi<br/>30 grup × 5 kesit<br/>melodi ve ses kalitesi, 1–5"]
-    GEN --> OBJ["Nesnel ölçümler<br/>sistem başına 297 kesit"]
-    TE --> LIS
-    TE --> OBJ
-    LIS --> DEC["Wilcoxon + Holm<br/>RQ1 ve RQ2'nin cevabı"]
-    OBJ --> EXP["Melodi nerede kayboluyor?<br/>Ölçümler dinleyiciyle uyuşuyor mu?"]
-    PRE -.-> DEC
+    DATA --> VA["Doğrulama seti<br/>299 parça, ön deneyler"]
+    DATA --> TE[("Test seti, 297 parça<br/>son karşılaştırmaya<br/>kadar mühürlü")]
+    PRE["Ön kayıt<br/>karar kuralları eğitimden<br/>önce yazıldı"] -.-> GEN
+    TR --> GEN["Üç model, her biri 24 sa<br/>hizalanmış model, sentezleyici,<br/>besteci (aynı DiT omurgası)"]
+    GEN --> SON
+    TE --> SON
+    subgraph SON["Son karşılaştırma (test seti)"]
+        direction TB
+        LIS["Kör dinleme testi<br/>30 grup × 5 kesit"] --> DEC["RQ1 ve RQ2'nin cevabı<br/>(Wilcoxon + Holm)"]
+        OBJ["Nesnel ölçümler<br/>sistem başına 297 kesit"] --> EXP["Melodi nerede<br/>kayboluyor?"]
+    end
 ```
 
 - **Ön kayıt:** Karar kuralları, eşikler ve seed'ler eğitimden önce yazıldı; dosyanın SHA-256 özeti her eğitimin
@@ -126,13 +126,12 @@ flowchart LR
 ## Bu çalışma nasıl ilerledi?
 
 ```mermaid
-flowchart TD
-    A["1. Tamamen sıfırdan sistem<br/>VQ-VAE + Transformer + flow matching + Vocos<br/>melodi 1,65–2,15"] --> B
-    B["2. Ses kodlayıcıyı değiştir: hazır VAE + kendi DiT'imiz<br/>tını gerçeğe yaklaştı (KAD 162,9 → 28,6), melodi gelmedi<br/>→ darboğaz kodlayıcı değil, üretici"] --> C
-    C["3. Nota bilgisi ver: iki yol<br/>kaskad ve sembolik temsil hizalama<br/>ön deneyler doğrulama setinde"] --> D
-    D["4. Ön deneylerdeki sorunları düzelt<br/>nota rulosu gecikmesi, körleme, sayfa etkisi"] --> E
-    E["5. Son karşılaştırma: mühürlü test seti<br/>RQ1: kaskad yolu üstün (+1,33)<br/>RQ2: hizalama üstün (−0,70)"]
-    B -.-> F["Referans: hazır ACE-Step 1.5 + LoRA ince ayarı<br/>çok daha iyi müzik, ama başkasının<br/>ön eğitim verisiyle; LoRA kulakta kazanç getirmedi"]
+flowchart LR
+    A["<b>1. Sıfırdan sistem</b><br/>melodi 1,65–2,15"] --> B["<b>2. Hazır VAE + kendi DiT'imiz</b><br/>tını iyileşti, melodi gelmedi"]
+    B --> C["<b>3. Nota bilgisi: iki yol</b><br/>ön deneyler"]
+    C --> D["<b>4. Sorunlar düzeltildi</b><br/>rulo gecikmesi, körleme"]
+    D --> E["<b>5. Test seti</b><br/>RQ1: kaskad +1,33<br/>RQ2: hizalama üstün"]
+    B -.-> F["Referans: ACE-Step 1.5<br/>+ LoRA ince ayarı"]
 ```
 
 ### Sıfırdan sistem
