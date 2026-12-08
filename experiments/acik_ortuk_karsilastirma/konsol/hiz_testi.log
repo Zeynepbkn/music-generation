@@ -1,0 +1,1 @@
+egit: speed test 120.2M params, 0.674 s/step, GPU 12.6 GB -> max_steps = min(300000, floor(24 h / step)) = 128171

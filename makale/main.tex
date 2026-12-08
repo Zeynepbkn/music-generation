@@ -1,0 +1,1111 @@
+% Cascaded note-to-audio generation vs. symbolic representation alignment for melody under limited data.
+% Layout follows the IEEE Access research-article format (IEEEtran journal class).
+% Every number of this study comes from experiments/acik_ortuk_karsilastirma (see docs/makale_deneyler.md, section 4.22).
+% Every number quoted from other papers was checked on the publisher, Zenodo, Crossref or arXiv page on 2026-12-08.
+% Terminology (one term per concept): cascaded route / cascade; symbolic representation alignment / alignment /
+% aligned model; note-conditioned synthesizer / synthesizer; composer; piano roll; real notes / composed notes;
+% VAE reconstruction; style-only systems; transcription F1; melody accuracy; chroma correlation; overlapped area (OA).
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accessblue}{HTML}{00629B}
+\newcommand{\pr}{\ensuremath{\phantom{-}}}
+
+\begin{document}
+
+\title{Cascaded Note-to-Audio Generation Versus Symbolic Representation Alignment for Melody in Latent Music
+Diffusion Under Limited Data}
+
+\author{Zeynep~Bakano\u{g}ullar\i
+\thanks{Z. Bakano\u{g}ullar\i{} is with Gazi University, Ankara, T\"urkiye.}}
+
+\markboth{Sound Synthesis Course Project, 2026}%
+{Bakano\u{g}ullar\i: Cascade Versus Symbolic Representation Alignment for Melody Under Limited Data}
+
+\maketitle
+
+\begin{abstract}
+Music generators trained from scratch on a few hundred hours of audio often produce plausible timbre but no melody a
+listener can follow. Symbolic (note) information can be given to such a generator in two ways: at generation time, by
+composing notes and synthesizing audio from them (the cascaded route), or during training only, by aligning an intermediate
+layer of the generator to piano rolls (symbolic representation alignment, as in MIDI-REPA). This study compares the two
+routes under matched conditions: 3,001 instrumental tracks (202.6~h), 120M-parameter diffusion transformers trained
+from random initialization, one frozen pretrained variational autoencoder (VAE, from ACE-Step 1.5), and the same
+transcribed piano rolls, training budget and sampling settings. Two research questions are answered on the test set
+with a pre-registered blind listening test (30 groups of five clips rated together, one listener) and objective
+measures on 297 clips per system. RQ1 asks whether the cascaded route gives better melody when the real notes, i.e.,
+the notes transcribed from a real track, are given; it does, as the note-conditioned synthesizer received a melody
+rating 1.33 points higher than the aligned model on a 1--5 scale (95\% confidence interval $[0.87, 1.77]$,
+Holm-adjusted $p = 0.0002$) and played the notes as accurately as real audio passed through the VAE (note F1 0.510
+versus 0.507). RQ2 asks whether the cascade gives better melody when the notes must also be composed; it does not, as
+it received a melody rating 0.70 points lower than the aligned model (95\% confidence interval $[-1.17, -0.17]$,
+Holm-adjusted $p = 0.017$), mainly because the composed notes were poor, not because they were played badly.
+Distribution measures (FAD, KAD, KL-PaSST) reproduced the listener's ranking of the systems that generate from a style
+label alone, but, unlike the listener, placed the synthesizer below the aligned model. At this data and compute scale, with no notes at generation time,
+alignment is the better route.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Music generation, sound synthesis, latent diffusion, diffusion transformer, variational autoencoder, symbolic
+conditioning, representation alignment, note-conditioned synthesis, listening test, preregistration, limited data.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{R}{ecent} music generators produce high-quality audio, but they are trained on large corpora; MusicGen,
+for example, used 20,000~h of licensed music \cite{copet2023musicgen}. With a few hundred hours of data and one
+consumer GPU, a different problem appears: the generated audio may have convincing timbre, yet it rarely contains a
+melody that a listener can follow.
+
+This study started from that problem. We first built a system entirely from scratch on 3,001 instrumental tracks
+(202.6~h, ten styles): a vector-quantized variational autoencoder (VQ-VAE) tokenizer, a Transformer over the tokens, a
+flow-matching model that restores temporal detail, and a Vocos vocoder trained with generative adversarial network
+(GAN) losses \cite{siuzdak2024vocos}. In the blind listening test of this study (Section~\ref{sec:results}), its clips
+received a mean melody rating of 1.83 on a 1--5 scale, while real music received 4.77.
+
+A common remedy is to give the model symbolic (note) information, and there are two ways to do this. In the
+\emph{cascaded route}, called factorized modeling in \cite{hawthorne2019maestro}, generation passes through notes: a
+composer writes a piano roll and a note-conditioned synthesizer turns it into audio, as in Wave2Midi2Wave
+\cite{hawthorne2019maestro} and note-conditioned diffusion synthesis \cite{hawthorne2022spectrogram},
+\cite{maman2025multiaspect}. In \emph{symbolic representation alignment}, the generator receives no notes at
+generation time; instead, an intermediate layer is aligned to piano rolls during training. MIDI-REPA
+\cite{yu2026midirepa} introduced this method for text-to-music diffusion transformers, building on representation
+alignment (REPA) for image generation \cite{yu2025repa}. Below, the second route is called \emph{alignment} for
+short; the system that composes and then synthesizes is the \emph{cascade}, and the system trained with alignment is
+the \emph{aligned model}.
+
+Each route has a known weakness. A cascade passes the errors of its first stage to the second: in U-MusT, a unified
+model of score images, MIDI and audio, the cascade had higher onset F1 but worse Fr\'echet audio distance (FAD) than direct generation
+\cite{jung2026umust}. Alignment avoids this, but the generator must still find the melody itself. To our knowledge,
+the two routes have not been compared with the same data, model size and variational autoencoder (VAE), and
+MIDI-REPA reports no listening
+test.
+
+The question of this study is therefore: \emph{with limited data, should symbolic information be given to a music
+generator at generation time (cascaded route) or during training only (alignment) to obtain better melody?} It is
+split into two research questions:
+\begin{enumerate}
+\item \textbf{RQ1 --- Does the cascaded route give better melody when the real notes are given?} The note-conditioned
+synthesizer receives the piano roll transcribed from a real test track (the \emph{real notes}) and is compared with
+the aligned model. This gives an upper bound for the cascade: the melody it could reach with a perfect composer.
+\item \textbf{RQ2 --- Does the cascade give better melody when the notes must also be composed?} The composer writes
+the piano roll, the same synthesizer plays it, and the result is compared with the aligned model.
+\end{enumerate}
+
+The aligned model, the synthesizer and the composer share the same diffusion transformer (DiT) backbone and are
+trained from random initialization on the same data; the audio of the first two is decoded by the same frozen VAE. The answers come from a pre-registered blind listening test on the test set;
+objective measures on the same test set show where the differences arise. The contributions are:
+\begin{itemize}
+\item a matched comparison of the cascaded route and alignment for melody, with decision rules fixed before training;
+\item a decomposition of the cascade's melody deficit into composer and synthesizer errors, using transcription F1
+against the given piano roll, with real audio passed through the VAE as reference;
+\item evidence that distribution measures and the listener agree on the systems that generate from a style label
+alone but disagree on the note-conditioned synthesizer.
+\end{itemize}
+
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes the experimental design,
+Section~\ref{sec:results} presents the results, Section~\ref{sec:discussion} discusses them,
+Section~\ref{sec:limitations} lists the limitations and Section~\ref{sec:conclusion} concludes.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Cascades: Notes, Then Audio}
+Hawthorne \emph{et al.} \cite{hawthorne2019maestro} factorized piano music into transcription, symbolic generation and
+MIDI-conditioned synthesis. In their listening test, audio synthesized from real or transcribed MIDI was not
+significantly different from real recordings; the cascade with composed notes was not tested against real audio.
+Spectrogram diffusion \cite{hawthorne2022spectrogram} extended note-conditioned synthesis to many instruments and
+evaluated it by transcribing the generated audio: its transcription F1 (0.36) equaled that of real audio passed
+through its own spectrogram encoder and inverter (``Ground Truth Encoded'', 0.36), while raw audio reached 0.63. Kim
+\emph{et al.} \cite{kim2024guitar} found the same pattern for guitar (model 0.531, Ground Truth Encoded 0.569, raw audio 0.781). Maman \emph{et al.}
+\cite{maman2024performance}, \cite{maman2025multiaspect} trained diffusion synthesizers on real recordings whose note
+labels came from automatic transcription, the setting used for our synthesizer.
+
+Note and melody controls can also be given to a text-to-music model: MusicGen accepts a chromagram
+\cite{copet2023musicgen}, Music ControlNet a melody curve \cite{wu2024controlnet}, JASCO chords and melody
+\cite{tal2024jasco}. These systems take the control from existing audio or from the user; they do not compose it.
+When a model composes the intermediate representation, its errors propagate. U-MusT \cite{jung2026umust} compared a
+cascade with direct generation: the cascade had higher onset F1 (70.40\% versus 64.63\%, onset tolerance 100~ms) but worse FAD (0.137
+versus 0.081), which the authors attribute to upstream errors. Cascaded image diffusion \cite{ho2022cascaded} showed
+that such errors compound unless the conditioning input is corrupted during training, so that the second stage sees
+imperfect inputs.
+
+\subsection{Symbolic Representation Alignment}
+REPA \cite{yu2025repa} adds a loss that aligns projected hidden states of a diffusion transformer with features of a
+frozen pretrained encoder, which sped up training of image diffusion transformers by more than 17.5 times. ACE-Step
+\cite{gong2025acestep} used REPA in music, with self-supervised audio encoders as targets. MIDI-REPA
+\cite{yu2026midirepa} replaces the encoder features with transcribed piano rolls. On about 3,161~h of music, aligning
+an early layer of a 122M-parameter diffusion transformer reduced FAD by up to 6.2\% in its design study. With Basic
+Pitch piano rolls, the transcriber used in our study, the CLAP score (text--audio agreement) improved but FAD became slightly worse
+than the baseline without alignment (0.5363 versus 0.5275), which the authors attribute to noisy targets. MIDI-REPA
+reports no listening test and no melody measure.
+
+\subsection{Composers}
+The composer of a cascade is a symbolic music generator. Diffusion models have been applied to note sequences
+\cite{mittal2021symbolic} and to piano rolls \cite{min2023polyffusion}, and Transformers to event sequences
+\cite{huang2019musictransformer}. These models are usually trained on clean MIDI corpora. Our composer is trained only
+on piano rolls transcribed from the 3,001 training tracks, which is expected to make it the weak point of the cascade.
+
+\subsection{Latent Diffusion and Limited Data}
+Current audio generators run a diffusion model in the latent space of a pretrained autoencoder
+\cite{evans2024fast}, increasingly with a DiT backbone \cite{peebles2023dit},
+\cite{evans2025sao}. MusicLDM \cite{chen2024musicldm} addressed limited music data with beat-synchronous mixup, and for
+sound generation, fine-tuning a pretrained AudioLDM helped most when data were scarce \cite{yuan2023leveraging}. We use
+the frozen VAE of ACE-Step~1.5 \cite{gong2026acestep15} and train all generators from random initialization.
+
+\subsection{Comparison With This Study}
+Table~\ref{tab:literature} summarizes the closest works. None compares the two routes under one protocol, and only one
+rates note accuracy in a listening test \cite{kim2024guitar}.
+
+\begin{table*}[!t]
+\caption{Closest Works. Route: How Symbolic Information Reaches the Generator. FAD: Fr\'echet Audio Distance With
+VGGish, TRILL or CLAP Embeddings; KAD: Kernel Audio Distance; KL-PaSST: Kullback--Leibler Divergence of PaSST Label
+Distributions; CLAP Score: Text--Audio Similarity. Details in Table~\ref{tab:measures}.}
+\label{tab:literature}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Ref. & Route & Training data & Objective measures & Note measure & Listening test \\
+\midrule
+\cite{hawthorne2022spectrogram} & Cascaded route (notes $\rightarrow$ audio) & Paired multi-instrument sets & FAD-VGGish, FAD-TRILL & Transcription F1 & No \\
+\cite{maman2024performance} & Cascaded route (notes $\rightarrow$ audio) & Transcribed real recordings & FAD & Note F1 (onset 50 ms) & No \\
+\cite{kim2024guitar} & Cascaded route (notes $\rightarrow$ audio) & Guitar recordings & FAD-VGGish & Transcription F1 & Yes, note accuracy (17 listeners) \\
+\cite{wu2024controlnet} & Melody control (melody curve extracted from audio) & -- & FAD-VGGish & Melody accuracy & No formal test \\
+\cite{jung2026umust} & Cascaded route vs. direct generation & Score/MIDI/audio, 1,300+ h & FAD & Onset F1 & No \\
+\cite{yu2026midirepa} & Symbolic representation alignment & $\approx$3,161 h & FAD-CLAP, CLAP score & None & No \\
+\textbf{This work} & \textbf{Both routes, matched conditions} & \textbf{202.6 h} & \textbf{FAD, KAD, KL-PaSST, Audiobox} & \textbf{Transcription F1} & \textbf{Yes, melody (pre-registered)} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Experimental Design}
+Fig.~\ref{fig:design} shows the design. The data were split by artist into training, validation and test sets. Three
+generators were trained on the training set. The validation set was used for early stopping, for the threshold of the
+memorization check (a test for copied training data, Section~\ref{sec:objective}) and for the \emph{preliminary
+experiments}: earlier versions of the systems and listening tests run before the final design was fixed. The test set
+was sealed until the \emph{confirmatory comparison}, the final pre-registered comparison; all listening and objective
+results in Section~\ref{sec:results} were measured on it.
+Decision rules, thresholds and random seeds were written in a preregistration document \cite{nosek2018prereg} before
+training; its SHA-256 hash was logged with every run, and later changes were recorded with date and reason.
+
+The test set is used twice. The listening test answers RQ1 and RQ2. The objective measures do not enter the
+decisions; they show where the differences arise (for example, whether the cascade loses melody in the composer or in
+the synthesizer) and whether objective measures would have reached the same conclusion. Throughout, a \emph{track} is
+a whole recording, a \emph{clip} is a 20-s excerpt, and a \emph{group} is one set of five clips (one real clip and
+one clip of each of four generated systems) rated together. All generators are conditioned on a style label, one of
+the ten styles of the data. The aligned model, the cascade and the from-scratch system are called \emph{style-only
+systems}, because the style label is their only input.
+
+\begin{figure*}[!t]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=10mm, minimum width=26mm,
+              inner sep=3pt},
+  model/.style={box, fill=accessblue!12},
+  sealed/.style={box, fill=black!8},
+  out/.style={box, fill=accessblue!25},
+  arr/.style={-{Latex[length=2mm]}, thick},
+  darr/.style={-{Latex[length=2mm]}, thick, dashed, black!60}]
+\node[box]    (data) at (0, 0)      {3,597 instrumental tracks\\ten styles, artist-disjoint split};
+\node[box]    (tr)   at (5.0, 1.5)  {Training set\\3,001 tracks, 202.6 h};
+\node[box]    (va)   at (5.0, 0)    {Validation set, 299 tracks\\preliminary experiments};
+\node[sealed] (te)   at (5.0, -1.5) {Test set, 297 tracks\\sealed until the\\confirmatory comparison};
+\node[model]  (gen)  at (9.8, 1.5)  {Aligned model, synthesizer, composer\\same DiT backbone, 24 h each};
+\node[box]    (pre)  at (9.8, 3.1)  {Preregistration\\decision rules and seeds\\fixed before training};
+\node[box]    (lis)  at (14.6, 0.9) {Blind listening test\\30 groups $\times$ 5 clips\\melody, audio quality (1--5)};
+\node[box]    (obj)  at (14.6, -1.5){Objective measures\\297 clips per system};
+\node[out]    (dec)  at (19.4, 0.9) {Wilcoxon + Holm\\answers to RQ1, RQ2};
+\node[out]    (exp)  at (19.4, -1.5){Where melody is lost;\\agreement with the listener};
+\draw[arr] (data.east) -- ++(0.4,0) |- (tr.west);
+\draw[arr] (data.east) -- (va.west);
+\draw[arr] (data.east) -- ++(0.4,0) |- (te.west);
+\draw[arr] (tr) -- (gen);
+\draw[arr] (gen.east) -- ++(0.4,0) |- (lis.west);
+\draw[arr] (gen.east) -- ++(0.4,0) |- (obj.west);
+\draw[arr] (te.east) -- (obj.west);
+\draw[arr] (te.east) -- ++(1.0,0) |- ([yshift=-3mm]lis.west);
+\draw[arr] (lis) -- (dec);
+\draw[arr] (obj) -- (exp);
+\draw[darr] (pre.east) -| (dec.north);
+\draw[darr] (pre) -- (gen);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Experimental design. All generators are trained on the training set only. The test set is used only in the
+confirmatory comparison: for the listening test, which gives the pre-registered decisions, and for the objective
+measures, which show where the differences arise. DiT: diffusion transformer. Wilcoxon + Holm: Wilcoxon signed-rank
+test with Holm correction. Dashed arrows: fixed in the preregistration before training.}
+\label{fig:design}
+\end{figure*}
+
+\subsection{Dataset}
+The data are instrumental tracks in ten styles (ambient, chillout, classical, easy listening, electronic, jazz, lo-fi,
+new age, other, soundtrack), mainly from MTG-Jamendo, complemented by separately collected lo-fi tracks and Free Music
+Archive tracks admitted after listening. Vocal and unsuitable tracks were removed by listening. The split keeps the style
+proportions equal across sets and has no artist overlap (Table~\ref{tab:data}).
+
+\begin{table}[!t]
+\caption{Dataset Sizes. No Artist Appears in More Than One Split.}
+\label{tab:data}
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Split & Tracks & Hours \\
+\midrule
+Training & 3,001 & 202.6 \\
+Validation & 299 & 20.5 \\
+Test & 297 & 19.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{VAE Latent Space and Piano Rolls}
+All compared generators work in the latent space of the frozen VAE \cite{kingma2014vae} of ACE-Step~1.5
+\cite{gong2026acestep15}. It maps 48~kHz stereo audio to 64 channels at 25 frames per second. Latents are normalized
+per channel with training-set statistics; training windows are 30~s (750 frames), and the decoder's output is averaged
+to mono. The VAE is the only pretrained component that produces audio (Basic Pitch, also pretrained, only produces
+piano rolls), for three reasons. First, the decoding stages of the from-scratch system (flow-matching model and
+vocoder) limited its output: even when decoding tokens of real tracks, its clips received mean melody ratings of only
+3.35--3.60 in preliminary listening tests on the validation set. Second, a frozen VAE shared by all compared generators keeps the audio
+decoding constant, so differences between them come from the generators. Third, its reconstructions are close to the
+originals (Table~\ref{tab:objective}, VAE reconstruction). In the preliminary experiments, a 40.9M-parameter DiT
+trained in this latent space moved the audio much closer to the real distribution than the from-scratch system
+(kernel audio distance, KAD, 28.6 versus 162.9 on the validation set) but did not improve the mean melody rating (1.60
+versus 1.90; 20 validation groups; no significant difference). The VAE
+was therefore not the bottleneck for melody, which motivated the two routes compared here.
+
+The piano roll of a track is obtained with Basic Pitch \cite{bittner2022basicpitch}: its 88-key note posteriors are
+averaged over each 40-ms latent frame (25 frames/s), giving values in $[0, 1]$ for 750 frames $\times$ 88 keys per
+window. An earlier version of this pooling assumed a wrong frame rate, so its piano rolls lagged behind the audio by
+about 0.7\% of the elapsed time (about 0.35~s at 50~s); it was corrected for the three generators of the confirmatory
+comparison, while the preliminary aligned model (Section~\ref{sec:aligned}) still used it. Where a binary
+piano roll is needed, a key is active if its value exceeds 0.3.
+
+\subsection{Compared Systems}
+Fig.~\ref{fig:systems} and Table~\ref{tab:systems} show the compared systems, and Table~\ref{tab:components} separates
+the components trained here from the pretrained ones.
+
+\begin{figure*}[!t]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=9mm, minimum width=19mm,
+              inner sep=2pt},
+  model/.style={box, fill=accessblue!12},
+  frozen/.style={box, fill=black!8},
+  data/.style={box, dashed},
+  arr/.style={-{Latex[length=2mm]}, thick},
+  darr/.style={-{Latex[length=2mm]}, thick, dashed, black!60},
+  lab/.style={font=\footnotesize\bfseries, anchor=west}]
+% (a) symbolic representation alignment
+\node[lab] at (-1.1, 1.0) {(a) Symbolic representation alignment: aligned model};
+\node[data]   (s1) at (0, 0)    {Style};
+\node[model]  (d1) at (3.2, 0)  {DiT, 16 blocks\\120.2M parameters};
+\node[frozen] (v1) at (6.4, 0)  {Frozen VAE\\decoder};
+\node[box]    (a1) at (9.6, 0)  {Audio\\48 kHz};
+\node[data]   (r1) at (3.2, -1.7) {Binary piano roll\\training only};
+\draw[arr] (s1) -- (d1);
+\draw[arr] (d1) -- node[above, font=\scriptsize] {latents} (v1);
+\draw[arr] (v1) -- (a1);
+\draw[darr] (d1.south) -- node[right, font=\scriptsize, align=left] {output of block 4 projected\\to 88 keys, alignment loss} (r1.north);
+% (b) cascaded route
+\node[lab] at (-1.1, -3.0) {(b) Cascaded route: synthesizer with real notes (RQ1) and cascade (RQ2)};
+\node[data]   (s2) at (0, -4.2)    {Style};
+\node[model]  (c2) at (3.2, -4.2)  {Composer\\DiT, 120.1M parameters};
+\node[data]   (n2) at (6.4, -4.2)  {Piano roll\\750 frames $\times$ 88 keys};
+\node[model]  (m2) at (9.6, -4.2)  {Synthesizer\\DiT, 120.1M parameters};
+\node[frozen] (v2) at (12.8, -4.2) {Frozen VAE\\decoder};
+\node[box]    (a2) at (16.0, -4.2) {Audio\\48 kHz};
+\node[data]   (t2) at (6.4, -5.9)  {Real notes of a\\test track};
+\draw[arr] (s2) -- (c2);
+\draw[arr] (c2) -- node[above, font=\scriptsize] {RQ2} (n2);
+\draw[arr] (n2) -- (m2);
+\draw[arr] (m2) -- node[above, font=\scriptsize] {latents} (v2);
+\draw[arr] (v2) -- (a2);
+\draw[arr] (t2.east) -| node[pos=0.25, below, font=\scriptsize] {RQ1} (m2.south);
+\draw[arr] (s2.north) -- ++(0, 0.45) -| (m2.north);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Compared systems. All generators are diffusion transformers (DiTs) of the same size trained from random initialization on the same
+3,001 tracks; audio is decoded by the same frozen VAE. (a) The aligned model generates from the style alone; the piano
+roll is used only as a training target. (b) The note-conditioned synthesizer receives a piano roll: in RQ1 the real
+notes of a test track (the upper bound of the route), in RQ2 the composed notes (the cascade). Blue: trained here;
+gray: pretrained and frozen; dashed: data. Latents: the VAE's compressed representation of audio (64 channels, 25
+frames/s). Binary piano roll: the piano roll with keys above 0.3 set to 1 and all others to 0.}
+\label{fig:systems}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Compared Systems. Steps: Training Steps Reached Within the 24 h Budget.}
+\label{tab:systems}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}p{2.3cm}p{3.2cm}rr@{}}
+\toprule
+System & Input at generation & Params & Steps \\
+\midrule
+Aligned model & Style & 120.2M & 140,969 \\
+Synthesizer & Style + piano roll & 120.1M & 142,248 \\
+Composer & Style $\rightarrow$ piano roll & 120.1M & 135,903 \\
+Cascade & Style (composer $\rightarrow$ synthesizer) & 240.2M & -- \\
+From scratch & Style (tokens $\rightarrow$ audio) & 89.3M & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!t]
+\caption{Trained Versus Pretrained Components. Trained Here: From Random Initialization, on the 3,001 Training Tracks
+Only.}
+\label{tab:components}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}p{3.0cm}p{2.6cm}p{2.3cm}@{}}
+\toprule
+Component & Used by & Origin \\
+\midrule
+DiTs (aligned model, synthesizer, composer) & Compared systems & Trained here \\
+VQ-VAE, Transformer, flow-matching model, Vocos & From-scratch system & Trained here \\
+ACE-Step~1.5 VAE & Compared systems (latents to audio) & Pretrained, frozen \\
+Basic Pitch & Piano rolls & Pretrained, frozen \\
+VGGish, CLAP, PaSST, Audiobox Aesthetics & Objective measures only & Pretrained, frozen \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsubsection{Shared DiT Backbone}
+The aligned model, the synthesizer and the composer share one DiT backbone \cite{peebles2023dit}, written and trained for this study. Each 40-ms frame (64
+latent channels, or 88 keys for the composer) is projected to width 768 and given a learned positional embedding; one
+frame is one token. Sixteen Transformer blocks (12 heads, feed-forward width $4 \times 768$, dropout 0.1) use
+per-head RMS normalization of queries and keys, added after a preliminary generator diverged under bf16 training. The
+embedding of the time step $t$ and a learned style embedding (ten styles and a null token, which stands for ``no
+condition'' in classifier-free guidance) are summed into one
+condition vector, which modulates every block through adaptive layer normalization initialized to zero. Training uses
+AdamW (learning rate $10^{-4}$, cosine decay to $10^{-5}$, 5,000 warm-up steps), batch size 16, bf16 and an
+exponential moving average of the weights (decay 0.9995), and stops after 24~h on one GPU or after ten consecutive
+validation-loss evaluations (every 4,000 steps) without improvement.
+
+The training objective is the flow-matching loss with straight (rectified-flow) paths \cite{liu2023rectified},
+\cite{lipman2023flow}. For a latent sequence $x_1$, noise $\epsilon \sim \mathcal{N}(0, I)$ and a time step
+$t \in (0, 1)$, the model receives $x_t = t\,x_1 + (1-t)\,\epsilon$ and predicts the velocity:
+\begin{equation}
+\mathcal{L}_{\text{flow}} = \mathbb{E}\,\big\| v_\theta(x_t, t, c) - (x_1 - \epsilon) \big\|^2 ,
+\end{equation}
+where $c$ is the condition (the style, plus the piano roll for the synthesizer). For classifier-free guidance
+\cite{ho2022cfg}, the style is replaced by the null token with probability 0.15 during training (aligned model and
+composer); the synthesizer's probabilities are given below.
+
+\subsubsection{Aligned Model}
+\label{sec:aligned}
+The aligned model follows the MIDI-REPA recipe \cite{yu2026midirepa}. A projector $P$, a one-dimensional convolution ($768
+\rightarrow 88$ channels, kernel 3), maps the hidden states $h_f$ after block 4 of 16. The target $r_f$ is the binary
+piano roll, and the alignment loss is the negative cosine similarity over the set $A$ of frames that contain notes:
+\begin{equation}
+\mathcal{L}_{\text{align}} = -\frac{1}{|A|}\sum_{f \in A} \cos\big(P(h_f),\, r_f\big), \qquad
+\mathcal{L} = \mathcal{L}_{\text{flow}} + 0.5\,\mathcal{L}_{\text{align}}.
+\end{equation}
+An earlier version, the \emph{preliminary aligned model}, was trained for the preliminary experiments and is kept as
+a reference row; it used the uncorrected (lagging) piano rolls, a binary cross-entropy loss and a two-layer projector.
+
+\subsubsection{Note-Conditioned Synthesizer and Composer}
+The synthesizer is the DiT backbone with one extra input: the piano roll (values in $[0, 1]$) of the 30-s window, frame-aligned with the
+latents, is projected to width 768 and added to the input embedding of the same frame. Style and piano roll are each
+replaced by the null token with probability 0.10, and both together with probability 0.10. The synthesizer was trained
+only on piano rolls of real tracks. The composer is the DiT backbone applied to piano rolls (normalized per key) instead of
+latents; its only condition is the style, and it never sees audio. In the cascade, the composer's output is mapped back
+to $[0, 1]$ and passed to the synthesizer.
+
+\subsubsection{From-Scratch System}
+The from-scratch system is reported for reference and is not part of the hypotheses. It has no pretrained component:
+a VQ-VAE with four-level residual quantization (17.7M), a Transformer over the tokens (43.1M), a flow-matching model
+that restores temporal detail (14.9M) and a GAN-trained Vocos vocoder (13.6M) \cite{siuzdak2024vocos}.
+
+\subsubsection{Sampling}
+All DiT systems use the same fixed settings, not tuned by ear: 50 Euler steps, guidance scale 3.0 (against the
+prediction with all conditions replaced by the null token), a 30-s window of
+which the middle 20~s are kept, 48~kHz mono.
+
+\subsection{Listening Test}
+From the test set, three groups per style were drawn with a fixed seed (30 groups). Each group used two different
+tracks of the style: the real notes of one were given to the synthesizer, and the other provided the real clip, so
+that the listener could not identify the synthesizer's clip by a melody shared with the real clip. Each group had five clips: real, synthesizer (real
+notes), cascade, aligned model and from scratch. All clips are the middle 20~s of the middle 30-s window of a track
+(for generated clips, of the generated 30-s window); they were resampled to 44.1~kHz and normalized to
+$-20$ loudness units relative to full scale (LUFS) \cite{itu1770}. Within a group the clips were labeled with letters
+in random order, and the group order was shuffled.
+
+For each group, the listener first gave a melody rating to all five clips and then an audio-quality rating, both on a
+1--5 scale defined on the rating web page (melody: 1 = no melody that can be followed, 5 = a melody that can be
+followed from beginning to end; audio quality: 1 = very distorted or noisy, 3 = clear flaws, 5 = clean, flawless).
+
+H1 (RQ1) concerns the per-group difference in melody rating between the synthesizer with real notes and the aligned model;
+H2 (RQ2) concerns the difference between the cascade and the aligned model. Each was tested with a two-sided Wilcoxon
+signed-rank test \cite{wilcoxon1945}, and the two $p$-values were adjusted with the Holm procedure \cite{holm1979}.
+The pre-registered decision was ``cascaded route better'' if the adjusted $p < 0.05$ and the mean difference was at
+least $+0.5$, ``alignment better'' if $p < 0.05$ and the difference was at most $-0.5$, and ``no difference shown''
+otherwise. Confidence intervals (CIs) are bootstrap intervals over groups \cite{efron1979} (10,000 resamples). All
+other comparisons are exploratory and unadjusted.
+
+\subsection{Objective Measures}
+\label{sec:objective}
+Objective measures were computed after the listening test, on one clip per test track (297 clips per system; the
+style-only systems generate one clip with the style label of each track), with the real clip of the same window as
+reference. Here, unlike in the listening test, the synthesizer receives the real notes of the same track as the
+reference clip. Two
+reference rows are added: the \emph{VAE reconstruction}, each track's own latents decoded by the VAE (called ``Ground
+Truth Encoded'' in \cite{hawthorne2022spectrogram}), and the preliminary aligned model. Table~\ref{tab:measures} lists
+each measure, the question it answers here and earlier work that used it for the same purpose.
+
+\begin{table*}[!t]
+\caption{Objective Measures: What They Measure, Why They Are Used Here, and Earlier Use for the Same Purpose}
+\label{tab:measures}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}p{3.2cm}p{5.4cm}p{5.0cm}p{3.2cm}@{}}
+\toprule
+Measure & What it measures & Purpose in this study & Earlier use \\
+\midrule
+FAD-VGGish \cite{kilgour2019fad}, \cite{hershey2017cnn} & Fr\'echet distance between the VGGish embedding statistics of generated and real clips & How close each system's audio is to real music & \cite{copet2023musicgen}, \cite{chen2024musicldm}, \cite{hawthorne2022spectrogram} \\
+FAD-CLAP \cite{wu2023clap} & The same with a music-trained CLAP embedding (music\_audioset\_epoch\_15\_esc\_90.14) & The FAD variant that agreed best with listeners in \cite{gui2024adapting}, \cite{grotschla2025benchmarking} & \cite{yu2026midirepa} \\
+KAD \cite{chung2025kad} & Unbiased maximum mean discrepancy between CLAP embedding sets (larger\_clap\_music, $\times 1000$) & Less biased than FAD at 297 clips & \cite{zhang2025aesthetics} \\
+KL-PaSST \cite{koutini2022passt} & Kullback--Leibler (KL) divergence between the AudioSet label distribution of a clip and the mean of real clips of the same style & Whether the content (instruments, genre) matches the style & \cite{copet2023musicgen}, \cite{evans2025sao} \\
+Audiobox Aesthetics \cite{tjandra2025audiobox} & Predicted Production Quality (PQ), Content Enjoyment (CE), Content Usefulness (CU), 1--10 & Reference-free quality estimate, compared with the listener's audio-quality rating & \cite{zhang2025aesthetics} \\
+Transcription F1 \cite{raffel2014mireval} & Clip transcribed with Basic Pitch and compared with the piano roll it was given: note F1 (onset within 50 ms, same pitch, offsets ignored) and frame F1 & Whether the synthesizer plays the notes it receives; separates composer errors from synthesizer errors & \cite{hawthorne2022spectrogram}, \cite{maman2024performance}, \cite{kim2024guitar} \\
+Melody accuracy, chroma correlation & Share of frames, among those where both piano rolls have notes, whose strongest pitch class matches (adapted from \cite{wu2024controlnet}); Pearson correlation of the 12-bin chroma of both & The same question on the level of pitch classes & \cite{wu2024controlnet}, \cite{copet2023musicgen} \\
+Overlapped area (OA) \cite{yang2020evaluation} & Overlap of the distributions of seven note statistics (e.g., pitch range, inter-onset interval) of a system's clips with those of real clips & Whether the notes of style-only systems are distributed like real music & \cite{yang2020evaluation} \\
+Memorization check & Number of clips whose highest CLAP similarity to a training window exceeds the 99th percentile of validation tracks & Rules out that a good result comes from copying training data & \cite{chen2024musicldm}, \cite{evans2025sao} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+The OA used here compares the per-clip feature distributions directly, a simplification of the distance-based OA of
+\cite{yang2020evaluation}. FAD-VGGish, FAD-CLAP, KAD and KL-PaSST are called \emph{distribution measures} below. For
+the distribution measures, the real row compares one half of the real clips with the other half (about 148 clips
+each), whereas each system is compared with all 297 real clips; it is a rough reference for a perfect system, not a
+strict lower bound.
+
+\section{Results}
+\label{sec:results}
+
+All systems were trained and run on one NVIDIA GeForce RTX 5060 Ti (16~GB). The validation flow-matching loss of the
+aligned model reached 1.0802 (preliminary aligned model: 1.0871; Fig.~\ref{fig:training}), with no divergence or early
+stop. Its validation alignment loss reached $-0.699$, i.e., a mean cosine similarity of 0.70 between the projection
+after block 4 and the binary piano roll. A pre-registered sanity check, meant to stop a run that produces no music,
+required the mean Audiobox PQ of ten generated clips to be at least 0.5 above that of Gaussian-noise latents decoded
+by the VAE (5.428). After two hours, at step 12,000, it failed (PQ 5.813, threshold 5.928). Two changes followed: the check was repeated at step 16,000, the step
+at which the preliminary aligned model had been checked, and, before the repeated result was known, it was decided that
+the check would no longer stop training. At step 16,000 the aligned model passed (5.929; preliminary aligned model:
+5.955). Both changes are in the preregistration change log.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/training_curves.pdf}
+\caption{Validation flow-matching loss of the aligned model and of the preliminary aligned model (the earlier version
+trained with lagging piano rolls). Both were trained for
+140,969 steps.}
+\label{fig:training}
+\end{figure}
+
+\subsection{Listening Test: Answers to RQ1 and RQ2}
+All 30 groups were complete. Table~\ref{tab:means} and Fig.~\ref{fig:scores} give the mean ratings,
+Table~\ref{tab:hyp} the pre-registered decisions, and Fig.~\ref{fig:paired} the per-group differences.
+
+\begin{table}[!t]
+\caption{Mean Ratings of the Blind Listening Test (1--5, 30 Groups, Test Set)}
+\label{tab:means}
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+System & Melody & Audio quality \\
+\midrule
+Real & 4.77 & 4.80 \\
+Synthesizer (real notes) & 4.17 & 3.57 \\
+\textbf{Aligned model} & \textbf{2.83} & \textbf{2.60} \\
+Cascade & 2.13 & 1.97 \\
+From scratch & 1.83 & 1.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/listening_scores.pdf}
+\caption{Mean melody and audio-quality ratings (1--5, 5 = best) with 95\% bootstrap confidence intervals over the 30
+groups.}
+\label{fig:scores}
+\end{figure}
+
+\begin{table*}[!t]
+\caption{Pre-Registered Decisions (Melody, Two-Sided Wilcoxon, Holm Adjustment Over H1 and H2). A Decision Required
+Holm $p < 0.05$ and a Mean Difference of at Least 0.5 Points. CI: Bootstrap Confidence Interval. Higher / Equal /
+Lower: Number of Groups in Which the First System Was Rated Higher, Equal or Lower.}
+\label{tab:hyp}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llccccl@{}}
+\toprule
+Hypothesis & Difference & Mean & 95\% CI & Higher / equal / lower & Holm $p$ & Decision \\
+\midrule
+H1 (RQ1) & Synthesizer (real notes) $-$ aligned model & $+1.33$ & $[\pr0.87, \pr1.77]$ & 24 / 3 / 3 & 0.0002 & Cascaded route better \\
+H2 (RQ2) & Cascade $-$ aligned model & $-0.70$ & $[-1.17, -0.17]$ & \pr5 / 5 / 20 & 0.017 & Alignment better \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/paired_differences.pdf}
+\caption{Per-group differences in melody rating for H1 (synthesizer with real notes minus aligned model, RQ1) and H2 (cascade minus aligned model, RQ2). Bars: number of groups with each difference (blue: first system rated higher; orange: lower; gray: equal). Dashed
+line: mean; gray band: 95\% bootstrap confidence interval; the values above each panel give the mean and this
+interval.}
+\label{fig:paired}
+\end{figure}
+
+\textbf{RQ1.} With the real notes of a test track, the synthesizer's mean melody rating (4.17) was the closest of all
+generated systems to real music (4.77) and was above the aligned model in 24 of 30 groups. The cascaded route is better when the real notes are
+given.
+
+\textbf{RQ2.} With composed notes, the cascade's mean melody rating (2.13 versus 2.83) was below the aligned model's in
+20 of 30 groups. Alignment is
+better when the notes must also be composed.
+
+The exploratory comparisons in Table~\ref{tab:explore} locate where the cascade loses melody. The synthesizer with real notes was above
+the cascade in 27 of 30 groups and below it in none; these two systems differ only in where the notes come from. The
+aligned model was also above the from-scratch system ($+1.00$), whereas the cascade was not significantly above the
+from-scratch system (melody $+0.30$, $p = 0.25$).
+
+\begin{table}[!t]
+\caption{Exploratory Comparisons (Unadjusted, Two-Sided Wilcoxon)}
+\label{tab:explore}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Comparison & Mean [95\% CI] & H / E / L & $p$ \\
+\midrule
+Synthesizer $-$ cascade, melody & $+2.03$ [1.63, 2.43] & 27 / 3 / 0 & $<$0.0001 \\
+Aligned model $-$ from scratch, melody & $+1.00$ [0.50, 1.53] & 18 / 7 / 5 & 0.002 \\
+Cascade $-$ from scratch, melody & $+0.30$ [$-$0.20, 0.77] & 13 / 10 / 7 & 0.25 \\
+Synthesizer $-$ aligned model, audio quality & $+0.97$ [0.50, 1.43] & 22 / 3 / 5 & 0.001 \\
+Cascade $-$ aligned model, audio quality & $-0.63$ [$-$1.17, $-$0.07] & 7 / 4 / 19 & 0.049 \\
+Synthesizer $-$ real, melody & $-0.60$ [$-$1.03, $-$0.17] & 4 / 10 / 16 & 0.020 \\
+Synthesizer $-$ real, audio quality & $-1.23$ [$-$1.60, $-$0.87] & 3 / 2 / 25 & $<$0.0001 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{1mm}
+\footnotesize Synthesizer: with real notes. CI: bootstrap confidence interval. H / E / L: groups with higher / equal / lower rating. All other systems are
+below real music in both ratings ($p < 0.0001$).
+\end{table}
+
+\subsection{Objective Measures}
+Table~\ref{tab:objective} gives the distribution measures and Audiobox Aesthetics, and Table~\ref{tab:notes} the
+transcription F1, melody accuracy, chroma correlation and OA. Table~\ref{tab:published} places the main values next to
+those reported by earlier work for the same purpose. Absolute values are not comparable across studies, because data,
+embeddings, transcribers and clip counts differ; only the patterns are compared.
+
+\begin{table*}[!t]
+\caption{Distribution Measures and Audiobox Aesthetics on the Test Set (297 Clips per System). Real: Half A Against
+Half B for the Distribution Measures, All 297 Real Clips for PQ, CE, CU and Flagged Clips. Arrows: Direction of Better
+Values. Row Labels and Abbreviations Are Explained Below the Table.}
+\label{tab:objective}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Source & FAD-VGGish $\downarrow$ & FAD-CLAP $\downarrow$ & KAD $\downarrow$ & KL-PaSST $\downarrow$ & PQ $\uparrow$ &
+CE $\uparrow$ & CU $\uparrow$ & Flagged clips \\
+\midrule
+Real & 0.679 & 0.100 & \pr0.5 & 0.55 & 7.75 & 7.27 & 7.67 & \pr9 \\
+VAE reconstruction & 0.620 & 0.127 & $-$0.6 & 0.46 & 7.81 & 7.37 & 7.73 & \pr8 \\
+Synthesizer (real notes) & 2.274 & 0.394 & 18.9 & 0.50 & 7.79 & 7.16 & 7.69 & \pr1 \\
+Cascade & 2.853 & 0.464 & 16.5 & 0.52 & 7.37 & 6.85 & 7.28 & \pr2 \\
+\textbf{Aligned model} & \textbf{1.336} & \textbf{0.255} & \textbf{\pr3.8} & \textbf{0.42} & 7.57 & 7.25 & 7.55 & \pr9 \\
+Aligned (preliminary) & 1.344 & 0.256 & \pr8.0 & 0.43 & 7.50 & 7.18 & 7.51 & 13 \\
+From scratch & 3.746 & 0.642 & 96.6 & 0.82 & 6.90 & 5.94 & 7.06 & 55 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{1mm}
+\footnotesize Real: for the distribution measures, one half of the real clips compared with the other half. VAE reconstruction: each real track's own latents decoded by the VAE, the best the VAE allows. Aligned (preliminary): the earlier aligned model of the preliminary experiments, trained with lagging piano rolls. FAD-VGGish, FAD-CLAP: Fr\'echet audio distance with VGGish or CLAP embeddings. KAD: kernel audio distance
+($\times 1000$; can be slightly negative because the estimate is unbiased). KL-PaSST: Kullback--Leibler divergence
+between the PaSST AudioSet label distribution of a clip and the mean of real clips of the same style. PQ, CE, CU:
+Audiobox Aesthetics Production Quality, Content Enjoyment and Content Usefulness (1--10). Flagged clips: clips whose
+highest CLAP similarity to a training window exceeds the 99th percentile of validation tracks (memorization check).
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Transcription F1, Melody Accuracy and Chroma Correlation (Output Against the Given Piano Roll), and
+Overlapped Area (OA) of Note Statistics With Real Clips (1 = Identical Distributions)}
+\label{tab:notes}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{Against the given piano roll} & & \multicolumn{3}{c}{OA with real clips} \\
+Source & Note F1 & Frame F1 & Melody accuracy & Chroma corr. & & Pitch range & Inter-onset interval & Mean of seven \\
+\midrule
+Real & 0.900 & 0.952 & 0.971 & 0.993 & & 0.937 & 0.841 & 0.917 \\
+VAE reconstruction & 0.507 & 0.745 & 0.855 & 0.951 & & 0.855 & 0.680 & 0.791 \\
+Synthesizer (real notes) & 0.510 & 0.742 & 0.837 & 0.944 & & 0.607 & 0.609 & 0.708 \\
+Cascade (vs. composed notes) & 0.466 & 0.707 & 0.826 & 0.935 & & 0.624 & 0.613 & 0.688 \\
+Aligned model & -- & -- & -- & -- & & 0.849 & 0.688 & 0.771 \\
+Aligned (preliminary) & -- & -- & -- & -- & & 0.848 & 0.654 & 0.739 \\
+From scratch & -- & -- & -- & -- & & 0.758 & 0.458 & 0.752 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{1mm}
+\footnotesize Given piano roll: the notes the system received (the real notes, or the composed notes for the cascade); the output is transcribed with Basic Pitch and compared with it.
+Note F1: notes found with the same pitch and an onset within 50 ms. Frame F1: agreement of active keys frame by frame.
+Melody accuracy: share of frames, among those where both piano rolls have notes, whose strongest pitch class matches.
+Chroma corr.: correlation of the 12 pitch-class profiles over time. VAE reconstruction: each real track's own latents decoded by the VAE, the best the VAE allows. Aligned (preliminary): the earlier aligned model of the preliminary experiments, trained with lagging piano rolls.  The left block applies only to systems that receive a piano roll. Real clips score below 1 because the
+transcriber reads the same audio in two ways (the 20-s cut and the whole track). OA: for each of seven note
+statistics (note count, number of distinct pitches, pitch range, mean absolute pitch interval, mean inter-onset interval,
+polyphony and pitch-class entropy), the area shared by the distribution of a system's clips and that of real clips
+\cite{yang2020evaluation}; two of the seven and their mean are shown. OA measures whether the notes are distributed
+like those of real music, not whether they form a melody.
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Our Results Next to Earlier Results Obtained With the Same Measure for the Same Purpose. Values Are Not
+Directly Comparable Across Studies (Different Data, Embeddings, Transcribers and Sample Sizes). FAD: Fr\'echet Audio
+Distance; PQ: Audiobox Aesthetics Production Quality. Model: The Note-Conditioned Synthesizer of That Study; Ground Truth
+Encoded: Real Audio Passed Through That Study's Encoder and Decoder; Raw Audio: The Original Recordings; Style-Only
+Systems: Systems That Generate From the Style Alone.}
+\label{tab:published}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}p{2.7cm}p{3.6cm}p{5.0cm}p{5.0cm}@{}}
+\toprule
+Purpose & Study & Earlier result & This study \\
+\midrule
+Does a note-conditioned synthesizer play the given notes? & Hawthorne \emph{et al.} \cite{hawthorne2022spectrogram} & Transcription F1: model 0.36, Ground Truth Encoded 0.36, raw audio 0.63 & Note F1: synthesizer 0.510, VAE reconstruction 0.507, real audio 0.900 \\
+& Kim \emph{et al.} \cite{kim2024guitar} & Model 0.531, Ground Truth Encoded 0.569, raw audio 0.781 & \\
+How far is real audio from itself after encoding and decoding? & Hawthorne \emph{et al.} \cite{hawthorne2022spectrogram} & FAD-VGGish: Ground Truth Encoded 0.51, model 1.00 & FAD-VGGish: VAE reconstruction 0.620, real half A vs.\ half B 0.679 \\
+Cascade versus direct generation & U-MusT \cite{jung2026umust} & Cascade: higher onset F1 (70.40 vs.\ 64.63), worse FAD (0.137 vs.\ 0.081) & Cascade: lower melody rating ($-0.70$), worse FAD-CLAP (0.464 vs.\ 0.255) \\
+Does Audiobox PQ rank real music first? & Zhang \emph{et al.} \cite{zhang2025aesthetics} & PQ: real 6.93, JASCO 7.80 & PQ: real 7.75, synthesizer 7.79 \\
+Do objective measures and listeners rank systems alike? & Vinay and Lerch \cite{vinay2022evaluating} & DDSP best on 7 of 8 measures (FAD 1.15 vs.\ 7.95), no listener preference ($p = 0.629$) & Synthesizer behind the aligned model on all four distribution measures, ahead in audio quality in 22 of 30 groups \\
+& Huang \emph{et al.} \cite{huang2025aligning} & Kendall $\tau = 0.14$ between FAD and human ranking & Same order for style-only systems, different for the synthesizer \\
+Is training data copied? & MusicLDM \cite{chen2024musicldm} & 43.0\% of outputs above CLAP similarity 0.9 to training data & Aligned model: 9 of 297 clips flagged, as many as real clips (9) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\textbf{Transcription F1.} The synthesizer plays the given notes as well as the VAE allows: its note F1 (0.510) and
+frame F1 (0.742) equal those of the VAE reconstruction (0.507, 0.745). Earlier note-conditioned synthesizers showed
+the same pattern: Hawthorne \emph{et al.} reached the transcription F1 of their Ground Truth Encoded audio (0.36
+versus 0.36) \cite{hawthorne2022spectrogram}, and Kim \emph{et al.} came close to it (0.531 versus 0.569)
+\cite{kim2024guitar}. In all three studies the attainable transcription F1 is limited by the encoding of the audio, not by
+the synthesizer. The cascade plays the composed notes almost as accurately (note F1 0.466 against the composed notes), so its
+melody deficit lies mainly in the composed notes themselves.
+
+\textbf{Distribution measures.} The aligned model is the generated system closest to real music on all four measures
+(FAD-VGGish 1.336, FAD-CLAP 0.255, KAD 3.8, KL-PaSST 0.42). The VAE reconstruction is about as close to real music as one
+half of the real clips is to the other, so the VAE itself adds little distance; Hawthorne \emph{et al.} also found
+that encoding alone gives a nonzero distance (FAD-VGGish 0.51 for Ground Truth Encoded audio versus 1.00 for their model)
+\cite{hawthorne2022spectrogram}. The
+synthesizer and the cascade are farther from the real distribution than the aligned model, although the synthesizer
+received higher ratings. A similar split between the onset F1 of a cascade and its FAD was reported for U-MusT
+\cite{jung2026umust}.
+
+\textbf{Audiobox Aesthetics.} PQ places the synthesizer (7.79) above real music (7.75), whereas the listener gave real
+music the higher audio-quality rating in 25 of 30 groups. Zhang \emph{et al.} also found real MusicCaps clips scored
+below several generators (PQ 6.93 versus 7.80 for JASCO), and reported weak agreement of these predictions with human
+preference (Spearman about 0.2) \cite{zhang2025aesthetics}.
+
+\textbf{Memorization check.} The aligned model had as many flagged clips as the real test clips (9 of 297), and the
+synthesizer and the cascade fewer. The from-scratch system had 55, which suggests that part of its output is close to
+training material.
+
+\subsection{Agreement Between Objective Measures and the Listener}
+With at most five systems, a correlation coefficient is not meaningful, so rankings are compared.
+For the style-only systems, the listener's order (aligned model $>$ cascade $>$ from scratch) is reproduced by all four
+distribution measures and by PQ, CE and CU. The PQ order of the four generated systems also equals the order of their
+audio-quality ratings (synthesizer $>$ aligned model $>$ cascade $>$ from scratch), although a random order of four
+systems matches with probability $1/24 \approx 4\%$. The disagreements all concern the synthesizer: it received the highest
+melody and audio-quality ratings among the generated systems, but it is behind the aligned model on all four
+distribution measures. The OA, which describes note statistics rather than audio, does not reproduce the listener's
+order: it places the from-scratch system (0.752) above both the cascade (0.688) and the synthesizer (0.708), although
+the from-scratch system received the lowest melody rating; these statistics describe counts and ranges, not whether
+the notes form a melody.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why the Two Routes Diverge}
+The cascaded route works when the notes are good: with the real notes of a track, the synthesizer reaches the
+transcription F1 of the VAE reconstruction and the melody rating closest to real music. The cascade fails mainly in its
+first stage. The same synthesizer, with the same seeds and settings, loses 2.03 points of melody rating when the notes
+come from the composer, while still playing those notes almost as accurately. In the preliminary experiments, composed
+notes rendered as simple synthesized tones, without any learned audio model, already received far lower melody ratings
+than real notes rendered the same way (2.40 versus 4.00; 20 validation groups; $p = 0.0014$). Part of the loss is also in synthesis: the synthesizer was trained only on piano rolls of real
+tracks and receives composed piano rolls at generation time, which is consistent with its lower PQ on composed notes
+(7.37 versus 7.79). This is the compounding error described for cascades \cite{ho2022cascaded}, \cite{jung2026umust}.
+
+The aligned model does not depend on a separate composer and was the only style-only system whose melody rating was
+clearly above that of the from-scratch system. This difference cannot be attributed to the alignment alone: the two
+systems also differ in how audio is decoded (pretrained VAE versus their own VQ-VAE, flow-matching model and vocoder),
+sampling rate and model type, and no baseline without the alignment loss was trained
+at this size. With Basic Pitch targets, MIDI-REPA found a gain in CLAP score but not in FAD \cite{yu2026midirepa},
+so the effect of the alignment itself remains to be isolated.
+
+\subsection{Objective Measures Versus the Listener}
+Distribution measures agreed with the listener only among the style-only systems. For the synthesizer they disagreed
+with both listener ratings (melody and audio quality), although the VAE reconstruction of the same tracks is about as close to real music as real
+clips are to each other. The cause of the synthesizer's distance from the real distribution (timbre, guidance or style conditioning) was not
+studied. The
+result agrees with reports that FAD follows human judgment of generated music only weakly \cite{huang2025aligning},
+\cite{vinay2022evaluating} and that it depends on the embedding and the sample size \cite{gui2024adapting}. For the
+melody question of this study, only the listening test gave an answer.
+
+\subsection{Pretrained Reference}
+Before the confirmatory comparison, a large pretrained model, ACE-Step~1.5 \cite{gong2026acestep15}, was evaluated as
+a reference in three pre-registered blind listening tests of 20 validation groups each, without fine-tuning and with
+low-rank adaptation (LoRA) adapters trained on our data. Without fine-tuning, it was rated 2.0--2.3 points above the
+from-scratch system in melody, audio-quality and style ratings ($p \le 0.0003$); the style rating, asked only in these
+tests, judged how well a clip matched the requested style. Fine-tuning added no audible gain. The first
+LoRA adapter, trained on 200 training tracks (20 per style, 60~s each), received a style rating 1.75 points lower than
+the unmodified model (Holm $p = 0.0008$). The same adapter with its weights scaled by 0.5 was not significantly better
+than the unmodified model (style $+0.45$, Holm $p = 0.28$), and a second adapter trained on 60~s of all 3,001 tracks
+gave no further gain. These ratings come from separate listening tests with different clips and are not compared with
+Table~\ref{tab:means}. This advantage comes from
+someone else's pretraining data and compute; it does not answer how to obtain melody in a generator trained only on its
+own data, which is the question of this study.
+
+\subsection{Preliminary Versus Confirmatory Results}
+The preliminary experiments on the validation set showed the same directions (mean melody-rating differences over 20
+validation groups: synthesizer $-$ preliminary aligned model $+1.75$, $p = 0.00055$; cascade $-$ preliminary aligned
+model $-1.25$, $p = 0.0003$). Their review revealed three problems: the lag of the piano rolls, broken blinding in one
+listening test (the real clip and the synthesizer's notes came from the same track, so the shared melody revealed the
+synthesizer) and different mean melody ratings for identical clips of the preliminary aligned model rated in two
+separate listening tests (2.55 and 2.20). The confirmatory comparison fixed these problems (corrected piano rolls, the
+MIDI-REPA loss and projector, real clip from a different track, all five systems rated in one listening test) and
+moved to the test set; both effects kept their direction and became smaller ($+1.33$ and $-0.70$).
+
+\section{Limitations}
+\label{sec:limitations}
+\begin{itemize}
+\item \textbf{One listener, who is also the author.} Listening-test recommendations consider data from about 20
+assessors often sufficient \cite{itu1116}, \cite{itu1534}. The listener knew the hypotheses; blinding and
+pre-registered decision rules reduce but do not remove this risk. The results must be repeated with independent
+listeners.
+\item \textbf{Listening device.} Clips were heard on laptop speakers or headphones, and the device per group was not
+recorded. Because comparisons are within groups, this mainly adds noise, most of all to audio-quality ratings.
+\item \textbf{Melody and audio-quality ratings move together.} 66\% of the 150 rated clips received the same melody and
+audio-quality rating, so the cascade's lower audio-quality rating may have lowered its melody rating.
+\item \textbf{One training run per system.} Each generator was trained once, for about 24~h on a single 16~GB
+consumer GPU (NVIDIA GeForce RTX 5060 Ti); repeating every run with several seeds was not possible within this budget,
+so run-to-run variance was not measured.
+\item \textbf{One composer and no remedy for compounding error.} H2 holds for this composer at this data scale, not for
+the cascaded route in general. Training the synthesizer on imperfect piano rolls was not tried.
+\item \textbf{Remaining differences.} The cascade has twice the parameters and training time (in its favor), and the
+synthesizer's null-token probabilities (0.10 per condition, 0.10 for both) differ from those of the aligned model
+(0.15) because it has two conditions.
+\item \textbf{Transcribed notes and pretrained parts.} The piano rolls are automatic transcriptions of mixed
+recordings, not clean MIDI, and the VAE and the transcriber are pretrained.
+\item \textbf{Sample size of the objective measures.} About 300 clips give usable but less stable FAD values
+\cite{kilgour2019fad}; values are compared only within this study.
+\item \textbf{Scale.} The training data are about 1/15 of those of MIDI-REPA, and 20-s clips do not measure long-range
+structure.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+This study asked how symbolic information should be given to a music generator trained on limited data to obtain
+melody: at generation time (cascaded route) or during training only (alignment). Both routes were compared under
+matched data, model size, VAE, piano rolls, training budget and sampling, with a pre-registered blind listening test on
+the test set.
+
+Regarding RQ1, the cascaded route gives better melody when the real notes are given: the synthesizer received a melody
+rating 1.33 points higher than the aligned model and played the notes as accurately as the VAE allows. Regarding RQ2,
+the cascade gives worse melody when the notes must also be composed: it received a melody rating 0.70 points lower than
+the aligned model, mainly because of the composed notes. At this scale --- about 200 hours of data, 120M-parameter generators and one 24-h run per system on a
+single consumer GPU --- and with no notes at generation time, alignment is therefore the better route. The cascaded
+route has the higher upper bound, but reaching it requires a stronger composer, for example one trained on large
+symbolic corpora, or a synthesizer trained to tolerate imperfect piano rolls.
+
+Distribution measures reproduced the listener's ranking of the style-only systems but not that of the synthesizer, so
+melody still has to be judged by listening. Future work should repeat the comparison with independent listeners,
+train a baseline without the alignment loss to isolate its effect, and test composers trained on large symbolic
+corpora.
+
+\section*{Author Contributions}
+Zeynep Bakano\u{g}ullar\i{} carried out the conceptualization, methodology, software, data curation, experiments,
+listening test, analysis, visualization and writing of this work.
+
+\section*{Ethics Statement}
+The study used publicly available music recordings and generated audio. The only listener was the author; no other
+human participants were involved.
+
+\section*{Data Availability}
+The code is available at \url{https://github.com/Zeynepbkn/music-generation}. Generated audio examples of all
+systems (the 150 clips of the listening test) are provided as supplementary material. Model weights and the training
+audio are not redistributed.
+
+\section*{Conflict of Interest}
+The author declares no conflicts of interest.
+
+\begin{thebibliography}{99}
+
+\bibitem{copet2023musicgen}
+J.~Copet, F.~Kreuk, I.~Gat, T.~Remez, D.~Kant, G.~Synnaeve, Y.~Adi, and A.~D\'{e}fossez, ``Simple and controllable
+music generation,'' in \emph{Advances in Neural Information Processing Systems 36 (NeurIPS)}, 2023, pp.~47704--47720,
+doi: 10.52202/075280-2066.
+
+\bibitem{siuzdak2024vocos}
+H.~Siuzdak, ``Vocos: Closing the gap between time-domain and Fourier-based neural vocoders for high-quality audio
+synthesis,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2024. [Online]. Available:
+\url{https://openreview.net/forum?id=vY9nzQmQBw}
+
+\bibitem{hawthorne2019maestro}
+C.~Hawthorne, A.~Stasyuk, A.~Roberts, I.~Simon, C.-Z.~A. Huang, S.~Dieleman, E.~Elsen, J.~Engel, and D.~Eck,
+``Enabling factorized piano music modeling and generation with the {MAESTRO} dataset,'' in \emph{Proc. Int. Conf.
+Learn. Represent. (ICLR)}, 2019. [Online]. Available: \url{https://openreview.net/forum?id=r1lYRjC9F7}
+
+\bibitem{hawthorne2022spectrogram}
+C.~Hawthorne, I.~Simon, A.~Roberts, N.~Zeghidour, J.~Gardner, E.~Manilow, and J.~Engel, ``Multi-instrument music
+synthesis with spectrogram diffusion,'' in \emph{Proc. 23rd Int. Soc. Music Inf. Retrieval Conf. (ISMIR)}, Bengaluru,
+India, 2022, pp.~598--607, doi: 10.5281/zenodo.7316734.
+
+\bibitem{maman2025multiaspect}
+B.~Maman, J.~Zeitler, M.~M\"{u}ller, and A.~H. Bermano, ``Multi-aspect conditioning for diffusion-based music
+synthesis: Enhancing realism and acoustic control,'' \emph{IEEE Trans. Audio, Speech, Lang. Process.}, vol.~33,
+pp.~68--81, 2025, doi: 10.1109/TASLP.2024.3507553.
+
+\bibitem{yu2026midirepa}
+S.-Z. Yu, F.-D. Tsai, and Y.-H. Yang, ``{MIDI-REPA}: Improving text-to-music generation with symbolic representation
+alignment,'' 2026, arXiv:2610.20967.
+
+\bibitem{yu2025repa}
+S.~Yu, S.~Kwak, H.~Jang, J.~Jeong, J.~Huang, J.~Shin, and S.~Xie, ``Representation alignment for generation: Training
+diffusion transformers is easier than you think,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025.
+[Online]. Available:
+\url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/d9e42b4d7163931f3689d6d6fbaa11d0-Abstract-Conference.html}
+
+\bibitem{jung2026umust}
+J.~Jung, D.~Kim, S.~Lee, S.~Cho, H.~Soh, I.~Bukey, C.~Donahue, and D.~Jeong, ``{U-MusT}: A unified framework for
+cross-modal translation of score images, symbolic music, and performance audio,'' \emph{IEEE Trans. Audio, Speech,
+Lang. Process.}, vol.~34, pp.~1876--1891, 2026, doi: 10.1109/TASLPRO.2025.3648794.
+
+\bibitem{kim2024guitar}
+H.~Kim, S.~Choi, and J.~Nam, ``Expressive acoustic guitar sound synthesis with an instrument-specific input
+representation and diffusion outpainting,'' in \emph{Proc. IEEE Int. Conf. Acoust., Speech Signal Process. (ICASSP)},
+2024, pp.~7620--7624, doi: 10.1109/ICASSP48485.2024.10446678.
+
+\bibitem{maman2024performance}
+B.~Maman, J.~Zeitler, M.~M\"{u}ller, and A.~H. Bermano, ``Performance conditioning for diffusion-based multi-instrument
+music synthesis,'' in \emph{Proc. IEEE Int. Conf. Acoust., Speech Signal Process. (ICASSP)}, 2024, pp.~5045--5049,
+doi: 10.1109/ICASSP48485.2024.10445979.
+
+\bibitem{wu2024controlnet}
+S.-L.~Wu, C.~Donahue, S.~Watanabe, and N.~J.~Bryan, ``Music {ControlNet}: Multiple time-varying controls for music
+generation,'' \emph{IEEE/ACM Trans. Audio, Speech, Lang. Process.}, vol.~32, pp.~2692--2703, 2024,
+doi: 10.1109/TASLP.2024.3399026.
+
+\bibitem{tal2024jasco}
+O.~Tal, A.~Ziv, I.~Gat, F.~Kreuk, and Y.~Adi, ``Joint audio and symbolic conditioning for temporally controlled
+text-to-music generation,'' in \emph{Proc. 25th Int. Soc. Music Inf. Retrieval Conf. (ISMIR)}, San Francisco, CA, USA,
+2024, doi: 10.5281/zenodo.14877325.
+
+\bibitem{ho2022cascaded}
+J.~Ho, C.~Saharia, W.~Chan, D.~J. Fleet, M.~Norouzi, and T.~Salimans, ``Cascaded diffusion models for high fidelity
+image generation,'' \emph{J. Mach. Learn. Res.}, vol.~23, no.~47, pp.~1--33, 2022. [Online]. Available:
+\url{https://jmlr.org/papers/v23/21-0635.html}
+
+\bibitem{gong2025acestep}
+J.~Gong, S.~Zhao, S.~Wang, S.~Xu, and J.~Guo, ``{ACE-Step}: A step towards music generation foundation model,'' 2025,
+arXiv:2506.00045.
+
+\bibitem{mittal2021symbolic}
+G.~Mittal, J.~Engel, C.~Hawthorne, and I.~Simon, ``Symbolic music generation with diffusion models,'' in \emph{Proc.
+22nd Int. Soc. Music Inf. Retrieval Conf. (ISMIR)}, 2021, doi: 10.5281/zenodo.5624363.
+
+\bibitem{min2023polyffusion}
+L.~Min, J.~Jiang, G.~Xia, and J.~Zhao, ``Polyffusion: A diffusion model for polyphonic score generation with internal
+and external controls,'' in \emph{Proc. 24th Int. Soc. Music Inf. Retrieval Conf. (ISMIR)}, Milan, Italy, 2023,
+doi: 10.5281/zenodo.10265265.
+
+\bibitem{huang2019musictransformer}
+C.-Z.~A. Huang, A.~Vaswani, J.~Uszkoreit, I.~Simon, C.~Hawthorne, N.~Shazeer, A.~M. Dai, M.~D. Hoffman,
+M.~Dinculescu, and D.~Eck, ``Music {Transformer}: Generating music with long-term structure,'' in \emph{Proc. Int.
+Conf. Learn. Represent. (ICLR)}, 2019. [Online]. Available: \url{https://openreview.net/forum?id=rJe4ShAcF7}
+
+\bibitem{evans2024fast}
+Z.~Evans, C.~J. Carr, J.~Taylor, S.~H. Hawley, and J.~Pons, ``Fast timing-conditioned latent audio diffusion,'' in
+\emph{Proc. 41st Int. Conf. Mach. Learn. (ICML)}, ser. PMLR, vol.~235, 2024, pp.~12652--12665. [Online]. Available:
+\url{https://proceedings.mlr.press/v235/evans24a.html}
+
+\bibitem{peebles2023dit}
+W.~Peebles and S.~Xie, ``Scalable diffusion models with transformers,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput.
+Vis. (ICCV)}, 2023, pp.~4172--4182, doi: 10.1109/ICCV51070.2023.00387.
+
+\bibitem{evans2025sao}
+Z.~Evans, J.~D. Parker, C.~J. Carr, Z.~Zukowski, J.~Taylor, and J.~Pons, ``Stable {Audio} {Open},'' in \emph{Proc.
+IEEE Int. Conf. Acoust., Speech Signal Process. (ICASSP)}, 2025, pp.~1--5, doi: 10.1109/ICASSP49660.2025.10888461.
+
+\bibitem{chen2024musicldm}
+K.~Chen, Y.~Wu, H.~Liu, M.~Nezhurina, T.~Berg-Kirkpatrick, and S.~Dubnov, ``{MusicLDM}: Enhancing novelty in
+text-to-music generation using beat-synchronous mixup strategies,'' in \emph{Proc. IEEE Int. Conf. Acoust., Speech
+Signal Process. (ICASSP)}, 2024, pp.~1206--1210, doi: 10.1109/ICASSP48485.2024.10447265.
+
+\bibitem{yuan2023leveraging}
+Y.~Yuan, H.~Liu, J.~Liang, X.~Liu, M.~D. Plumbley, and W.~Wang, ``Leveraging pre-trained {AudioLDM} for sound
+generation: A benchmark study,'' in \emph{Proc. 31st Eur. Signal Process. Conf. (EUSIPCO)}, 2023, pp.~765--769,
+doi: 10.23919/EUSIPCO58844.2023.10289975.
+
+\bibitem{gong2026acestep15}
+J.~Gong, Y.~Song, W.~Zhao, S.~Wang, S.~Xu, J.~Guo, and X.~Yang, ``{ACE-Step} 1.5: Pushing the boundaries of
+open-source music generation,'' 2026, arXiv:2602.00744.
+
+\bibitem{nosek2018prereg}
+B.~A. Nosek, C.~R. Ebersole, A.~C. DeHaven, and D.~T. Mellor, ``The preregistration revolution,'' \emph{Proc. Natl.
+Acad. Sci. USA}, vol.~115, no.~11, pp.~2600--2606, 2018, doi: 10.1073/pnas.1708274114.
+
+\bibitem{kingma2014vae}
+D.~P. Kingma and M.~Welling, ``Auto-encoding variational {Bayes},'' in \emph{Proc. 2nd Int. Conf. Learn. Represent.
+(ICLR)}, 2014, arXiv:1312.6114.
+
+\bibitem{bittner2022basicpitch}
+R.~M. Bittner, J.~J. Bosch, D.~Rubinstein, G.~Meseguer-Brocal, and S.~Ewert, ``A lightweight instrument-agnostic model
+for polyphonic note transcription and multipitch estimation,'' in \emph{Proc. IEEE Int. Conf. Acoust., Speech Signal
+Process. (ICASSP)}, 2022, pp.~781--785, doi: 10.1109/ICASSP43922.2022.9746549.
+
+\bibitem{liu2023rectified}
+X.~Liu, C.~Gong, and Q.~Liu, ``Flow straight and fast: Learning to generate and transfer data with rectified flow,'' in
+\emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2023. [Online]. Available:
+\url{https://openreview.net/forum?id=XVjTT1nw5z}
+
+\bibitem{lipman2023flow}
+Y.~Lipman, R.~T.~Q. Chen, H.~Ben-Hamu, M.~Nickel, and M.~Le, ``Flow matching for generative modeling,'' in \emph{Proc.
+Int. Conf. Learn. Represent. (ICLR)}, 2023. [Online]. Available: \url{https://openreview.net/forum?id=PqvMRDCJT9t}
+
+\bibitem{ho2022cfg}
+J.~Ho and T.~Salimans, ``Classifier-free diffusion guidance,'' 2022, arXiv:2207.12598.
+
+\bibitem{itu1770}
+\emph{Algorithms to Measure Audio Programme Loudness and True-Peak Audio Level}, ITU-R Recommendation BS.1770-5,
+Nov. 2023.
+
+\bibitem{wilcoxon1945}
+F.~Wilcoxon, ``Individual comparisons by ranking methods,'' \emph{Biometrics Bull.}, vol.~1, no.~6, pp.~80--83, 1945,
+doi: 10.2307/3001968.
+
+\bibitem{holm1979}
+S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol.~6, no.~2,
+pp.~65--70, 1979.
+
+\bibitem{efron1979}
+B.~Efron, ``Bootstrap methods: Another look at the jackknife,'' \emph{Ann. Statist.}, vol.~7, no.~1, pp.~1--26, 1979,
+doi: 10.1214/aos/1176344552.
+
+\bibitem{kilgour2019fad}
+K.~Kilgour, M.~Zuluaga, D.~Roblek, and M.~Sharifi, ``Fr\'{e}chet audio distance: A reference-free metric for
+evaluating music enhancement algorithms,'' in \emph{Proc. Interspeech}, 2019, pp.~2350--2354,
+doi: 10.21437/Interspeech.2019-2219.
+
+\bibitem{hershey2017cnn}
+S.~Hershey, S.~Chaudhuri, D.~P.~W. Ellis, J.~F. Gemmeke, A.~Jansen, R.~C. Moore, M.~Plakal, D.~Platt, R.~A. Saurous,
+B.~Seybold, M.~Slaney, R.~J. Weiss, and K.~Wilson, ``{CNN} architectures for large-scale audio classification,'' in
+\emph{Proc. IEEE Int. Conf. Acoust., Speech Signal Process. (ICASSP)}, 2017, pp.~131--135,
+doi: 10.1109/ICASSP.2017.7952132.
+
+\bibitem{wu2023clap}
+Y.~Wu, K.~Chen, T.~Zhang, Y.~Hui, T.~Berg-Kirkpatrick, and S.~Dubnov, ``Large-scale contrastive language-audio
+pretraining with feature fusion and keyword-to-caption augmentation,'' in \emph{Proc. IEEE Int. Conf. Acoust., Speech
+Signal Process. (ICASSP)}, 2023, pp.~1--5, doi: 10.1109/ICASSP49357.2023.10095969.
+
+\bibitem{gui2024adapting}
+A.~Gui, H.~Gamper, S.~Braun, and D.~Emmanouilidou, ``Adapting {Fr\'{e}chet} audio distance for generative music
+evaluation,'' in \emph{Proc. IEEE Int. Conf. Acoust., Speech Signal Process. (ICASSP)}, 2024, pp.~1331--1335,
+doi: 10.1109/ICASSP48485.2024.10446663.
+
+\bibitem{grotschla2025benchmarking}
+F.~Gr\"{o}tschla, A.~Solak, L.~A. Lanzend\"{o}rfer, and R.~Wattenhofer, ``Benchmarking music generation models and
+metrics via human preference studies,'' in \emph{Proc. IEEE Int. Conf. Acoust., Speech Signal Process. (ICASSP)},
+2025, pp.~1--5, doi: 10.1109/ICASSP49660.2025.10887745.
+
+\bibitem{chung2025kad}
+Y.~Chung, P.~Eu, J.~Lee, K.~Choi, J.~Nam, and B.~S. Chon, ``{KAD}: No more {FAD}! {An} effective and efficient
+evaluation metric for audio generation,'' presented at the ICML 2025 Workshop on Machine Learning for Audio, 2025,
+arXiv:2502.15602.
+
+\bibitem{zhang2025aesthetics}
+H.~Zhang, J.~Liang, H.~Phan, W.~Wang, and E.~Benetos, ``From aesthetics to human preferences: Comparative perspectives
+of evaluating text-to-music systems,'' in \emph{Proc. IEEE 35th Int. Workshop Mach. Learn. Signal Process. (MLSP)},
+2025, pp.~1--6, doi: 10.1109/MLSP62443.2025.11204254.
+
+\bibitem{koutini2022passt}
+K.~Koutini, J.~Schl\"{u}ter, H.~Eghbal-zadeh, and G.~Widmer, ``Efficient training of audio transformers with
+patchout,'' in \emph{Proc. Interspeech}, 2022, pp.~2753--2757, doi: 10.21437/Interspeech.2022-227.
+
+\bibitem{tjandra2025audiobox}
+A.~Tjandra, Y.-C. Wu, B.~Guo, J.~Hoffman, B.~Ellis, A.~Vyas, B.~Shi, S.~Chen, M.~Le, N.~Zacharov, C.~Wood, A.~Lee,
+and W.-N. Hsu, ``Meta {Audiobox} {Aesthetics}: Unified automatic quality assessment for speech, music, and sound,''
+2025, arXiv:2502.05139.
+
+\bibitem{raffel2014mireval}
+C.~Raffel, B.~McFee, E.~J. Humphrey, J.~Salamon, O.~Nieto, D.~Liang, and D.~P.~W. Ellis, ``mir\_eval: A transparent
+implementation of common {MIR} metrics,'' in \emph{Proc. 15th Int. Soc. Music Inf. Retrieval Conf. (ISMIR)}, Taipei,
+Taiwan, 2014, doi: 10.5281/zenodo.1416528.
+
+\bibitem{yang2020evaluation}
+L.-C. Yang and A.~Lerch, ``On the evaluation of generative models in music,'' \emph{Neural Comput. Appl.}, vol.~32,
+no.~9, pp.~4773--4784, 2020, doi: 10.1007/s00521-018-3849-7.
+
+\bibitem{vinay2022evaluating}
+A.~Vinay and A.~Lerch, ``Evaluating generative audio systems and their metrics,'' in \emph{Proc. 23rd Int. Soc. Music
+Inf. Retrieval Conf. (ISMIR)}, Bengaluru, India, 2022, doi: 10.5281/zenodo.7343083.
+
+\bibitem{huang2025aligning}
+Y.~Huang, Z.~Novack, K.~Saito, J.~Shi, S.~Watanabe, Y.~Mitsufuji, J.~Thickstun, and C.~Donahue, ``Aligning
+text-to-music evaluation with human preferences,'' in \emph{Proc. 26th Int. Soc. Music Inf. Retrieval Conf. (ISMIR)},
+Daejeon, South Korea, 2025, pp.~174--181, doi: 10.5281/zenodo.17811347.
+
+\bibitem{itu1116}
+\emph{Methods for the Subjective Assessment of Small Impairments in Audio Systems}, ITU-R Recommendation BS.1116-3,
+Feb. 2015.
+
+\bibitem{itu1534}
+\emph{Method for the Subjective Assessment of Intermediate Quality Level of Audio Systems}, ITU-R Recommendation
+BS.1534-3, Oct. 2015.
+
+\end{thebibliography}
+
+\end{document}

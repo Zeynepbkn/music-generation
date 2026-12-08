@@ -1,0 +1,132 @@
+﻿2026-12-06 20:08:26 calistir: start (v2b, MIDI-REPA recipe)
+2026-12-06 20:09:08 egit: speed test 120.2M params, 0.674 s/step, GPU 12.6 GB -> max_steps = min(300000, floor(24 h / step)) = 128171
+2026-12-06 20:09:13 egit: preregistration sha256=99349e04fa08236302574aeebbb9447cfdb445933f02080d4494d2b14941b16d; 120.2M params, train 3001 val 299, max_steps 128171, val every 4000, patience 10
+2026-12-06 20:09:47 egit: step 0 val_flow 2.03946 val_repa -0.00068
+2026-12-06 20:10:24 calistir: stopped by hand at the start (speed test gave 128171 steps vs v2 140969; step-count decision pending with the user)
+2026-12-06 20:24:37 calistir: start (v2b, MIDI-REPA recipe)
+2026-12-06 20:24:42 egit: preregistration sha256=1c6bde9c623d63cc26d66ed98a12038c4ef81f5f652897acd1e9c36f70fd4d5a; 120.2M params, train 3001 val 299, max_steps 140969, val every 4000, patience 10
+2026-12-06 20:25:11 egit: step 0 val_flow 2.03946 val_repa -0.00068
+2026-12-06 21:09:19 egit: step 4000/140969 val_flow 1.63792 val_repa -0.45522 best 1.63792 NEW BEST (0.73 h)
+2026-12-06 21:49:20 egit: step 8000/140969 val_flow 1.44372 val_repa -0.57061 best 1.44372 NEW BEST (1.39 h)
+2026-12-06 22:29:17 egit: step 12000/140969 val_flow 1.40872 val_repa -0.59955 best 1.40872 NEW BEST (2.06 h)
+2026-12-06 22:30:07 egit: short-run gate: silent/NaN 0/10, PQ 5.813, noise 5.428 (needs >= 5.928) -> FAIL
+2026-12-06 22:30:09 egit: decision 'kisa denemede basarisiz', training stopped (§3)
+2026-12-06 22:30:11 calistir: step egit stopped by the pre-registered short-run gate, see experiments\acik_ortuk_karsilastirma\konsol\egit.log
+2026-12-06 23:14:35 calistir: start (v2b, MIDI-REPA recipe)
+2026-12-06 23:14:42 egit: resumed at step 12000, best 1.40872, lr scale 1.0, short-run gate at step 16000
+2026-12-06 23:21:09 calistir: stopped by hand at step ~12500 to add --kapi-durdurmaz (user decision: a failed gate no longer stops training); resumes from last.pt (step 12000)
+2026-12-06 23:21:11 calistir: start (v2b, MIDI-REPA recipe)
+2026-12-06 23:21:18 egit: resumed at step 12000, best 1.40872, lr scale 1.0, short-run gate at step 16000
+2026-12-07 00:03:00 egit: step 16000/140969 val_flow 1.37305 val_repa -0.62008 best 1.37305 NEW BEST (2.75 h)
+2026-12-07 00:03:37 egit: short-run gate: silent/NaN 0/10, PQ 5.929, noise 5.428 (needs >= 5.928) -> PASS
+2026-12-07 00:50:36 egit: step 20000/140969 val_flow 1.30653 val_repa -0.64679 best 1.30653 NEW BEST (3.53 h)
+2026-12-07 01:42:23 egit: step 24000/140969 val_flow 1.23111 val_repa -0.65663 best 1.23111 NEW BEST (4.38 h)
+2026-12-07 02:34:09 egit: step 28000/140969 val_flow 1.17090 val_repa -0.66455 best 1.17090 NEW BEST (5.24 h)
+2026-12-07 03:25:58 egit: step 32000/140969 val_flow 1.15170 val_repa -0.66999 best 1.15170 NEW BEST (6.10 h)
+2026-12-07 04:17:44 egit: step 36000/140969 val_flow 1.13916 val_repa -0.67326 best 1.13916 NEW BEST (6.96 h)
+2026-12-07 05:09:29 egit: step 40000/140969 val_flow 1.12977 val_repa -0.67582 best 1.12977 NEW BEST (7.81 h)
+2026-12-07 06:01:14 egit: step 44000/140969 val_flow 1.12222 val_repa -0.67803 best 1.12222 NEW BEST (8.67 h)
+2026-12-07 06:52:59 egit: step 48000/140969 val_flow 1.11611 val_repa -0.68037 best 1.11611 NEW BEST (9.53 h)
+2026-12-07 07:44:43 egit: step 52000/140969 val_flow 1.11109 val_repa -0.68206 best 1.11109 NEW BEST (10.38 h)
+2026-12-07 08:36:30 egit: step 56000/140969 val_flow 1.10681 val_repa -0.68381 best 1.10681 NEW BEST (11.24 h)
+2026-12-07 09:28:14 egit: step 60000/140969 val_flow 1.10308 val_repa -0.68535 best 1.10308 NEW BEST (12.10 h)
+2026-12-07 10:19:58 egit: step 64000/140969 val_flow 1.09974 val_repa -0.68655 best 1.09974 NEW BEST (12.96 h)
+2026-12-07 11:11:43 egit: step 68000/140969 val_flow 1.09717 val_repa -0.68721 best 1.09717 NEW BEST (13.81 h)
+2026-12-07 11:58:42 egit: step 72000/140969 val_flow 1.09476 val_repa -0.68843 best 1.09476 NEW BEST (14.59 h)
+2026-12-07 12:39:06 egit: step 76000/140969 val_flow 1.09275 val_repa -0.68951 best 1.09275 NEW BEST (15.26 h)
+2026-12-07 13:19:31 egit: step 80000/140969 val_flow 1.09082 val_repa -0.69101 best 1.09082 NEW BEST (15.93 h)
+2026-12-07 13:59:56 egit: step 84000/140969 val_flow 1.08929 val_repa -0.69230 best 1.08929 NEW BEST (16.60 h)
+2026-12-07 14:40:24 egit: step 88000/140969 val_flow 1.08790 val_repa -0.69344 best 1.08790 NEW BEST (17.27 h)
+2026-12-07 15:20:52 egit: step 92000/140969 val_flow 1.08669 val_repa -0.69415 best 1.08669 NEW BEST (17.94 h)
+2026-12-07 16:01:20 egit: step 96000/140969 val_flow 1.08566 val_repa -0.69492 best 1.08566 NEW BEST (18.61 h)
+2026-12-07 16:41:48 egit: step 100000/140969 val_flow 1.08469 val_repa -0.69556 best 1.08469 NEW BEST (19.28 h)
+2026-12-07 17:22:15 egit: step 104000/140969 val_flow 1.08383 val_repa -0.69617 best 1.08383 NEW BEST (19.95 h)
+2026-12-07 18:02:44 egit: step 108000/140969 val_flow 1.08312 val_repa -0.69693 best 1.08312 NEW BEST (20.62 h)
+2026-12-07 18:43:12 egit: step 112000/140969 val_flow 1.08264 val_repa -0.69722 best 1.08264 NEW BEST (21.29 h)
+2026-12-07 19:23:41 egit: step 116000/140969 val_flow 1.08213 val_repa -0.69749 best 1.08213 NEW BEST (21.96 h)
+2026-12-07 20:04:10 egit: step 120000/140969 val_flow 1.08165 val_repa -0.69781 best 1.08165 NEW BEST (22.63 h)
+2026-12-07 20:44:39 egit: step 124000/140969 val_flow 1.08123 val_repa -0.69809 best 1.08123 NEW BEST (23.30 h)
+2026-12-07 21:25:12 egit: step 128000/140969 val_flow 1.08101 val_repa -0.69840 best 1.08101 NEW BEST (23.97 h)
+2026-12-07 22:05:40 egit: step 132000/140969 val_flow 1.08066 val_repa -0.69860 best 1.08066 NEW BEST (24.64 h)
+2026-12-07 22:46:12 egit: step 136000/140969 val_flow 1.08041 val_repa -0.69859 best 1.08041 NEW BEST (25.31 h)
+2026-12-07 22:59:31 sonraki: waiting for the v2b training to finish
+2026-12-07 23:26:43 egit: step 140000/140969 val_flow 1.08022 val_repa -0.69868 best 1.08022 NEW BEST (25.98 h)
+2026-12-07 23:36:43 egit: step 140969/140969 val_flow 1.08016 val_repa -0.69867 best 1.08016 NEW BEST (26.13 h)
+2026-12-07 23:36:45 egit: done at step 140969, best val_flow 1.08016, rollbacks 0, max_steps reached
+2026-12-07 23:36:50 calistir: training finished
+2026-12-07 23:37:34 sonraki: test_gizil start
+2026-12-07 23:37:46 test_hazirla: gizil 297 test tracks, 297 to do -> C:\Users\zeyne\Desktop\music_creating_model_project\data\cache\ace_vae_latents\test
+2026-12-07 23:41:36 test_hazirla: gizil 50/297
+2026-12-07 23:46:22 test_hazirla: gizil 100/297
+2026-12-07 23:50:18 test_hazirla: gizil 150/297
+2026-12-07 23:55:16 test_hazirla: gizil 200/297
+2026-12-08 00:01:37 test_hazirla: gizil 250/297
+2026-12-08 00:06:09 test_hazirla: gizil 297/297
+2026-12-08 00:06:10 sonraki: test_gizil done
+2026-12-08 00:06:10 sonraki: test_rulo start
+2026-12-08 00:06:13 test_hazirla: rulo 297 test tracks, 297 to do -> C:\Users\zeyne\Desktop\music_creating_model_project\data\cache\basic_pitch_roll_25fps_v2\test
+2026-12-08 00:08:27 test_hazirla: rulo 50/297
+2026-12-08 00:11:17 test_hazirla: rulo 100/297
+2026-12-08 00:13:37 test_hazirla: rulo 150/297
+2026-12-08 00:16:35 test_hazirla: rulo 200/297
+2026-12-08 00:20:19 test_hazirla: rulo 250/297
+2026-12-08 00:22:59 test_hazirla: rulo 297/297
+2026-12-08 00:22:59 sonraki: test_rulo done
+2026-12-08 00:22:59 sonraki: uret_dinleme start
+2026-12-08 00:23:14 uret: gercek 30 clips (30 new) -> kesitler\dinleme\gercek (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 00:24:17 uret: seslestirici 30 clips (30 new) -> kesitler\dinleme\seslestirici (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 00:25:35 uret: zincir 30 clips (30 new) -> kesitler\dinleme\zincir (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 00:26:24 uret: v2b 30 clips (30 new) -> kesitler\dinleme\v2b (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 00:26:25 sonraki: uret_dinleme done
+2026-12-08 00:26:25 sonraki: sifirdan_dinleme start
+2026-12-08 00:30:40 sifirdan_uret: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt step 100000: 30 clips (30 new) -> kesitler\dinleme\sifirdan
+2026-12-08 00:30:40 sonraki: sifirdan_dinleme done
+2026-12-08 00:30:40 sonraki: dinleme_sayfasi start
+2026-12-08 00:30:48 dinleme_sayfasi: oturum1: 15 groups x 5 clips -> dinleme\oturum1\sayfa
+2026-12-08 00:30:51 dinleme_sayfasi: oturum2: 15 groups x 5 clips -> dinleme\oturum2\sayfa
+2026-12-08 00:30:52 sonraki: dinleme_sayfasi done
+2026-12-08 00:30:52 sonraki: listening pages ready (dinleme/oturum1, oturum2)
+2026-12-08 00:30:52 sonraki: uret_olcum start
+2026-12-08 00:31:19 uret: gercek 297 clips (297 new) -> kesitler\olcum\gercek (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 00:34:31 uret: vae_tavan 297 clips (297 new) -> kesitler\olcum\vae_tavan (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 00:42:28 uret: seslestirici 297 clips (297 new) -> kesitler\olcum\seslestirici (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 00:55:13 uret: zincir 297 clips (297 new) -> kesitler\olcum\zincir (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 01:03:09 uret: v2b 297 clips (297 new) -> kesitler\olcum\v2b (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 01:11:07 uret: v2 297 clips (297 new) -> kesitler\olcum\v2 (v2b step 140969, seslestirici step 142248, besteci step 135903)
+2026-12-08 01:11:08 sonraki: uret_olcum done
+2026-12-08 01:11:08 sonraki: sifirdan_olcum start
+2026-12-08 01:49:58 sifirdan_uret: experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt step 100000: 297 clips (297 new) -> kesitler\olcum\sifirdan
+2026-12-08 01:49:58 sonraki: sifirdan_olcum done
+2026-12-08 01:49:58 sonraki: all clips ready; metrics wait for the listening (on_kayit Â§6)
+2026-12-08 13:50:33 analiz: zeynep groups=30 -> {'H1': 'Açık yol daha iyi', 'H2': 'Örtük hizalama daha iyi'}
+2026-12-08 13:51:52 olc: FAD-VGGish gercek 0.679
+2026-12-08 13:52:44 olc: FAD-VGGish vae_tavan 0.620
+2026-12-08 13:52:46 nota_olc: gercek: nota F1 0.900, kare F1 0.952, kroma doğruluk 0.971
+2026-12-08 13:53:35 olc: FAD-VGGish seslestirici 2.274
+2026-12-08 13:54:25 olc: FAD-VGGish zincir 2.853
+2026-12-08 13:55:03 nota_olc: vae_tavan: nota F1 0.507, kare F1 0.745, kroma doğruluk 0.855
+2026-12-08 13:55:16 olc: FAD-VGGish v2b 1.336
+2026-12-08 13:56:08 olc: FAD-VGGish v2 1.344
+2026-12-08 13:57:11 olc: FAD-VGGish sifirdan 3.746
+2026-12-08 13:57:19 nota_olc: seslestirici: nota F1 0.510, kare F1 0.742, kroma doğruluk 0.837
+2026-12-08 13:58:54 olc: gercek: 297 clips embedded
+2026-12-08 13:58:57 nota_olc: zincir: nota F1 0.466, kare F1 0.707, kroma doğruluk 0.826
+2026-12-08 14:00:01 olc: vae_tavan: 297 clips embedded
+2026-12-08 14:01:08 olc: seslestirici: 297 clips embedded
+2026-12-08 14:02:13 olc: zincir: 297 clips embedded
+2026-12-08 14:03:18 olc: v2b: 297 clips embedded
+2026-12-08 14:03:39 nota_olc: vae_tavan: OA ort 0.791
+2026-12-08 14:03:39 nota_olc: seslestirici: OA ort 0.708
+2026-12-08 14:03:39 nota_olc: zincir: OA ort 0.688
+2026-12-08 14:03:39 nota_olc: v2b: OA ort 0.771
+2026-12-08 14:03:40 nota_olc: v2: OA ort 0.739
+2026-12-08 14:03:40 nota_olc: sifirdan: OA ort 0.752
+2026-12-08 14:04:21 olc: v2: 297 clips embedded
+2026-12-08 14:05:30 olc: sifirdan: 297 clips embedded
+2026-12-08 14:05:35 olc: gercek: FAD-VGGish 0.679 FAD-CLAP 0.100 KAD 0.46 CLAP-stil 0.300 (0.25) KL 0.550 PQ 7.75 E1 9/297
+2026-12-08 14:05:36 olc: vae_tavan: FAD-VGGish 0.620 FAD-CLAP 0.127 KAD -0.60 CLAP-stil 0.285 (0.20) KL 0.459 PQ 7.81 E1 8/297
+2026-12-08 14:05:36 olc: seslestirici: FAD-VGGish 2.274 FAD-CLAP 0.394 KAD 18.91 CLAP-stil 0.267 (0.20) KL 0.504 PQ 7.79 E1 1/297
+2026-12-08 14:05:36 olc: zincir: FAD-VGGish 2.853 FAD-CLAP 0.464 KAD 16.52 CLAP-stil 0.298 (0.34) KL 0.519 PQ 7.37 E1 2/297
+2026-12-08 14:05:36 olc: v2b: FAD-VGGish 1.336 FAD-CLAP 0.255 KAD 3.79 CLAP-stil 0.342 (0.45) KL 0.418 PQ 7.57 E1 9/297
+2026-12-08 14:05:36 olc: v2: FAD-VGGish 1.344 FAD-CLAP 0.256 KAD 7.96 CLAP-stil 0.347 (0.47) KL 0.429 PQ 7.50 E1 13/297
+2026-12-08 14:05:36 olc: sifirdan: FAD-VGGish 3.746 FAD-CLAP 0.642 KAD 96.56 CLAP-stil 0.239 (0.29) KL 0.816 PQ 6.90 E1 55/297

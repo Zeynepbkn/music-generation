@@ -31,3 +31,11 @@ models/*/*.npz
 *.bin
 *.npz
 *.onnx
+
+# paper: audio examples (246 MB, shared as supplementary material), Overleaf zips, local backups,
+# the author's e-mail (added only to the Overleaf zip by makale/zip_olustur.py) and course documents
+makale/ses_ornekleri/
+makale/*.zip
+makale/*_yedek*
+makale/.yazar_eposta
+*ses_Dersi.pdf

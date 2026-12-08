@@ -1,0 +1,9 @@
+C:\Users\zeyne\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+test_hazirla: gizil 297 test tracks, 297 to do -> C:\Users\zeyne\Desktop\music_creating_model_project\data\cache\ace_vae_latents\test
+test_hazirla: gizil 50/297
+test_hazirla: gizil 100/297
+test_hazirla: gizil 150/297
+test_hazirla: gizil 200/297
+test_hazirla: gizil 250/297
+test_hazirla: gizil 297/297

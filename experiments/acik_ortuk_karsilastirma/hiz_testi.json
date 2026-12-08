@@ -1,0 +1,9 @@
+{
+  "params_M": 120.22492,
+  "step_seconds": 0.6740959102499984,
+  "max_steps": 140969,
+  "gpu_GB": 12.564518912,
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "max_steps_from_budget": 128171,
+  "max_steps_note": "user decision 2026-12-06: same number of updates as hibrit_v2_repa (140969), not the 24 h budget rule (on_kayit \u00a79)"
+}

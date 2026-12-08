@@ -1,0 +1,96 @@
+# v2b ile hibrit_v2_repa arasındaki bütün farklar (diff --strip-trailing-cr), 6 Aralık 2026
+===== config.yaml
+1,2c1,3
+< # hibrit_v2_repa (on_kayit_karar_kurali.md §2): frozen ACE-Step VAE latents + from-scratch flow matching DiT,
+< # larger + QK-norm + EMA + lower lr + MIDI-REPA. Data, windows and style conditioning as hibrit_gizil_pilotu.
+---
+> # acik_ortuk_karsilastirma v2b (on_kayit_karar_kurali.md §2): hibrit_v2_repa with the time-correct rolls and the
+> # published MIDI-REPA alignment (arXiv 2610.20967): negative cosine to the binary roll on frames with notes,
+> # single-layer temporal conv projector. Everything else exactly as hibrit_v2_repa/config.yaml.
+7c8
+<   roll_dir: data/cache/basic_pitch_roll_25fps  # <split>/<track_id>.npy, uint8 (frames, 88), same frames (nota_hedefi.py)
+---
+>   roll_dir: data/cache/basic_pitch_roll_25fps_v2  # time-correct rolls (asama1 nota_rulosu.py), uint8 (frames, 88)
+21c22,24
+<   repa_layer: 4                              # MIDI-REPA head after block 4 of 16 (early layer)
+---
+>   repa_layer: 4                              # after block 4 of 16 = 25 % depth, as MIDI-REPA's L2 (3rd of 12 blocks)
+>   repa_kernel: 3                             # temporal conv projector kernel (MIDI-REPA: single-layer temporal conv; size not given)
+>   repa_threshold: 0.3                        # binary target = roll > 0.3 (Basic Pitch frame threshold, as the note measures)
+===== kod/model.py
+1c1,6
+< """hibrit_v2_repa: style-conditioned flow matching DiT on frozen ACE-Step VAE latents, trained from scratch.
+---
+> """acik_ortuk_karsilastirma v2b: hibrit_v2_repa/kod/model.py with the published MIDI-REPA alignment (arXiv 2610.20967):
+> projector = single-layer temporal Conv1d(dim -> 88, kernel repa_kernel) after block repa_layer; target = binary roll
+> (soft roll > repa_threshold); loss = negative mean cosine similarity over the frames whose target has a note.
+> Everything else unchanged. Original docstring of hibrit_v2_repa:
+> 
+> hibrit_v2_repa: style-conditioned flow matching DiT on frozen ACE-Step VAE latents, trained from scratch.
+69a75
+>         self.repa_threshold = cfg["repa_threshold"]
+79c85
+<         self.repa = nn.Sequential(nn.Linear(dim, dim), nn.SiLU(), nn.Linear(dim, KEYS))
+---
+>         self.repa = nn.Conv1d(dim, KEYS, cfg["repa_kernel"], padding=cfg["repa_kernel"] // 2)  # MIDI-REPA projector
+92c98
+<                 repa = self.repa(h)
+---
+>                 repa = self.repa(h.transpose(1, 2)).transpose(1, 2)  # (b, n, 88)
+99c105,106
+<     """(flow MSE, REPA BCE) at a logit-normal t; `generator` fixes noise and t (validation). roll in [0, 1]."""
+---
+>     """(flow MSE, MIDI-REPA loss) at a logit-normal t; `generator` fixes noise and t (validation). roll in [0, 1].
+>     MIDI-REPA loss: -mean cosine(projection, binary roll) over the frames with at least one note (0 if none)."""
+104c111
+<     v, logits = model(x_t, t, style, with_repa=True)
+---
+>     v, proj = model(x_t, t, style, with_repa=True)
+106,107c113,118
+<     repa = F.binary_cross_entropy_with_logits(logits.float(), roll.float())
+<     return flow, repa
+---
+>     target = (roll > model.repa_threshold).float()
+>     active = target.sum(-1) > 0  # (b, n) frames with symbolic activity
+>     if not active.any():
+>         return flow, flow.new_zeros(())
+>     cos = F.cosine_similarity(proj.float(), target, dim=-1, eps=1e-8)
+>     return flow, -cos[active].mean()
+===== kod/egit.py
+1c1,4
+< """hibrit_v2_repa, steps 2-3 (on_kayit_karar_kurali.md §2, §3): speed test and training.
+---
+> """acik_ortuk_karsilastirma v2b (on_kayit_karar_kurali.md §2): speed test and training. Copy of hibrit_v2_repa/kod/egit.py;
+> only paths, the code-test env names and the REPA wording differ (the loss itself is in model.py). Original:
+> 
+> hibrit_v2_repa, steps 2-3 (on_kayit_karar_kurali.md §2, §3): speed test and training.
+15c18
+<     tools/acestep_env/Scripts/python experiments/hibrit_v2_repa/kod/egit.py [--hiz-testi] [--kod-testi N]"""
+---
+>     tools/acestep_env/Scripts/python experiments/acik_ortuk_karsilastirma/kod/egit.py [--hiz-testi] [--kod-testi N]"""
+210,212c213,215
+<         if os.environ.get("HIBRIT2_TEST_COLLAPSE_RATIO"):  # code test of the rollback path only
+<             tcfg["collapse_ratio"] = float(os.environ["HIBRIT2_TEST_COLLAPSE_RATIO"])
+<         if os.environ.get("HIBRIT2_TEST_GATE"):  # code test of the short-run gate only
+---
+>         if os.environ.get("V2B_TEST_COLLAPSE_RATIO"):  # code test of the rollback path only
+>             tcfg["collapse_ratio"] = float(os.environ["V2B_TEST_COLLAPSE_RATIO"])
+>         if os.environ.get("V2B_TEST_GATE"):  # code test of the short-run gate only
+===== kod/ortak.py
+1c1
+< """Shared paths and the log of hibrit_v2_repa (experiments/hibrit_v2_repa). Standard library only."""
+---
+> """Shared paths and the log of acik_ortuk_karsilastirma (copied from hibrit_v2_repa/kod/ortak.py). Standard library only."""
+7c7,8
+< EXP = os.path.join(ROOT, "experiments", "hibrit_v2_repa")
+---
+> EXP = os.path.join(ROOT, "experiments", "acik_ortuk_karsilastirma")
+> V2 = os.path.join(ROOT, "experiments", "hibrit_v2_repa")
+16c17
+< ROLLS = os.path.join(ROOT, "data", "cache", "basic_pitch_roll_25fps")
+---
+> ROLLS = os.path.join(ROOT, "data", "cache", "basic_pitch_roll_25fps_v2")  # time-correct rolls
+30c31
+<         path = os.environ.get("HIBRIT2_LOG", LOG)  # code tests log elsewhere
+---
+>         path = os.environ.get("V2B_LOG", LOG)  # code tests log elsewhere

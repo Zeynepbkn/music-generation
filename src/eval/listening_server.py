@@ -17,6 +17,7 @@ HEADERS = ("id,melody,drums,noise",  # src/eval/pitch_change_validation.py pages
            "id,choice",  # src/eval/vocoder_comparison.py page (Griffin-Lim vs vocoder, blind A/B)
            "id,melodi,kalite,stil",  # experiments/hazir_model_pilotu/kod/dinleme_sayfasi.py page (3 ratings per clip)
            "id,kalite,stil",  # experiments/hazir_model_pilotu/kod/tani_sayfa.py page (diagnostic, 2 ratings)
+           "id,melodi,kalite",  # experiments/acik_ortuk_karsilastirma/kod/dinleme_sayfasi.py page (melody, then quality)
            "id,melodi")  # src/eval/coarse_level_test.py page (1-5 melody rating per clip)
 
 

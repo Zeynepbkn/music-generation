@@ -1162,29 +1162,386 @@ Fark −1,60; besteci 3 grupta yüksek, 1 grupta eşit, 16 grupta düşük; p = 
 
 **Yorum:** Aşama 1 sesleştiricinin gerçek notalarla verdiği melodi (3,95) zincirde 2,00'ye düştü. Piyano kontrolü düşüşün büyük kısmının bestecinin notalarından geldiğini gösteriyor. Bu da önceki bulguyla uyumlu: darboğaz sesi çözen model değil, bu veri ve ölçekte stilden müzik üreten model.
 
+### 4.22 Doğrulama deneyi: açık zincir mi, örtük hizalama mı? (test seti, 6–8 Aralık 2026)
+
+Klasör: `experiments/acik_ortuk_karsilastirma/`. Ön kayıt: `on_kayit_karar_kurali.md`. Analizin okuduğu son sürümün SHA-256 özeti `00515de3…501a`; bütün değişiklikler §9'da tarihleriyle kayıtlı. Ana soru: *Az veride nota bilgisini modele vermenin iki yolu var: üretimde açıkça (zincir) ve eğitimde içeriden (örtük hizalama, MIDI-REPA). Hangisi daha iyi melodi veriyor?*
+
+**Neden tekrarlandı:** §4.17–§4.21'deki deneylerde sonucu etkileyebilecek sorunlar bulundu. Hepsi bu deneyde düzeltildi:
+
+| Sorun | Düzeltme |
+|---|---|
+| Örtük hizalama modeli (hibrit v2), sese göre ~%0,7 geride kayan nota ruloları ile eğitilmişti | v2b: zaman düzeltilmiş rulolar (`basic_pitch_roll_25fps_v2`) ile yeniden eğitim |
+| v2, MIDI-REPA'nın yayımlanmış tarifinden farklıydı (BCE, MLP) | v2b MIDI-REPA tarifini izliyor (aşağıda) |
+| Aşama 1 dinlemesinde gerçek kesit ile sesleştiricinin notaları aynı parçadandı; körleme bozuluyordu | Her grupta notalar bir test parçasından, "gerçek" kesit aynı stilden başka bir parçadan (mümkünse başka sanatçı) |
+| Aynı kesitler farklı sayfalarda farklı puan aldı (v2: 2,55 ve 2,20) | Bütün sistemler tek sayfada, aynı gruplarda |
+| Doğrulama setindeki kesitler daha önce dinlenmişti | Hiç kullanılmamış test seti, yeni tohumlar (grup n → 300 + n) |
+| Melodi kopuk ya da bozuk olunca stil de anlaşılmıyordu; stil puanı melodi puanını tekrarlıyordu | Yalnızca melodi ve ses kalitesi puanlandı; her grupta önce melodi, sonra kalite soruldu |
+| Eğitim miktarı | v2b, v2 ile aynı adım sayısında (140.969) |
+
+**Sistemler** (aynı donmuş ACE-Step 1.5 VAE, 25 kare/sn, 48 kHz; aynı veri: train 3.001 parça, 202,6 saat; aynı örnekleme: 50 Euler adımı, CFG 3,0, 30 sn pencere, 5–25 sn tutulur):
+
+| Kısa ad | Sistem | Parametre |
+|---|---|---|
+| v2b | Örtük hizalama: yalnızca stil koşullu DiT + MIDI-REPA | 120,2M |
+| sesleştirici | Açık yol, gerçek notalarla (AS1, açık yolun üst sınırı) | 120,1M |
+| zincir | Açık yol, tam: besteci (rulo difüzyonu) → sesleştirici (AS2) | 120,1M + 120,1M |
+| sıfırdan | Hiç hazır bileşen kullanmayan sistem (yalnızca raporlanır) | 89,3M toplam |
+| gerçek | Test parçasının orta 30 sn'sinden 20 sn | – |
+
+**v2b'nin MIDI-REPA tarifi:** Hedef, ikili nota rulosu (yumuşak rulo > 0,3). Kayıp, negatif kosinüs benzerliği ve yalnızca nota olan karelerde hesaplanıyor. Projektör Conv1d (768 → 88, çekirdek 3), 16 bloğun 4.'sünden sonra (derinliğin %25'i; MIDI-REPA'nın seçtiği L2 katmanı, sıfırdan sayıldığı için 12 bloğun 3.'sü, yine %25). Hizalama kaybının ağırlığı 0,5; difüzyonun bütün gürültü düzeylerinde uygulanıyor.
+
+**v2b eğitimi** (6 Aralık 20:24 – 7 Aralık 23:36):
+- 140.969 adım tamamlandı. Çökme ve geri dönüş olmadı, erken durma olmadı.
+- En iyi doğrulama kaybı (akış kaybı, val_flow) **1,0802**; v2'nin en iyisi 1,0871. Aynı adımlarda iki eğri neredeyse üst üste: 40.000'de 1,130 / 1,132, 80.000'de 1,091 / 1,096.
+- Hizalama kaybı (ara katman ile nota rulosu arasındaki negatif kosinüs benzerliği) −0,699'a kadar indi.
+- **Kısa deneme kapısı:**
+  - Kapı, eğitimin erken bir sağlık kontrolü: 10 kesit üretilip Audiobox üretim kalitesi ölçülüyor; saf gürültünün puanından en az 0,5 yüksek olmalı. "2. saatten sonraki ilk doğrulamada" çalışıyordu. Bu kural v2b'yi 12.000. adımda sınadı; v2 ise 16.000. adımda sınanmıştı.
+  - 12.000. adımda üretim kalitesi 5,813 ile kaldı (eşik 5,928 = gürültü 5,428 + 0,5; sessiz ya da bozuk kesit 0/10).
+  - Kullanıcı kararıyla kapı v2'nin adımında (16.000) tekrar çalıştırıldı: **5,929**, eşiğin 0,001 üstünde, geçti (v2 aynı adımda 5,955).
+  - Ayrıca kapı sonucu görülmeden önce, kapının eğitimi artık durdurmayacağına karar verildi.
+  - Her iki değişiklik ön kayıt §9'da, gerekçesi §8'de: kalite eşiği bu erken adımlarda ayırt edici değil.
+
+**Dinleme tasarımı (ön kayıt §4):**
+- Test setinden stil başına 3, toplam 30 grup; `random.Random(97)`.
+- Her grupta 5 kesit: gerçek, sesleştirici, zincir, v2b, sıfırdan.
+- Kesitler 20 sn, 44,1 kHz, −20 LUFS'a eşitlendi. Harfler (V–Z) ve grup sırası `random.Random(101)` ile karıştırıldı.
+- İki oturum, her birinde 15 grup.
+- Ölçek 1–5, sayfada tanımlı. Melodi: 1 = takip edilebilir melodi yok … 5 = baştan sona takip edilebilir.
+- Tek dinleyici (yazar).
+  - Müzik eğitimi: 2 yıl gitar kursu ve gitar çalma deneyimi. Melodinin ve akorların doğru kullanılıp kullanılmadığını ayırt edebiliyor; profesyonel müzisyen değil.
+  - Oturumlar: ikisi de 8 Aralık 2026'da. 1. oturum 12:32'de, 2. oturum 13:50'de bitti; arada mola verildi. Oturum süreleri kaydedilmedi (dinleme sunucusu yalnızca cevapları kaydediyor).
+  - Dinleme düzeni: Çoğunlukla dizüstü bilgisayar hoparlörü, zaman zaman kulaklık. Hangi grubun hangi cihazla dinlendiği kaydedilmedi.
+
+#### Kör dinleme sonucu (8 Aralık 2026)
+
+Kaynak: `dinleme/sonuc_zeynep.json` (`kod/analiz.py --listener zeynep`). 30 grubun 30'u eksiksiz (eşik ≥ 24). Testler eşleştirilmiş, iki yönlü Wilcoxon (sıfır farklar düşürülür). %95 güven aralığı gruplar üzerinden bootstrap (10.000 yeniden örnekleme).
+
+**Ortalama puanlar (1–5, 30 grup):**
+
+| Kaynak | Melodi | Kalite |
+|---|---|---|
+| gerçek | 4,77 | 4,80 |
+| sesleştirici (gerçek notalar) | 4,17 | 3,57 |
+| **v2b (örtük hizalama)** | **2,83** | **2,60** |
+| zincir | 2,13 | 1,97 |
+| sıfırdan | 1,83 | 1,67 |
+
+**Ön kayıtlı karar (melodi, Holm düzeltmesi iki hipotez üzerinden, α = 0,05, eşik ±0,5):**
+
+| Hipotez | Fark | %95 güven aralığı | Yüksek / eşit / düşük | p | Holm p | Sonuç |
+|---|---|---|---|---|---|---|
+| H1 (AS1): sesleştirici − v2b | **+1,33** | [0,87, 1,77] | 24 / 3 / 3 | 0,00009 | 0,0002 | **Açık yol daha iyi** |
+| H2 (AS2): zincir − v2b | **−0,70** | [−1,17, −0,17] | 5 / 5 / 20 | 0,017 | 0,017 | **Örtük hizalama daha iyi** |
+
+**Raporlanan, karara girmeyen (keşif amaçlı, düzeltmesiz):**
+
+| Karşılaştırma | Fark | %95 güven aralığı | Yüksek / eşit / düşük | p |
+|---|---|---|---|---|
+| sesleştirici − zincir, melodi | +2,03 | [1,63, 2,43] | 27 / 3 / 0 | < 0,0001 |
+| v2b − sıfırdan, melodi | +1,00 | [0,50, 1,53] | 18 / 7 / 5 | 0,002 |
+| zincir − sıfırdan, melodi | +0,30 | [−0,20, 0,77] | 13 / 10 / 7 | 0,25 |
+| sesleştirici − v2b, kalite | +0,97 | [0,50, 1,43] | 22 / 3 / 5 | 0,001 |
+| zincir − v2b, kalite | −0,63 | [−1,17, −0,07] | 7 / 4 / 19 | 0,049 |
+| sesleştirici − gerçek, melodi / kalite | −0,60 / −1,23 | [−1,03, −0,17] / [−1,60, −0,87] | 4/10/16, 3/2/25 | 0,020 / < 0,0001 |
+| v2b − gerçek, melodi / kalite | −1,93 / −2,20 | [−2,30, −1,53] / [−2,63, −1,77] | 1/1/28, 0/3/27 | < 0,0001 |
+| zincir − gerçek, melodi / kalite | −2,63 / −2,83 | [−3,10, −2,13] / [−3,23, −2,37] | 1/2/27, 1/0/29 | < 0,0001 |
+| sıfırdan − gerçek, melodi / kalite | −2,93 / −3,13 | [−3,27, −2,57] / [−3,47, −2,77] | 0/0/30, 0/0/30 | < 0,0001 |
+
+- **Aynı puan:** 150 kesitin 99'una (%66) melodi ve kalitede aynı puan verildi. Önceki dinlemelerdeki oranlarla (%75 ve %96) karşılaştırılamaz: onlarda üç soru vardı ve üçüne de aynı puan sayıldı. Melodiyi önce sormanın etkisi bu yüzden ölçülemedi.
+- **İlk deneylerle tutarlılık:** İki sonucun yönü ilk deneylerle aynı, farklar küçüldü. Aşama 1: sesleştirici − v2 +1,75 (şimdi +1,33). Aşama 2: zincir − v2 −1,25 (şimdi −0,70). Düzeltmelerden sonra da iki sonuç korundu.
+- **Mutlak puanlar karşılaştırılamaz:** v2b'nin 2,83'ü önceki v2 puanlarıyla (2,55 ve 2,20) doğrudan karşılaştırılamaz. Sayfa, test seti ve karşılaştırılan sistemler farklı.
+
+#### Nesnel ölçümler (test seti, 297 parça; karara girmez, dinlemeden sonra hesaplandı)
+
+Kaynak: `olcumler/olcum_tablosu.md`, `olcum.json`, `nota.json` (`kod/olc.py`, `kod/nota_olc.py`).
+- **Kesitler:** Her test parçası için birer kesit; parçanın kendi stili, tohum 5000 + sıra numarası.
+- **Kim hangi notayı alıyor:** Sesleştirici ve "VAE tavanı" parçanın kendi notalarını alıyor, zincir bestecinin
+  notalarını.
+- **VAE tavanı:** Gerçek parçanın gizil kodunun doğrudan ses kodlayıcısından geçirilmesi. Ses kodlayıcısının
+  ulaşabileceği en iyi sonucu gösterir.
+- **v2:** Rulo düzeltmesinin etkisini görmek için eklendi.
+- **Referans:** Gerçek kesitler. Tablodaki "gerçek" satırı, gerçek kesitlerin iki yarısının birbirine karşı
+  ölçülmesi; yani ölçümün ulaşabileceği taban.
+
+**Ölçümler ne ölçüyor:**
+
+| Ölçüm | Ne ölçüyor | Nasıl okunur |
+|---|---|---|
+| FAD (Fréchet Audio Distance), iki sürüm: VGGish ve CLAP gömmeleriyle | Üretilen kesitlerin bütününün, gerçek kesitlerin bütününe ses özellikleri bakımından ne kadar benzediği | Düşük daha iyi |
+| KAD (Kernel Audio Distance) | FAD ile aynı soru, farklı ve örnek sayısına daha az duyarlı bir hesapla | Düşük daha iyi |
+| KL-PaSST | Bir ses sınıflandırıcısının (PaSST) kesitlere verdiği etiket dağılımının, gerçek kesitlerinkinden farkı | Düşük daha iyi |
+| Audiobox üretim kalitesi | İnsan puanlarıyla eğitilmiş bir modelin, kesitin kayıt ve ses kalitesine verdiği tahmini puan (1–10) | Yüksek daha iyi |
+| Audiobox keyif ve kullanışlılık | Aynı modelin, kesitin dinlemesi ne kadar keyifli ve ne kadar kullanışlı olduğuna dair tahmini | Yüksek daha iyi |
+| Ezber işareti | Kesitin eğitim verisine şüpheli derecede benzeyip benzemediği (aşağıda) | Düşük daha iyi |
+
+| Kaynak | FAD-VGGish ↓ | FAD-CLAP ↓ | KAD ↓ | KL-PaSST ↓ | Üretim kalitesi ↑ | Keyif ↑ | Kullanışlılık ↑ | Ezber işareti |
+|---|---|---|---|---|---|---|---|---|
+| gerçek (taban) | 0,679 | 0,100 | 0,5 | 0,55 | 7,75 | 7,27 | 7,67 | 9 |
+| VAE tavanı | 0,620 | 0,127 | −0,6 | 0,46 | 7,81 | 7,37 | 7,73 | 8 |
+| sesleştirici | 2,274 | 0,394 | 18,9 | 0,50 | 7,79 | 7,16 | 7,69 | 1 |
+| zincir | 2,853 | 0,464 | 16,5 | 0,52 | 7,37 | 6,85 | 7,28 | 2 |
+| **v2b** | **1,336** | **0,255** | **3,8** | **0,42** | 7,57 | 7,25 | 7,55 | 9 |
+| v2 | 1,344 | 0,256 | 8,0 | 0,43 | 7,50 | 7,18 | 7,51 | 13 |
+| sıfırdan | 3,746 | 0,642 | 96,6 | 0,82 | 6,90 | 5,94 | 7,06 | 55 |
+
+- **Ezber işareti:** 297 kesitten kaçının, eğitim verisindeki en benzer pencereye olan benzerliği (CLAP gömmesiyle),
+  doğrulama parçalarının %99'unun benzerliğini aştığı. KAD'nin eksi çıkabilmesi, hesabının yansız olmasından; sıfıra
+  yakın değerler "fark yok" demek.
+
+**Nota takibi:** Kesit Basic Pitch ile notalara çevrilip modele verilen notalarla karşılaştırıldı. Ölçek 25 kare/sn,
+kesilen 20 sn.
+
+| Ölçüm | Ne ölçüyor |
+|---|---|
+| Nota F1 | Verilen notaların başlangıçlarından kaçı, kesitte 50 ms içinde ve aynı perdede çalınıyor (kesinlik ile duyarlılığın ortalaması, 0–1) |
+| Kare F1 | Aynı karşılaştırma, her 40 ms'lik karede hangi tuşların çaldığı üzerinden |
+| Baskın perde uyumu | İki tarafta da nota olan karelerde, en güçlü perde sınıfının (do, re, … 12 sınıf) aynı olma oranı |
+| Perde sınıfı korelasyonu | 12 perde sınıfının zaman içindeki şiddetinin iki taraf arasındaki korelasyonu |
+
+| Kaynak | Nota F1 ↑ | Kare F1 ↑ | Baskın perde uyumu ↑ | Perde sınıfı korelasyonu ↑ |
+|---|---|---|---|---|
+| gerçek (ölçümün kendi tavanı) | 0,900 | 0,952 | 0,971 | 0,993 |
+| VAE tavanı | 0,507 | 0,745 | 0,855 | 0,951 |
+| sesleştirici | 0,510 | 0,742 | 0,837 | 0,944 |
+| zincir (bestecinin notalarına karşı) | 0,466 | 0,707 | 0,826 | 0,935 |
+
+**Nota istatistiklerinin gerçek müziğe benzerliği** (Yang ve Lerch 2020): Her kesitin notalarından yedi özet
+çıkarıldı. Her özet için, sistemin kesitlerindeki dağılım ile gerçek kesitlerdeki dağılımın ne kadar üst üste bindiği
+hesaplandı (örtüşme alanı; 1 = dağılımlar aynı, 0 = hiç örtüşmüyor). Gerçek satırı, gerçek kesitlerin iki yarısının
+birbirine karşı örtüşmesi.
+
+| Kaynak | Nota sayısı | Farklı perde sayısı | Perde aralığı | Ardışık notalar arası ortalama aralık | Notalar arası ortalama süre | Aynı anda çalan nota sayısı | Perde sınıfı çeşitliliği | Ortalama |
+|---|---|---|---|---|---|---|---|---|
+| gerçek | 0,926 | 0,933 | 0,937 | 0,937 | 0,841 | 0,940 | 0,906 | 0,917 |
+| VAE tavanı | 0,675 | 0,768 | 0,855 | 0,876 | 0,680 | 0,761 | 0,923 | 0,791 |
+| sesleştirici | 0,648 | 0,633 | 0,607 | 0,789 | 0,609 | 0,828 | 0,841 | 0,708 |
+| zincir | 0,625 | 0,611 | 0,624 | 0,777 | 0,613 | 0,792 | 0,773 | 0,688 |
+| v2b | 0,674 | 0,740 | 0,849 | 0,845 | 0,688 | 0,709 | 0,895 | 0,771 |
+| v2 | 0,592 | 0,738 | 0,848 | 0,812 | 0,654 | 0,646 | 0,886 | 0,739 |
+| sıfırdan | 0,762 | 0,870 | 0,758 | 0,715 | 0,458 | 0,801 | 0,901 | 0,752 |
+
+**Ölçümler ne söylüyor:**
+- **Sesleştirici notayı ses kodlayıcısının izin verdiği kadar takip ediyor.**
+  - Nota F1'i 0,510, kare F1'i 0,742; VAE tavanı 0,507 ve 0,745. Yani nota takibinde sınıra dayanmış.
+  - Zincir de bestecinin notalarını neredeyse aynı ölçüde takip ediyor (0,466).
+  - Zincirin geride kalmasının **büyük kısmı bestecinin yazdığı notalardan** geliyor. Dayanaklar: dinlemedeki
+    sesleştirici − zincir farkı (+2,03; aynı sesleştirici, yalnızca notaların kaynağı farklı) ve §4.21'deki piyano
+    kontrolü (bestecinin notaları seslendirilmeden de 2,40'a karşı 4,00).
+  - Ama seslendirme de etkileniyor: Aynı sesleştiricinin üretim kalitesi gerçek notalarla 7,79, bestecinin
+    notalarıyla 7,37. Bu, maruz kalma yanlılığıyla (§6.1) uyumlu. Yani kaybın tamamı besteciye yazılamaz.
+- **Dağılım ölçüleri, yalnızca stilden üreten sistemlerde dinlemeyle uyuşuyor; nota alan sistemlerde ayrışıyor.**
+  - v2b > zincir > sıfırdan sırası FAD-VGGish, FAD-CLAP, KAD ve KL-PaSST'de dinlemeyle aynı.
+  - Sesleştirici ise dinlemede hem melodide (4,17'ye karşı 2,83) hem kalitede (3,57'ye karşı 2,60) v2b'nin önünde,
+    ama dört dağılım ölçüsünde de v2b'nin gerisinde. KAD'de zincirin bile gerisinde (18,9'a karşı 16,5).
+  - Yani ayrışma yalnızca melodide değil, kalitede de var. Sesleştiricinin çıktıları gerçek kesitlerden dağılım olarak
+    uzak, ama dinleyiciye daha iyi geliyor. Aynı notalarla VAE tavanı tabana yakın (FAD-VGGish 0,620). Bu uzaklığın
+    nedeni (tını, örnekleme ayarı, stil koşulu) bu deneyde incelenmedi.
+  - Aynı desen doğrulama setindeki ölçümde de vardı (FAD-CLAP: sesleştirici 0,389, v2 0,331; §4.21).
+  - Sonuç: Bu çalışmada melodi sorusunun cevabını dağılım ölçüleri değil, dinleme veriyor. Ölçülerin "melodiyi
+    ölçmediği" doğrudan gösterilmedi; gösterilen, nota alan sistemleri dinleyiciden farklı sıraladıkları.
+- **Nota istatistiklerinin benzerliği de melodinin iyiliğini göstermiyor.** Sıfırdan sistem dinlemede en kötü (1,83),
+  ama ortalama örtüşmesi (0,752) sesleştiricininkinden (0,708) yüksek. Bu özetler nota sayısı, perde aralığı gibi
+  sayıları eşliyor; notaların takip edilebilir bir melodi kurup kurmadığını değil.
+- **Ses kalitesi:**
+  - Üretilen dört sistemin Audiobox üretim kalitesi sırası (sesleştirici 7,79 > v2b 7,57 > zincir 7,37 > sıfırdan
+    6,90), dinlemedeki kalite sırasıyla aynı. Ancak dört sistemde aynı sıranın tesadüfen çıkma olasılığı 1/24 ≈ %4;
+    bu zayıf bir kanıt.
+  - Bu ölçü gerçek müziği ayırt etmiyor: Sesleştirici (7,79) gerçeğin (7,75) üstünde. Dinleyici ise gerçeği açık
+    farkla öne koydu (kalite 4,80'e karşı 3,57; 30 grubun 25'inde).
+- **Rulo düzeltmesinin etkisi (v2 → v2b) küçük.** FAD neredeyse aynı (1,344 → 1,336; 0,256 → 0,255). KAD (8,0 → 3,8)
+  ve nota istatistiklerinin ortalama örtüşmesi (0,739 → 0,771) iyileşti. Tek tohumla bunun tohum varyansından büyük
+  olup olmadığı bilinmiyor.
+- **Sıfırdan sistemde ezber işareti:** 297 kesitin 55'i; gerçek kesitlerde 9, v2b'de 9. Sıfırdan sistemin
+  kesitlerinin bir kısmı, CLAP gömmesinde eğitim verisine alışılmadık derecede yakın. Bu bir işaret, kanıt değil: CLAP
+  benzerliği tını ve doku benzerliğini de yakalar. Ezber iddiası için kesitlerin eşleştiği eğitim parçalarıyla
+  dinlenerek kontrol edilmesi gerekir.
+
+**Ana soruya cevap:**
+- Cevap, notaların nereden geldiğine bağlı.
+- **Doğru notalar elde varsa,** onları üretimde açıkça vermek melodiyi örtük hizalamadan belirgin biçimde iyileştiriyor (H1: +1,33).
+  - Sesleştirici notaları ses kodlayıcısının tavanında takip ediyor.
+  - Melodisi gerçek müziğe en çok yaklaşan sistem bu (4,17'ye karşı 4,77).
+- **Notaları da model yazmak zorundaysa,** bu veri ölçeğinde zincir örtük hizalamanın gerisinde kalıyor (H2: −0,70).
+  - Kaybın büyük kısmı sembolik bestecide; bir kısmı da sesleştiricinin kusurlu rulolarla çalışmasında (Audiobox üretim kalitesi 7,79'dan 7,37'ye).
+  - v2b, sıfırdan sisteme göre melodide anlamlı biçimde önde (+1,00; keşif amaçlı, düzeltmesiz p = 0,002). Zincirin sıfırdan sisteme farkı gösterilemedi (+0,30).
+  - Dikkat: v2b ile sıfırdan sistem arasında nota hizalaması dışında da çok fark var: hazır VAE, 48 kHz, DiT ve sürekli gizil uzay. Bu fark hizalamanın etkisi olarak okunamaz. Bu deneyde hizalamasız eş bir sistem yok.
+- **Pratik sonuç:**
+  - 200 saatlik veride üretimde nota girdisi kullanılamıyorsa, MIDI-REPA tipi örtük hizalama, bu tasarımdaki açık zincirden daha iyi bir yol.
+  - Açık yolun potansiyeli (H1) ancak daha iyi bir sembolik besteciyle açığa çıkar. Örnekler: büyük sembolik veriyle eğitilmiş ya da ince ayarlanmış bir besteci, ya da kusurlu rulolara dayanıklı eğitilmiş bir sesleştirici.
+
 ## 5. Tartışma (taslak)
 
-- **Token temsili ve renderer:** RVQ ×4 melodiyi korudu, renderer zamansal detayı geri getirdi. Ses kalitesindeki asıl sınır artık Griffin-Lim (B4) ve çok sesli müzikte kaybolan sesler (B3).
-- **Transformer token dizisini modelliyor ama koşullara uymuyor:** Etiketler stile özgü bilgi taşımıyor. Üretim, eğitim setinde baskın olan jazz/lofi bölgesine çöküyor ve gerçeğe göre daha az çeşitli kod kullanıyor.
+### 5.1 Sıfırdan sistem (ilk taslak)
+
+- **Token temsili ve renderer:** RVQ ×4 melodiyi korudu, renderer zamansal detayı geri getirdi. İlk taslakta ses kalitesinin asıl sınırı Griffin-Lim'di; sonra yerine Vocos kullanıldı (§3.1). Çok sesli müzikte kaybolan sesler (B3) sınır olarak kaldı.
+- **Transformer token dizisini modelliyor ama koşullara uymuyor (ilk eğitim):** Etiketler stile özgü bilgi taşımıyor; sonraki eğitimlerde yalnızca stil etiketine geçildi (§4.7). Üretim, eğitim setinde baskın olan jazz/lofi bölgesine çöküyor ve gerçeğe göre daha az çeşitli kod kullanıyor.
 - **Kulakla:** Üretimler gerçek parçalardan kolayca ayırt edildi (30'da 27) ve düşük müzikalite aldı (1,6–2,0'a karşı 4,4). Dinleyicinin tarif ettiği sorun kısa döngüler değil; uğultu, gürültü, seyrek vuruşlar ve sessizlik, yani müzikal yapının hiç kurulamaması.
-- **Olası nedenler** (ikinci eğitimde test edilecek; bkz. `docs/quality_issues_and_fixes.md`, Ç7–Ç9):
+- **Olası nedenler** (sonraki deneylerde sınandı, §4.6–§4.14; bkz. `docs/quality_issues_and_fixes.md`, Ç7–Ç9):
   - Gürültülü Jamendo etiketleri.
   - Yüksek etiket düşürme oranı.
   - Küçük veri setinde ezberleme.
   - Seviye 0 token'larının stili zayıf taşıması.
 
+### 5.2 Karşılaştırma noktası: büyük hazır model ve LoRA ince ayarı
+
+*8 Aralık 2026'da eklendi. Ayrıntılar: Ek A ve §4.15. Buradaki puanlar kendi dinlemelerine aittir; §4.22'nin
+puanlarıyla aynı tabloya konmaz (farklı sayfa, farklı set, farklı sorular).*
+
+Bu çalışmanın sistemleri 3.001 parçalık (202,6 saat) veriyle rastgele başlangıçtan eğitildi. Akla gelen ilk
+alternatif, büyük veriyle önceden eğitilmiş hazır bir müzik modelini kullanmak ve onu kendi verimize ince ayarla
+uyarlamaktır. Bu yolu ACE-Step 1.5 turbo ile, ana deneyden önce, üç ön kayıtlı kör dinlemeyle denedik.
+
+- **Büyük ön eğitimle aradaki mesafe büyük.** İnce ayarsız ACE-Step, kendi dinlemesinde sıfırdan sistemden melodi,
+  kalite ve stilde 2,0 ile 2,3 puan arasında önde çıktı (20 grup, p ≤ 0,0003). Stilde gerçek müzikten ayırt
+  edilemedi (p = 0,19).
+- **LoRA ile verimize uyarlamak kulakta kazanç getirmedi.**
+  - İlk ayar (LoRA v1) modeli bozdu: stil −1,75, Holm p = 0,0008.
+  - Yarım güçteki LoRA (v2) bozulmayı giderdi. İnce ayarsız modele göre stilde +0,45 önde, ama fark anlamlı değil
+    (Holm p = 0,28).
+  - Bütün eğitim verisiyle (v3, 50 saat, v2'nin verisinin yaklaşık 15 katı) de kazanç olmadı. v2'ye göre stilde
+    −0,05; ince ayarsız modele göre +0,40 (Holm p = 0,44).
+  - Daha fazla veri kaybı ve KAD'ı iyileştirdi, ama dinleyicinin duyduğu bir fark yaratmadı.
+
+**Bu bulgular ana soruyu nasıl çerçeveliyor:**
+- Büyük bir hazır model, bu ölçekte sıfırdan eğitilen her sistemden belirgin biçimde daha iyi müzik üretiyor.
+  Ama bu üstünlük başkasının ön eğitim verisinden ve hesap bütçesinden geliyor.
+  - Bu verinin içeriği bilinmiyor ve bizim veri kaynağımızla (FMA) örtüşüyor olabilir.
+  - Kendi verimizle yapılan uyarlama ise kulakta bir şey eklemedi.
+- Yani "hazır modeli ince ayarla" yolu, az veriyle melodi kurma sorusunu çözmüyor; soruyu başka birinin ön eğitimine
+  devrediyor.
+- Bu çalışmanın sorusu, ön eğitime dayanmadan, yalnızca kendi verisiyle eğitilen bir sistemde melodinin nasıl elde
+  edileceği. Bu soru, hazır bir modelin varlığından bağımsız olarak açık kalıyor.
+  - Bu soruda örtük hizalama (v2b), sıfırdan sisteme göre melodide anlamlı biçimde önde olan tek tam üretici oldu (keşif amaçlı karşılaştırma; fark hizalamanın etkisi olarak okunamaz, §4.22).
+  - Açık yolun üst sınırı (gerçek notalarla sesleştirici) ise gerçek müziğe en çok yaklaşan sistemdi (§4.22).
+- **Hazır bileşen sınırı:** Bu sistemler de tamamen hazır bileşensiz değil. Ses VAE'si ACE-Step'ten alınıp donduruldu
+  (§6.1). Ancak müziği üreten bütün ağlar (DiT'ler ve besteci) bizim verimizle rastgele başlangıçtan eğitildi.
+
 ## 6. Sınırlılıklar
 
-- **Stil yoklaması** yalnızca kod dağılımına bakıyor, müzikal yapıyı ölçmüyor. Gerçek kesitlerde bile doğruluğu 0,375.
-- **Kör dinleme:**
-  - Tek dinleyici şu an yazarın kendisi ve dosyaların bir kısmını daha önce duymuş olabilir. Sonuçlar en az birkaç bağımsız dinleyiciyle tekrarlanmalı.
-  - Koşul başına 10 kesitle yalnızca büyük farklar anlamlı çıkar.
-  - İnsan stil tanıması gerçek kesitlerde bile 0,20'de kaldı. Bu nedenle stil sorusu etiket etkisini ölçmek için zayıf. Daha iyi bir tasarım: aynı etiketlerle üretilmiş iki kesitten hangisinin verilen stile uyduğunu sormak (ikili seçim).
-- **Griffin-Lim** tüm çıktılara aynı buğuyu ekliyor. Mutlak ses kalitesi bu nedenle sınırlı; karşılaştırmalar ise adil.
-- **FAD gibi** önceden eğitilmiş embedding'e dayanan ölçümler kullanılmadı ("sıfırdan" kuralı). Değerlendirmede kullanılması kullanıcı onayı bekliyor.
-- **Tek seed:** Tüm eğitimler seed 0 ile tek kez yapıldı; seed'ler arası değişkenlik ölçülmedi.
+*8 Aralık 2026'da ana deneye (§4.22) göre yeniden yazıldı. Kaynak: ön kayıt §8 ve deney sonuçları.*
 
-## Ek: Sonuçları yeniden üretme
+### 6.1 Ana deney: açık zincir ve örtük hizalama (§4.22)
+
+**Dinleme:**
+- **Tek dinleyici, aynı zamanda araştırmacı.** Dinleyici hipotezleri ve ilk deneylerin sonuçlarını biliyordu.
+  - Hafifletenler: kesitler kördü (harfler ve grup sırası karışık), karar kuralı ve eşikler eğitimden önce yazıldı ve SHA-256 ile sabitlendi.
+  - Yine de sonuçlar bir kişinin yargısı. Genelleme için bağımsız dinleyicilerle tekrar gerekiyor.
+- **Dinleme cihazı standart değil.** Dinleme çoğunlukla dizüstü bilgisayar hoparlöründen, zaman zaman kulaklıkla yapıldı; hangi grubun hangi cihazla dinlendiği kaydedilmedi. Dizüstü hoparlörleri alçak frekansları zayıf verir ve bazı kusurları (uğultu, hafif gürültü) gizleyebilir. Bu en çok ses kalitesi puanlarını etkileyebilir; orta frekanslarda çalınan melodiyi daha az etkiler. Hipotez testleri grup içi karşılaştırma olduğundan, bir grup baştan sona aynı cihazla dinlendiyse cihaz o gruptaki beş kesiti aynı biçimde etkiler. Gruplar arası cihaz değişimi sonuçlara gürültü ekler. Literatürde önerilen düzen, sessiz bir ortamda kaliteli kulaklıktır; tekrar deneylerinde cihaz sabitlenmeli ve kaydedilmeli.
+  - Dinleyicinin müzik eğitimi sınırlı (2 yıl gitar). Uzman müzisyenler melodi kusurlarını daha ince ayırt edebilir; sonuçlar uzman olmayan ama müzik deneyimi olan bir dinleyicinin yargısı olarak okunmalı.
+- **Sıfırdan sistem duyarak ayırt edilebilir.** 22,05 kHz örnekleme ve farklı tını nedeniyle bu sistemde körleme tam sağlanamıyor. Bu sistem ana hipotezlere girmiyor, yalnızca raporlanıyor.
+- **Melodi ve kalite puanları birlikte hareket ediyor.** 150 kesitin 99'unda (%66) iki soruya aynı puan verildi. Melodiyi önce sormanın bunu ne kadar azalttığı bilinmiyor (önceki dinlemeler üç soruluydu, oranlar karşılaştırılamaz). Kalitesi düşük bir kesitin melodisi de düşük puanlanmış olabilir. Bu, H2'yi de etkileyebilir: zincirin kalitesi de v2b'den düşük (1,97'ye karşı 2,60).
+- **Ölçek sıralı ve kaba.** 1–5 puanlar aralıklı ölçek gibi ortalanıyor. Karar testi (Wilcoxon) sıralama tabanlı olduğu için bundan etkilenmiyor, ama ortalama farklar yaklaşık okunmalı.
+- **H2'nin etki büyüklüğü belirsiz.** Fark −0,70, ama %95 güven aralığı [−1,17, −0,17]. Yani zincirin geride kaldığı açık, ne kadar geride kaldığı değil. H1'in aralığı ise [0,87, 1,77] ile net.
+
+**Eğitim ve sistemler:**
+- **Her sistem tek tohumla, bir kez eğitildi.** Eğitimden eğitime değişkenlik ölçülmedi. Özellikle v2 ile v2b arasındaki küçük farkların (KAD 8,0'a karşı 3,8; nota istatistiklerinin ortalama örtüşmesi 0,739'a karşı 0,771) tohum varyansından büyük olup olmadığı bilinmiyor.
+- **Karşılaştırılan sistemler arasında kalan farklar:**
+  - Zincir iki modelden oluşuyor (2 × 120M), yani daha fazla kapasiteye ve eğitim süresine sahip. Bu fark zincirin lehine; zincir buna rağmen geride kaldı.
+  - Koşul bırakma oranları farklı. Eğitimde koşul rastgele boş bırakılıyor (üretimde koşulun etkisini artırmak için); sesleştirici iki koşulla (stil ve notalar) eğitildiği için bu oranlar zorunlu olarak farklı.
+  - AS1'de sesleştiriciye gerçek notalar veriliyor. Bu, sorunun tanımı gereği açık yolun üst sınırı; önde olması beklenen bir sonuçtu. Asıl bilgi veren karşılaştırma AS2.
+- **Zincirde maruz kalma yanlılığı (exposure bias).** Sesleştirici yalnızca gerçek rulolarla eğitildi; üretimde ise bestecinin kusurlu rulolarını alıyor. Literatürdeki çare, sesleştiriciyi kusurlu rulolarla da eğitmek. Bu uygulanmadı; zincirin sonucu bu çare olmadan elde edildi.
+- **Besteci tek bir tasarım.** Zincirin sonucu bu bestecinin (rulo difüzyonu, 120M, aynı 3.001 parça) kalitesine bağlı. Daha büyük sembolik veriyle eğitilmiş ya da hazır bir sembolik modelden ince ayarlanmış bir besteci farklı sonuç verebilir. H2 "açık yol, örtük hizalamadan kötüdür" demiyor; "bu veri ölçeğinde, bu besteciyle kötüdür" diyor.
+- **Kısa deneme kapısı v2b için değiştirildi.** 2. saat kapısı v2b'yi v2'den 4.000 adım erken sınadı; v2b orada kaldı (Audiobox üretim kalitesi 5,813, eşik 5,928). Kapı kullanıcı kararıyla v2'nin adımında tekrarlandı ve geçildi (5,929). Kapı sonucu görülmeden önce de kapının eğitimi durdurmayacağına karar verildi. İki değişiklik de ön kayıt §9'da. Kalite eşiği bu erken adımlarda ayırt edici değildi.
+
+**Veri ve hazır bileşenler:**
+- **Hazır bileşenler.** Ses VAE'si (ACE-Step 1.5) ve nota etiketleyicisi (Basic Pitch) önceden eğitilmiş ve donmuş. Müziği üreten üç model (v2b, sesleştirici, besteci) rastgele başlangıçtan eğitildi, ama sistemler bütünüyle "sıfırdan" değil.
+- **Notalar transkripsiyon etiketleri.** Notalar miks kayıtlardan Basic Pitch ile otomatik çıkarıldı, temiz MIDI değil. Hem sesleştiricinin girdisi hem MIDI-REPA'nın hedefi bu hataları taşıyor. MIDI-REPA'nın yayımlanmış en iyi sonucu başka bir çıkarıcıyla (MuScriptor) alınmış; burada iki yolun aynı notalarla beslenmesi için Basic Pitch kullanıldı.
+- **Veri boyutu.** 202,6 saat; MIDI-REPA'nın kullandığı verinin (~3.161 saat) yaklaşık 1/15'i. Örtük hizalamanın daha büyük veride nasıl davrandığı bu deneyden çıkarılamaz.
+- **Kesitler kısa.** Değerlendirme, parçaların orta 30 sn'sinden tutulan 20 sn'lik kesitlerle yapıldı. Uzun yapı (bölüm, tekrar) ölçülmedi.
+
+**Nesnel ölçümler:**
+- **Dağılım ölçüleri nota alan sistemleri dinleyiciden farklı sıralıyor.** FAD, KAD ve KL-PaSST'de en iyi sistem
+  v2b, ama dinlemede sesleştirici hem melodide hem kalitede açık ara önde. Nota istatistiklerinin gerçek müziğe
+  benzerliği de sıfırdan sistemi sesleştiricinin üstünde gösteriyor. Bu ölçüler raporlanıyor, ama melodi sorusunun
+  cevabı yalnızca dinlemeden geliyor.
+- **Ölçümlerin kendi tavanları var.**
+  - Nota F1, ses kodlayıcısının tavanıyla (0,507) sınırlı.
+  - Gerçek kesitin kendi notalarına karşı nota F1'i bile 0,900. Bunun nedeni, nota çıkarıcının aynı sesi iki ayrı
+    yoldan okuması (20 sn'lik kesitten ve parçanın tamamından).
+- **297 kesitle FAD yanlı.** FAD örnek sayısına bağlı. Değerler tablo içinde karşılaştırılabilir, başka makalelerdeki
+  FAD değerleriyle doğrudan karşılaştırılamaz.
+
+### 6.2 Sıfırdan sistem (yalnızca motivasyon, §2–§4.14)
+
+- **İlk dinlemeler küçük.** Koşul başına 10 kesitle yalnızca büyük farklar anlamlı çıkar.
+- **Ezber işareti.** Test setinde sıfırdan sistemin 297 kesitinin 55'i, eğitim verisine doğrulama parçalarının %99'undan daha yakın (gerçek kesitlerde 9). Sistemin bir kısmı az veride ezbere kaymış olabilir; dinlenerek doğrulanmalı.
+- **Tek tohum.** Bütün eğitimler tohum 0 ile bir kez yapıldı.
+
+## Ek A: Hazır model (ACE-Step 1.5) ve LoRA ince ayarı
+
+*8 Aralık 2026'da §4.15'ten derlendi. Klasör: `experiments/hazir_model_pilotu/`. Bu ek ana sorunun parçası değil;
+§5.2'deki karşılaştırma noktasının dayanağı.*
+
+**Soru:** Büyük veriyle önceden eğitilmiş bir müzik modeli, kendi verimizle LoRA ile ince ayarlanınca verimizin
+stillerinde daha iyi müzik üretir mi?
+
+**Ortak kurulum:**
+- **Model:** ACE-Step 1.5 turbo DiT. 8 adım, shift 3, 30 sn, enstrümantal; söz/meta dil modeli kullanılmadı.
+- **İstemler:** Doğrulama parçalarının etiketlerinden kurulan metinler.
+- **Dinleme:** Her deney kendi ön kayıtlı kör dinlemesi; 20 grup, puanlar 1–5. Testler eşleştirilmiş Wilcoxon, Holm
+  düzeltmesi. Tek dinleyici (yazar).
+
+**Üç deney:**
+
+| | LoRA v1 | LoRA v2 | LoRA v3 |
+|---|---|---|---|
+| Ön kayıt (SHA-256) | `7eb6edd9…` | `aa29fa61…` | `04203d36…` |
+| Veri | Stil başına 20 parça, 60 sn, 3,3 sa | v1 ile aynı | Bütün train, 3.001 parça, 60 sn, 50 sa |
+| Rank / alpha | 64 / 128 | 64 / 64 | 64 / 64 |
+| Eğitim | 100 epoch, lr 1e-4 | Sabit gürültüyle ölçülen doğrulama kaybıyla erken durdurma | v2 ayarları, 20 epoch |
+| Aday seçimi | – | 12 aday (epoch × güç), dinlemesiz Audiobox üretim kalitesiyle sıralama; en iyi 2'si dinlemeye | Yarım güç (0,5) |
+| Karşılaştırma | ince ayarsız, sıfırdan, gerçek | ince ayarsız, gerçek | v2, ince ayarsız, gerçek |
+
+**Sonuçlar (her biri kendi dinlemesinde; ortalama puanlar):**
+
+| Deney | Koşul | Melodi | Kalite | Stil |
+|---|---|---|---|---|
+| v1 | gerçek | 4,70 | 4,75 | 4,65 |
+| | ince ayarsız ACE-Step | 4,15 | 4,15 | 4,35 |
+| | LoRA v1 | 2,45 | 2,45 | 2,60 |
+| | sıfırdan | 2,10 | 1,90 | 2,10 |
+| v2 | gerçek | – | 4,75 | 4,60 |
+| | LoRA v2, ep100, yarım güç | – | 4,00 | 4,00 |
+| | LoRA v2, ep25, yarım güç | – | 3,70 | 3,75 |
+| | ince ayarsız ACE-Step | – | 3,55 | 3,55 |
+| v3 | gerçek | – | 4,50 | 4,25 |
+| | LoRA v3 | – | 3,85 | 3,85 |
+| | LoRA v2 | – | 3,75 | 3,90 |
+| | ince ayarsız ACE-Step | – | 3,35 | 3,45 |
+
+Aynı koşulun farklı dinlemelerdeki puanları da birbirinden farklı (örneğin ince ayarsız ACE-Step'in kalitesi 4,15, 3,55
+ve 3,35). Bu bağlam etkisi nedeniyle karşılaştırmalar yalnızca her dinlemenin kendi içinde yapılır.
+
+**Kararlar:**
+- **v1, Bozulma.** LoRA stilde −1,75 düşük (20 grubun 17'sinde), Holm p = 0,0008; kalite −1,70. Kalite koruması
+  geçmedi.
+  - Neden: Side-Step'in "fixed" modu base/SFT modeller için; damıtılmış turbo modele uymuyor. Ayrıca adaptör çok
+    güçlüydü: aynı adaptör yarım güçte bozulmuyor.
+  - Aynı dinlemede ince ayarsız ACE-Step, sıfırdan sistemden üç soruda da 2,0 ile 2,3 puan arasında önde
+    (p ≤ 0,0003). Stilde gerçek müzikten ayırt edilemedi (p = 0,19).
+- **v2, Fark gösterilemedi.** En iyi aday ince ayarsız modele göre stilde +0,45 (8 grupta yüksek, 3 grupta düşük),
+  Holm p = 0,28. Bozulma giderildi, ezber görülmedi.
+- **v3, Tam veri kazanç getirmedi.**
+  - v3, ince ayarsız modele göre stilde +0,40 (Holm p = 0,44); v2'ye göre −0,05 (20 grubun 13'ünde eşit).
+  - v2'nin ince ayarsız modele üstünlüğü yeni istemlerde neredeyse aynı büyüklükte tekrarlandı (stil +0,45,
+    kalite +0,40), ama yine anlamlı değil.
+
+**Otomatik ölçüler ve kulak:**
+- Audiobox üretim kalitesi, önceden puanlanmış 80 kesitte kulakla uyuştu (ρ = 0,42, p = 0,0001); adayları seçmede kullanıldı.
+- KAD (gerçek kesitlere dağılım uzaklığı), bozuk ama veriye yaklaşmış LoRA v1'i "daha yakın" buldu, bu yüzden aday sıralamasında kullanılmadı.
+- v3'te 15 kat veri, doğrulama kaybını (0,7382'den 0,7245'e) ve KAD'ı (81,9'dan 75,7'ye) iyileştirdi; üretim kalitesi aynı kaldı
+  (8,19 ve 8,21). Kulakta fark çıkmadı.
+
+**Sınırlılıklar:**
+- **Ön eğitim verisi bilinmiyor.** ACE-Step'in ön eğitim verisi FMA içeriyor olabilir; bu durumda "hazır model
+  verimizin stillerinde iyi" bulgusu kısmen ezberden gelebilir.
+- **Ayarlar sınırlı.** Yalnızca turbo model ve tek bir LoRA kurulumu (rank 64) denendi.
+- **Kalite farkı kısmen örnekleme hızından.** Sıfırdan sistem 22,05 kHz, ACE-Step 48 kHz üretiyor; kalite farkının
+  bir kısmı bundan geliyor.
+- **Arayüz tercihi.** Arayüzde varsayılan LoRA v2 seçildi. Bu bir ürün tercihi; makalede v2'nin ince ayarsız modele
+  üstünlüğü iddia edilmiyor.
+
+## Ek B: Sonuçları yeniden üretme
 
 ```
 python src/eval/transformer_diagnostics.py                       # 4.2 ve 4.3
