@@ -222,7 +222,7 @@ systems}, because the style label is their only input.
               inner sep=3pt},
   model/.style={box, fill=accessblue!12},
   sealed/.style={box, fill=black!8},
-  out/.style={box, fill=accessblue!25},
+  result/.style={box, fill=accessblue!25},
   arr/.style={-{Latex[length=2mm]}, thick},
   darr/.style={-{Latex[length=2mm]}, thick, dashed, black!60}]
 \node[box]    (data) at (0, 0)      {3,597 instrumental tracks\\ten styles, artist-disjoint split};
@@ -233,8 +233,8 @@ systems}, because the style label is their only input.
 \node[box]    (pre)  at (9.8, 3.1)  {Preregistration\\decision rules and seeds\\fixed before training};
 \node[box]    (lis)  at (14.6, 0.9) {Blind listening test\\30 groups $\times$ 5 clips\\melody, audio quality (1--5)};
 \node[box]    (obj)  at (14.6, -1.5){Objective measures\\297 clips per system};
-\node[out]    (dec)  at (19.4, 0.9) {Wilcoxon + Holm\\answers to RQ1, RQ2};
-\node[out]    (exp)  at (19.4, -1.5){Where melody is lost;\\agreement with the listener};
+\node[result]    (dec)  at (19.4, 0.9) {Wilcoxon + Holm\\answers to RQ1, RQ2};
+\node[result]    (exp)  at (19.4, -1.5){Where melody is lost;\\agreement with the listener};
 \draw[arr] (data.east) -- ++(0.4,0) |- (tr.west);
 \draw[arr] (data.east) -- (va.west);
 \draw[arr] (data.east) -- ++(0.4,0) |- (te.west);
@@ -448,7 +448,7 @@ prediction with all conditions replaced by the null token), a 30-s window of
 which the middle 20~s are kept, 48~kHz mono.
 
 \subsection{Listening Test}
-From the test set, three groups per style were drawn with a fixed seed (30 groups). Each group used two different
+From the test set, three groups per style were drawn with a fixed seed (30 groups). Fig.~\ref{fig:eval}(a) shows how one group is built. Each group used two different
 tracks of the style: the real notes of one were given to the synthesizer, and the other provided the real clip, so
 that the listener could not identify the synthesizer's clip by a melody shared with the real clip. Each group had five clips: real, synthesizer (real
 notes), cascade, aligned model and from scratch. All clips are the middle 20~s of the middle 30-s window of a track
@@ -468,12 +468,77 @@ least $+0.5$, ``alignment better'' if $p < 0.05$ and the difference was at most 
 otherwise. Confidence intervals (CIs) are bootstrap intervals over groups \cite{efron1979} (10,000 resamples). All
 other comparisons are exploratory and unadjusted.
 
+\begin{figure}[!t]
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=7mm, minimum width=19mm,
+              inner sep=2pt},
+  model/.style={box, fill=accessblue!12},
+  frozen/.style={box, fill=black!8},
+  data/.style={box, dashed},
+  result/.style={box, fill=accessblue!25},
+  arr/.style={-{Latex[length=1.6mm]}, thick},
+  lab/.style={font=\footnotesize\bfseries, anchor=west}]
+% (a) one group of the listening test
+\node[lab] at (-1.0, 1.9) {(a) One group of the listening test};
+\node[data]  (ta) at (0, 1.0)     {Test track A\\(style $s$)};
+\node[data]  (tb) at (0, 0)       {Test track B\\(same style $s$)};
+\node[data]  (st) at (0, -1.6)    {Style label $s$};
+\node[model] (sy) at (2.75, 1.0)  {Synthesizer};
+\node[box]   (rc) at (2.75, 0)    {Real clip};
+\node[model] (ca) at (2.75, -0.85) {Cascade};
+\node[model] (al) at (2.75, -1.6) {Aligned model};
+\node[model] (fs) at (2.75, -2.35) {From scratch};
+\node[box, minimum height=36mm, minimum width=21mm] (gr) at (5.5, -0.67)
+      {5 clips of 20 s,\\labeled A--E\\in random order};
+\node[result, minimum height=36mm, minimum width=21mm] (ra) at (8.1, -0.67)
+      {1) melody rating\\of all 5 clips\\[3pt] 2) audio-quality\\rating\\[3pt] (1--5 each)};
+\draw[arr] (ta) -- node[above, font=\scriptsize] {real notes} (sy);
+\draw[arr] (tb) -- (rc);
+\draw[arr] (st.east) -- ++(0.35,0) |- (ca.west);
+\draw[arr] (st.east) -- (al.west);
+\draw[arr] (st.east) -- ++(0.35,0) |- (fs.west);
+\foreach \src in {sy, rc, ca, al, fs} \draw[arr] (\src.east) -- (\src.east -| gr.west);
+\draw[arr] (gr) -- (ra);
+% (b) transcription F1
+\node[lab] at (-1.0, -3.5) {(b) Transcription F1 on the test set};
+\node[data]   (i1) at (0, -4.3)    {Real notes\\(RQ1)};
+\node[data]   (i2) at (0, -5.2)    {Composed notes\\(RQ2)};
+\node[data]   (i3) at (0, -6.1)    {Real audio\\(VAE reconstruction)};
+\node[model]  (p1) at (2.75, -4.3) {Synthesizer};
+\node[model]  (p2) at (2.75, -5.2) {Synthesizer};
+\node[frozen] (p3) at (2.75, -6.1) {VAE encoder\\and decoder};
+\node[frozen, minimum height=27mm, minimum width=21mm] (bp) at (5.5, -5.2)
+      {Basic Pitch\\transcription,\\compared with\\the input notes};
+\node[result] (c1) at (8.1, -4.3) {note F1 0.510};
+\node[result] (c2) at (8.1, -5.2) {note F1 0.466};
+\node[result] (c3) at (8.1, -6.1) {note F1 0.507\\(upper limit)};
+\draw[arr] (i1) -- (p1);
+\draw[arr] (i2) -- (p2);
+\draw[arr] (i3) -- (p3);
+\foreach \src/\dst in {p1/c1, p2/c2, p3/c3} {
+  \draw[arr] (\src.east) -- (\src.east -| bp.west);
+  \draw[arr] (\src.east -| bp.east) -- (\dst.west);
+}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{How the listening test and the transcription F1 were built. (a) In each group, the real notes of track A
+go to the synthesizer, while the real clip comes from a different track B of the same style, so that the listener
+cannot identify the synthesizer's clip by a shared melody; the style-only systems generate from the style label. (b)
+Each output is transcribed with Basic Pitch and compared with the notes that went in; for the VAE reconstruction,
+with the piano roll of the real audio. The synthesizer plays real and composed notes almost equally accurately, and as
+accurately as the VAE allows, so the cascade's melody deficit comes mainly from the composed notes. Blue: trained
+here; gray: pretrained and frozen; dashed: data.}
+\label{fig:eval}
+\end{figure}
+
 \subsection{Objective Measures}
 \label{sec:objective}
 Objective measures were computed after the listening test, on one clip per test track (297 clips per system; the
 style-only systems generate one clip with the style label of each track), with the real clip of the same window as
 reference. Here, unlike in the listening test, the synthesizer receives the real notes of the same track as the
-reference clip. Two
+reference clip. Fig.~\ref{fig:eval}(b) shows how the transcription F1 is obtained. Two
 reference rows are added: the \emph{VAE reconstruction}, each track's own latents decoded by the VAE (called ``Ground
 Truth Encoded'' in \cite{hawthorne2022spectrogram}), and the preliminary aligned model. Table~\ref{tab:measures} lists
 each measure, the question it answers here and earlier work that used it for the same purpose.

@@ -47,10 +47,10 @@ STYLE_LABELS = {
     "easylistening": "Hafif müzik", "electronic": "Elektronik", "jazz": "Caz",
     "lofi": "Lo-fi", "newage": "New age", "other": "Diğer", "soundtrack": "Film müziği",
 }
-SYSTEMS = {"renderer": "Flow renderer", "decoder": "VQ-VAE dekoder", "ace": "ACE-Step", "zincir": "İki aşamalı zincir",
-           "v2b": "Örtük hizalama (v2b)"}
+SYSTEMS = {"renderer": "Flow renderer", "decoder": "VQ-VAE dekoder", "ace": "ACE-Step", "zincir": "Kaskad",
+           "v2b": "Hizalanmış model"}
 ENGINES = {"scratch": "Sıfırdan model (Transformer)", "ace": "Hazır model (ACE-Step 1.5)",
-           "v2b": "Örtük hizalama · v2b (MIDI-REPA)", "zincir": "İki aşamalı zincir (deneysel)"}
+           "v2b": "Sembolik temsil hizalama (MIDI-REPA)", "zincir": "Kaskad: besteci → sentezleyici"}
 # 2nd track (experiments/hazir_model_pilotu): ACE-Step runs in its own environment, called as a subprocess.
 ACE_PYTHON = os.path.join(ROOT, "tools", "acestep_env", "Scripts", "python.exe")
 ACE_OUT = "experiments/hazir_model_pilotu/generated"
@@ -252,7 +252,7 @@ def track_view(folder, key):
         html(f'<div class="chips"><span class="chip genre">{STYLE_LABELS.get(info["style"], info["style"])}</span></div>')
         html(stats([("Süre", f'{info["seconds"]:.0f} sn'), ("Seed", info["seed"]),
                     ("Besteci adımı", f'{info["besteci_step"]:,}'.replace(",", ".")),
-                    ("Sesleştirici adımı", f'{info["seslestirici_step"]:,}'.replace(",", ".")),
+                    ("Sentezleyici adımı", f'{info["seslestirici_step"]:,}'.replace(",", ".")),
                     ("Üretim", f'{info["generate_seconds"]:.0f} sn')]))
     elif info.get("engine") == "v2b":
         html(f'<div class="chips"><span class="chip genre">{STYLE_LABELS.get(info["style"], info["style"])}</span></div>')
@@ -391,13 +391,13 @@ def make_ace_track(model_key, caption, seconds, seed, name, status, bar):
 
 def make_zincir_track(style, seed, name, status, bar):
     request = {"engine": "zincir", "style": style, "seed": seed, "out": os.path.join(ZINCIR_OUT, name)}
-    return worker_track(request, "iki aşamalı zincir", {"Model yükleniyor": 0.05, "Notalar besteleniyor": 0.4,
+    return worker_track(request, "kaskad", {"Model yükleniyor": 0.05, "Notalar besteleniyor": 0.4,
                                                         "Seslendiriliyor": 0.8, "Tamamlandı": 1.0}, status, bar)
 
 
 def make_v2b_track(style, seed, name, status, bar):
     request = {"engine": "v2b", "style": style, "seed": seed, "out": os.path.join(V2B_OUT, name)}
-    return worker_track(request, "örtük hizalama (v2b)", {"Model yükleniyor": 0.05, "Besteleniyor": 0.4,
+    return worker_track(request, "hizalanmış model", {"Model yükleniyor": 0.05, "Besteleniyor": 0.4,
                                                           "Sese çevriliyor": 0.9, "Tamamlandı": 1.0}, status, bar)
 
 
@@ -434,9 +434,9 @@ if not torch.cuda.is_available():
     st.stop()
 engine = st.sidebar.radio("Yol", list(ENGINES), format_func=ENGINES.get, key="engine",
                           help="Sıfırdan: bu projede sıfırdan eğitilen model. Hazır: ACE-Step 1.5, "
-                               "verimizle LoRA ince ayarı yapılmış hâli. Örtük hizalama (v2b): yalnızca stilden "
-                               "ses üreten DiT, eğitimde nota rulosuna hizalandı (MIDI-REPA). Zincir: besteci nota "
-                               "yazar, sesleştirici seslendirir.")
+                               "verimizle LoRA ince ayarı yapılmış hâli. Sembolik temsil hizalama: yalnızca stilden "
+                               "ses üreten DiT, eğitimde piano roll'a hizalandı (MIDI-REPA). Kaskad: besteci notaları "
+                               "yazar, nota koşullu sentezleyici sese çevirir.")
 
 
 def seed_input():
@@ -448,17 +448,17 @@ def seed_input():
 
 
 LOAD_NOTE = ("Modeller ilk üretimde yüklenir ve arayüz açık kaldıkça GPU'da kalır; sonraki üretimler beklemeden "
-             "başlar. ACE-Step'e geçince zincir/v2b modelleri boşaltılır (ve tersi).")
+             "başlar. ACE-Step'e geçince kaskad ve hizalanmış model boşaltılır (ve tersi).")
 STYLE_ENGINES = {  # engine: (out folder, sidebar caption, make function, warning, footer)
-    "zincir": (ZINCIR_OUT, "Besteci (Aşama 2) → sesleştirici (Aşama 1), ikisi de en iyi kayıt.", make_zincir_track,
-               "Test setindeki kör dinlemede (8 Aralık 2026, 30 grup) zincir melodide örtük hizalamanın (v2b) "
-               "gerisinde kaldı: 2,13 / 2,83 (Holm p = 0,017). Sesleştirici notaları iyi takip ediyor; sorunun "
-               "kaynağı bestecinin yazdığı notalar (gerçek notalarla aynı sesleştirici 4,17 aldı).",
-               "İki aşamalı zincir: rulo difüzyonu besteci + nota koşullu sesleştirici (ACE VAE)"),
+    "zincir": (ZINCIR_OUT, "Besteci → nota koşullu sentezleyici, ikisi de en iyi kayıt.", make_zincir_track,
+               "Test setindeki kör dinlemede (8 Aralık 2026, 30 grup) kaskad melodide hizalanmış modelin "
+               "gerisinde kaldı: 2,13 / 2,83 (Holm p = 0,017). Sentezleyici notaları doğru çalıyor; sorunun "
+               "kaynağı bestecinin yazdığı notalar (gerçek notalarla aynı sentezleyici 4,17 aldı).",
+               "Kaskad: piano roll difüzyonu besteci + nota koşullu sentezleyici (ACE VAE)"),
     "v2b": (V2B_OUT, "acik_ortuk_karsilastirma · en iyi kayıt (EMA) · 120,2M parametre.", make_v2b_track,
             "Test setindeki kör dinlemede (8 Aralık 2026, 30 grup) üretimde nota girdisi almayan sistemler içinde "
-            "melodisi en iyi olan: 2,83 (zincir 2,13, sıfırdan 1,83; gerçek müzik 4,77).",
-            "Örtük hizalama: yalnızca stil koşullu DiT + MIDI-REPA (ACE VAE gizil uzayı)"),
+            "melodisi en iyi olan: 2,83 (kaskad 2,13, sıfırdan 1,83; gerçek müzik 4,77).",
+            "Sembolik temsil hizalama: yalnızca stil koşullu DiT + MIDI-REPA (ACE VAE gizil uzayı)"),
 }
 
 if engine in STYLE_ENGINES:

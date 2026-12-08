@@ -153,6 +153,37 @@ flowchart LR
 - **Tek besteci:** H2 bu besteci ve bu veri ölçeği için geçerli, kaskad yolunun geneli için değil.
 - **Ölçek:** Eğitim verisi MIDI-REPA'nınkinin yaklaşık 1/15'i; 20 saniyelik kesitler uzun yapıyı ölçmüyor.
 
+## Arayüz
+
+Karşılaştırılan sistemlerle parça üretip dinlemek için bir Streamlit arayüzü var.
+
+![Arayüz: sol menüde yol ve ayarlar, ortada parça tarifi](docs/gorseller/arayuz.png)
+
+**Açmak için** (proje kökünde):
+
+```bash
+streamlit run app/studio.py
+```
+
+Tarayıcıda `http://localhost:8501` adresi açılır. CUDA'lı bir GPU gerekir.
+
+**Kullanım:**
+
+1. Sol menüdeki **Yol** listesinden bir sistem seç:
+   - Sıfırdan model (Transformer)
+   - Hazır model (ACE-Step 1.5)
+   - Sembolik temsil hizalama (MIDI-REPA)
+   - Kaskad: besteci → sentezleyici
+2. **Üret** sekmesinde müzik türünü ve seed'i seç, **BESTELE** düğmesine bas.
+3. Üretilen parçalar **Galeri** sekmesinde dinlenip WAV olarak indirilebilir.
+
+**Bilmen gerekenler:**
+
+- Arayüz eğitilmiş ağırlıklarla çalışır. Ağırlıklar repoda olmadığı için önce modelleri eğitmek ya da checkpoint'leri
+  ilgili `experiments/<deney>/checkpoints/` klasörüne koymak gerekir.
+- Hazır model, hizalama ve kaskad ACE-Step ortamında (`tools/acestep_env`) çalışır. Arayüz bunun için arka planda bir
+  GPU işçisi (`app/gpu_isci.py`) başlatır. Modeller ilk üretimde yüklenir, sonraki üretimler beklemeden başlar.
+
 ## Repo yapısı
 
 ```
@@ -178,12 +209,10 @@ pip install -r requirements.txt
 ```
 
 `requirements.txt` PyTorch'u CUDA 13.0 sürümüyle kurar; başka bir CUDA sürümünde PyTorch satırını kendi sisteminize
-göre değiştirin. ACE-Step 1.5 VAE'sini kullanan kısımlar ayrı bir ortamda çalışır (`tools/ACE-Step-1.5`).
+göre değiştirin. ACE-Step 1.5 VAE'sini kullanan kısımlar ayrı bir ortamda çalışır: kod `tools/ACE-Step-1.5`,
+Python ortamı `tools/acestep_env`. Arayüzün nasıl açılacağı yukarıdaki [Arayüz](#arayüz) bölümünde.
 
 ```bash
-# Arayüz: stil seçip parça üretmek ve sistemleri yan yana dinlemek
-streamlit run app/studio.py
-
 # Makale şekillerini deney dosyalarından yeniden üretmek
 python -X utf8 makale/sekil_uret.py
 
