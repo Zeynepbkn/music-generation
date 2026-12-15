@@ -1,9 +1,9 @@
 [theme]
-base = "dark"
-primaryColor = "#ff61d8"
-backgroundColor = "#05040c"
-secondaryBackgroundColor = "#120d2e"
-textColor = "#ece9ff"
+base = "light"
+primaryColor = "#4f9f78"
+backgroundColor = "#eef6ea"
+secondaryBackgroundColor = "#dff0da"
+textColor = "#12291b"
 
 [server]
 maxMessageSize = 400

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <style>
-  html, body { margin: 0; background: transparent; font-family: "Sora", "Segoe UI", sans-serif; color: #ece9ff; overflow: hidden; }
+  html, body { margin: 0; background: transparent; font-family: "Sora", "Segoe UI", sans-serif; color: #284635; overflow: hidden; }
   .wrap { position: relative; height: 100vh; border-radius: 20px; overflow: hidden;
-    background: radial-gradient(ellipse at center, #120d2e 0%, #07050f 75%); border: 1px solid rgba(180, 170, 255, 0.18); }
+    background: radial-gradient(ellipse at center, #f7fcf3 0%, #dcefd6 80%); border: 1px solid rgba(79, 140, 100, 0.28); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .title { position: absolute; top: 14px; left: 18px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #b4afd6; }
+  .title { position: absolute; top: 14px; left: 18px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #47664f; }
   .ui { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 12px;
-    background: rgba(12, 9, 30, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(180, 170, 255, 0.18); border-radius: 16px; padding: 8px 12px; }
-  button { width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; font-size: 18px; color: #0b0820; font-weight: 800;
-    background: linear-gradient(115deg, #61f4ff, #9b7bff 30%, #ff61d8 60%, #ffe27a 85%); background-size: 300% 100%;
-    animation: sheen 5s linear infinite; box-shadow: 0 0 22px rgba(255, 97, 216, .45); flex: none; }
-  button:focus-visible { outline: 2px solid #61f4ff; outline-offset: 3px; }
-  @keyframes sheen { to { background-position: 300% 0; } }
-  .bar { position: relative; flex: 1; height: 8px; border-radius: 8px; background: rgba(255, 255, 255, .08); cursor: pointer; }
+    background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(10px); border: 1px solid rgba(79, 140, 100, 0.28); border-radius: 16px; padding: 8px 12px; }
+  button { width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; font-size: 18px; color: #15361f; font-weight: 800;
+    background: linear-gradient(115deg, #8fd0a0, #b6dc92 55%, #8fd0b8); background-size: 200% 100%;
+    animation: sheen 6s linear infinite alternate; box-shadow: 0 4px 16px rgba(79, 159, 120, .4); flex: none; }
+  button:focus-visible { outline: 2px solid #4f9f78; outline-offset: 3px; }
+  @keyframes sheen { to { background-position: 100% 0; } }
+  .bar { position: relative; flex: 1; height: 8px; border-radius: 8px; background: rgba(79, 140, 100, .18); cursor: pointer; }
   .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 8px;
-    background: linear-gradient(90deg, #61f4ff, #9b7bff, #ff61d8); box-shadow: 0 0 12px rgba(97, 244, 255, .6); }
-  .time { font-variant-numeric: tabular-nums; font-size: 13px; color: #b4afd6; min-width: 92px; text-align: right; }
-  .vol { width: 80px; accent-color: #ff61d8; }
+    background: linear-gradient(90deg, #5fb3a0, #7cbc84, #a8c966); box-shadow: 0 0 8px rgba(79, 159, 120, .4); }
+  .time { font-variant-numeric: tabular-nums; font-size: 13px; color: #47664f; min-width: 92px; text-align: right; }
+  .vol { width: 80px; accent-color: #4f9f78; }
 </style>
 </head>
 <body>
@@ -75,7 +75,7 @@ function spawn(cx, cy, r, energy) {
   const a = Math.random() * Math.PI * 2;
   notes.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, vx: Math.cos(a) * (0.6 + energy * 2.5), vy: Math.sin(a) * (0.6 + energy * 2.5) - 0.3,
     life: 1, size: 16 + Math.random() * 18 + energy * 16, rot: (Math.random() - .5) * .6, spin: (Math.random() - .5) * .03,
-    hue: Math.random() * 360, glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)] });
+    hue: 85 + Math.random() * 90, glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)] });
 }
 
 function draw(now) {
@@ -89,25 +89,25 @@ function draw(now) {
   }
   let bass = 0; for (let i = 0; i < 10; i++) bass += bins[i]; bass /= 10;
 
-  g.fillStyle = "rgba(6, 4, 16, 0.28)"; g.fillRect(0, 0, w, h);
+  g.fillStyle = "rgba(240, 248, 236, 0.30)"; g.fillRect(0, 0, w, h);
   const cx = w / 2, cy = h / 2 - 18, base = Math.min(w, h) * 0.2, r = base * (1 + bass * 0.18);
 
   // holographic disc
   const conic = g.createConicGradient ? g.createConicGradient(t * 0.6, cx, cy) : null;
   if (conic) {
-    ["#61f4ff", "#9b7bff", "#ff61d8", "#ffe27a", "#79ffc8", "#61f4ff"].forEach((c, i, arr) => conic.addColorStop(i / (arr.length - 1), c));
-    g.globalAlpha = 0.16 + bass * 0.25; g.fillStyle = conic; g.beginPath(); g.arc(cx, cy, r * 0.92, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+    ["#7fcf9e", "#b6dc92", "#e4e19a", "#9fd8c4", "#7fbf9a", "#7fcf9e"].forEach((c, i, arr) => conic.addColorStop(i / (arr.length - 1), c));
+    g.globalAlpha = 0.28 + bass * 0.3; g.fillStyle = conic; g.beginPath(); g.arc(cx, cy, r * 0.92, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
   }
   const core = g.createRadialGradient(cx, cy, 0, cx, cy, r);
-  core.addColorStop(0, "rgba(255,255,255,0.10)"); core.addColorStop(1, "rgba(155,123,255,0)");
+  core.addColorStop(0, "rgba(255,255,255,0.45)"); core.addColorStop(1, "rgba(124,188,132,0)");
   g.fillStyle = core; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
 
   // radial spectrum, mirrored
-  g.lineCap = "round"; g.shadowBlur = 14;
+  g.lineCap = "round"; g.shadowBlur = 6;
   for (let s = 0; s < 2; s++) for (let i = 0; i < N; i++) {
     const a = (s ? -1 : 1) * (i / N) * Math.PI - Math.PI / 2 + t * 0.15;
-    const len = 6 + bins[i] * base * 1.25, hue = (i / N * 300 + t * 50) % 360;
-    g.strokeStyle = g.shadowColor = `hsla(${hue}, 100%, 68%, ${0.55 + bins[i] * 0.45})`;
+    const len = 6 + bins[i] * base * 1.25, hue = 85 + (i / N * 90 + t * 10) % 90;
+    g.strokeStyle = g.shadowColor = `hsla(${hue}, 45%, 45%, ${0.55 + bins[i] * 0.45})`;
     g.lineWidth = 2.5;
     g.beginPath(); g.moveTo(cx + Math.cos(a) * (r + 4), cy + Math.sin(a) * (r + 4));
     g.lineTo(cx + Math.cos(a) * (r + 4 + len), cy + Math.sin(a) * (r + 4 + len)); g.stroke();
@@ -122,14 +122,14 @@ function draw(now) {
       const rr = r * 0.78 + v * r * 0.25, x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
       i ? g.lineTo(x, y) : g.moveTo(x, y);
     }
-    g.strokeStyle = "rgba(236,233,255,0.55)"; g.lineWidth = 1.5; g.stroke();
+    g.strokeStyle = "rgba(47,100,70,0.55)"; g.lineWidth = 1.5; g.stroke();
   }
 
   // center clef
   const grad = g.createLinearGradient(cx - 30, cy - 30, cx + 30, cy + 30);
-  grad.addColorStop(0, `hsl(${(t * 60) % 360}, 100%, 72%)`); grad.addColorStop(1, `hsl(${(t * 60 + 140) % 360}, 100%, 72%)`);
+  grad.addColorStop(0, `hsl(${120 + 25 * Math.sin(t)}, 40%, 38%)`); grad.addColorStop(1, `hsl(${150 + 25 * Math.cos(t)}, 45%, 45%)`);
   g.fillStyle = grad; g.font = `${Math.round(r * 0.75)}px serif`; g.textAlign = "center"; g.textBaseline = "middle";
-  g.shadowColor = "rgba(155,123,255,0.8)"; g.shadowBlur = 24; g.fillText("𝄞", cx, cy + 4); g.shadowBlur = 0;
+  g.shadowColor = "rgba(124,188,132,0.7)"; g.shadowBlur = 14; g.fillText("𝄞", cx, cy + 4); g.shadowBlur = 0;
 
   // note particles: bursts on bass hits, a slow drizzle when idle
   if ((playing && bass > 0.55 && now - lastSpawn > 120) || (!playing && now - lastSpawn > 900)) { spawn(cx, cy, r, playing ? bass : 0.1); lastSpawn = now; }
@@ -137,14 +137,14 @@ function draw(now) {
   for (const n of notes) {
     n.x += n.vx; n.y += n.vy; n.vy -= 0.01; n.rot += n.spin; n.life -= 0.006;
     g.save(); g.translate(n.x, n.y); g.rotate(n.rot); g.globalAlpha = Math.max(0, n.life);
-    g.fillStyle = `hsl(${(n.hue + t * 40) % 360}, 100%, 72%)`; g.shadowColor = g.fillStyle; g.shadowBlur = 16;
+    g.fillStyle = `hsl(${n.hue}, 42%, 46%)`; g.shadowColor = g.fillStyle; g.shadowBlur = 6;
     g.font = `${n.size}px serif`; g.fillText(n.glyph, 0, 0); g.restore();
   }
   g.globalAlpha = 1;
 
   // drifting scan line
   const sy = (t * 60) % (h + 80) - 40, scan = g.createLinearGradient(0, sy - 30, 0, sy + 30);
-  scan.addColorStop(0, "rgba(97,244,255,0)"); scan.addColorStop(0.5, "rgba(97,244,255,0.06)"); scan.addColorStop(1, "rgba(97,244,255,0)");
+  scan.addColorStop(0, "rgba(124,188,132,0)"); scan.addColorStop(0.5, "rgba(124,188,132,0.10)"); scan.addColorStop(1, "rgba(124,188,132,0)");
   g.fillStyle = scan; g.fillRect(0, sy - 30, w, 60);
 
   requestAnimationFrame(draw);
