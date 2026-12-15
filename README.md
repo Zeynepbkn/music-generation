@@ -153,36 +153,80 @@ flowchart LR
 - **Tek besteci:** H2 bu besteci ve bu veri ölçeği için geçerli, kaskad yolunun geneli için değil.
 - **Ölçek:** Eğitim verisi MIDI-REPA'nınkinin yaklaşık 1/15'i; 20 saniyelik kesitler uzun yapıyı ölçmüyor.
 
-## Arayüz
+## Arayüz: Music Garden
 
 Karşılaştırılan sistemlerle parça üretip dinlemek için bir Streamlit arayüzü var.
 
-![Arayüz: sol menüde yol ve ayarlar, ortada parça tarifi](docs/gorseller/arayuz.png)
+![Music Garden arayüzü: sol menüde yol, ortada tür seçimi ve BESTELE düğmesi](docs/gorseller/arayuz.png)
 
-**Açmak için** (proje kökünde):
+### Hızlı başlangıç (başka bir bilgisayarda)
+
+Gerekenler: NVIDIA GPU (CUDA), Python 3.12, git. Arayüz 16 GB ekran kartında denendi.
 
 ```bash
+# 1) Kodu indir
+git clone https://github.com/Zeynepbkn/music-generation.git
+cd music-generation
+
+# 2) Ortamı kur (PyTorch CUDA 13.0 sürümüyle gelir; başka CUDA için requirements.txt'deki torch satırını değiştir)
+python -m venv .venv
+.venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+
+# 3) Eğitilmiş modelleri indir (GitHub Release "modeller-v1"; her paketin SHA-256 özeti kontrol edilir)
+python app/modelleri_indir.py sifirdan
+
+# 4) Arayüzü aç
 streamlit run app/studio.py
 ```
 
-Tarayıcıda `http://localhost:8501` adresi açılır. CUDA'lı bir GPU gerekir.
+Tarayıcıda `http://localhost:8501` açılır. `sifirdan` paketi yalnızca **Sıfırdan model (Transformer)** yolunu açar.
+Diğer yollar için ilgili paketi indir:
 
-**Kullanım:**
+| Yol (arayüzdeki ad) | Paket | Boyut | Ek gereksinim |
+|---|---|---|---|
+| Sıfırdan model (Transformer) | `sifirdan` | ~320 MB | yok |
+| Sembolik temsil hizalama (MIDI-REPA) | `hizalama` | ~430 MB | ACE-Step ortamı (aşağıda) |
+| Kaskad: besteci → sentezleyici | `kaskad` | ~850 MB | ACE-Step ortamı |
+| Hazır model, LoRA ince ayarlı | `lora` | ~65 MB | ACE-Step ortamı ve ACE-Step 1.5 turbo ağırlıkları |
+| Hazır model, ince ayarsız | – | – | ACE-Step ortamı ve ACE-Step 1.5 turbo ağırlıkları |
 
-1. Sol menüdeki **Yol** listesinden bir sistem seç:
-   - Sıfırdan model (Transformer)
-   - Hazır model (ACE-Step 1.5)
-   - Sembolik temsil hizalama (MIDI-REPA)
-   - Kaskad: besteci → sentezleyici
-2. **Üret** sekmesinde müzik türünü ve seed'i seç, **BESTELE** düğmesine bas.
-3. Üretilen parçalar **Galeri** sekmesinde dinlenip WAV olarak indirilebilir.
+Hepsini birden indirmek için: `python app/modelleri_indir.py hepsi`.
 
-**Bilmen gerekenler:**
+**ACE-Step ortamı.** Hizalama, kaskad ve hazır model, ACE-Step 1.5'in VAE'sini ya da kendisini kullanır ve ayrı bir
+Python ortamında çalışır (ACE-Step'in PyTorch ve diffusers sürümleri ana ortamdan ayrı tutuldu). Arayüz bu ortamı
+`tools/acestep_env` altında arar:
 
-- Arayüz eğitilmiş ağırlıklarla çalışır. Ağırlıklar repoda olmadığı için önce modelleri eğitmek ya da checkpoint'leri
-  ilgili `experiments/<deney>/checkpoints/` klasörüne koymak gerekir.
-- Hazır model, hizalama ve kaskad ACE-Step ortamında (`tools/acestep_env`) çalışır. Arayüz bunun için arka planda bir
-  GPU işçisi (`app/gpu_isci.py`) başlatır. Modeller ilk üretimde yüklenir, sonraki üretimler beklemeden başlar.
+```bash
+git clone https://github.com/ace-step/ACE-Step-1.5.git tools/ACE-Step-1.5
+python -m venv tools/acestep_env
+# ACE-Step'in kendi README'sindeki kurulum adımlarını bu ortamda uygula ve ağırlıklarını
+# tools/ACE-Step-1.5/checkpoints/ altına indir (acestep-v15-turbo ve vae klasörleri gerekir).
+```
+
+ACE-Step'in ağırlıkları ve lisansı bu reponun parçası değildir; hazır model onların kendi sürümüdür, burada yalnızca
+bizim eğittiğimiz LoRA adaptörü paylaşılır. ACE ortamının sıfırdan kurulumu temiz bir bilgisayarda denenmedi.
+
+### Kullanım
+
+1. Sol menüdeki **Yol** listesinden bir sistem seç. Beş seçenek var:
+   Sıfırdan model, Hazır model (LoRA ince ayarlı), Hazır model (ince ayarsız), Sembolik temsil hizalama, Kaskad.
+2. **Üret** sekmesinde müzik türünü (ve süreyi) seç, **BESTELE** düğmesine bas. Modellerin ayarları dinleme testlerindeki
+   ayarlarla sabittir; her üretimde başlangıç sayısı (seed) otomatik seçilir ve parçanın kartında yazar.
+3. Hazır model sayfasındaki **⇄ karşılaştır** düğmesi, LoRA'lı ve ince ayarsız modeli aynı tür ve aynı seed ile üretip
+   A / B olarak karışık verir; hangisinin hangisi olduğunu "Cevabı göster" ile sonradan açarsın (kör dinleme).
+4. Üretilen parçalar **Galeri** sekmesinde dinlenip WAV olarak indirilebilir.
+
+Komut satırından üretmek için: `python src/generate/generate_track.py --tags genre:jazz --seconds 60 --name deneme`
+(yalnızca sıfırdan sistem).
+
+**Notlar:**
+
+- Hizalama, kaskad ve hazır model arka planda bir GPU işçisiyle (`app/gpu_isci.py`) çalışır; modeller ilk üretimde
+  yüklenir, sonrakiler beklemeden başlar. ACE-Step büyük olduğu için ona geçince diğerleri GPU'dan boşaltılır.
+- Arka plandaki ağaç `app/agac.svg` dosyasından gelir; yeniden çizmek için `python app/agac_uret.py`.
+- Model paketlerini kendin üretmek istersen (kendi eğittiğin ağırlıklarla): `python app/model_paketle.py`. Eğitim
+  checkpoint'lerinden yalnızca üretimde gereken kısmı alır, `paket/` klasörüne zip yazar.
 
 ## Repo yapısı
 
@@ -249,6 +293,8 @@ kararları [docs/makale_deneyler.md](docs/makale_deneyler.md) dosyasında.
 - **Veri:** MTG-Jamendo (ana kaynak), bir lo-fi koleksiyonu ve tek tek dinlenerek onaylanmış Free Music Archive
   parçaları; yalnızca vokalsiz parçalar. Ses dosyaları repoda yok; hangi parçaların kullanıldığı `data/manifests/`
   altında.
-- **Ağırlıklar:** Checkpoint'ler boyutları nedeniyle repoda yok. En iyi sıfırdan modelin bileşenleri ve SHA-256
+- **Ağırlıklar:** Arayüzün kullandığı eğitilmiş modeller (sıfırdan sistem, hizalanmış DiT, sentezleyici, besteci ve
+  ACE-Step LoRA adaptörü) GitHub Release `modeller-v1` altında, dört zip olarak (toplam yaklaşık 1,7 GB). Eğitim
+  checkpoint'leri (optimizer dahil, ~3 GB) boyutları nedeniyle repoda yok. En iyi sıfırdan modelin bileşenleri ve SHA-256
   özetleri [models/sifirdan_en_iyi_2026-11-19/](models/sifirdan_en_iyi_2026-11-19/) altında.
 - **Ses örnekleri:** Dinleme testindeki 150 kesit makalenin ek materyali olarak ayrıca paylaşılır.

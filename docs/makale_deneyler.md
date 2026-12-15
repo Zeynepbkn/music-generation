@@ -861,7 +861,7 @@ Yazım sırasında hangi sistemin nerede durduğunu ve kimin eğittiğini karı�
 
 **Notlar:**
 - **Hibrit v1 ve v2:** Ses kodlayıcı/çözücü olarak donmuş ACE-Step 1.5 VAE kullanır (25 kare/sn, 64 kanal; `data/cache/ace_vae_latents`). Sıfırdan eğitilen yalnızca üreticidir (DiT). Bu yüzden makalede "tamamen sıfırdan" diye sunulmaz (`experiments/hibrit_v2_repa/on_kayit_karar_kurali.md` §6).
-- **LoRA pilotunun puanları:** LoRA pilotunun dinlemelerinde melodi sorusu yoktu, yalnızca kalite ve stil soruldu. Bu yüzden 4. satırın puanları 1–3. satırlarla aynı soruya ait değildir.
+- **LoRA pilotunun puanları:** İlk dinlemede (LoRA v1, tam güç) melodi de soruldu (ince ayarsız ACE-Step 4,15; LoRA v1 2,45). Arayüzdeki yarım güçlü LoRA'nın (v2) ve v3'ün dinlemelerinde melodi sorulmadı, yalnızca kalite ve stil soruldu. Bu yüzden 4. satırın puanları 1–3. satırlarla aynı soruya ait değildir.
 - **Devam eden iş:** İki aşamalı zincir (besteci → nota koşullu sesleştirici), `experiments/iki_asamali_zincir/PLAN.md`. Sonuçlanınca bu tabloya eklenir.
 
 ### 4.19 Aşama 1: nota koşullu sesleştirici (devam ediyor; 3 Aralık 2026)

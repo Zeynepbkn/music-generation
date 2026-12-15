@@ -1,17 +1,17 @@
-/* Müzik Bahçesi teması: pastel yeşil, buzlu cam kartlar, sarmaşık gibi sallanan notalar. */
+/* Music Garden teması: pastel yeşil, buzlu cam kartlar, sarmaşık gibi sallanan notalar. */
 @import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap");
 :root {
   --bg: #eef6ea;
-  --ink: #12291b;
-  --ink-2: #26442f;
-  --ink-3: #46634f;
+  --ink: #0b1c12;
+  --ink-2: #17331f;
+  --ink-3: #2d4a39;
   --leaf: #3d8a63;
   --leaf-2: #7cbc84;
   --lime: #a8c966;
   --teal: #5fb3a0;
   --sun: #e4d58a;
   --blush: #eeb4bd;
-  --glass: rgba(255, 255, 255, 0.58);
+  --glass: rgba(255, 255, 255, 0.46);
   --glass-edge: rgba(79, 140, 100, 0.26);
   --holo: linear-gradient(115deg, #2f7a56, #4f9f6e 30%, #7a9e3c 55%, #3f8f80 80%, #2f7a56);
 }
@@ -38,34 +38,29 @@ h1, h2, h3, h4 { font-family: "Sora", "Segoe UI", sans-serif; letter-spacing: -0
   100% { transform: translate(-6vw, -4vh) scale(0.96); }
 }
 
-/* vines: curly stems hang from the top edge and sway like willow branches; every note flutters on its own */
-.vine { position: absolute; top: -1vh; width: 70px; margin-left: -35px; transform-origin: 50% 0;
-  animation: vine-sway var(--sd) ease-in-out infinite alternate; animation-delay: var(--sdelay); }
-.vine svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.vine polyline { stroke: rgba(47, 120, 86, 0.62); stroke-width: 2px; }
-.vine .n { position: absolute; margin-left: var(--off); line-height: 1; font-weight: 700; color: var(--c); opacity: var(--alpha);
-  transform-origin: 0 0; animation: flutter var(--fd) ease-in-out infinite alternate; animation-delay: var(--fdelay); }
-@keyframes vine-sway {
-  from { transform: rotate(calc(var(--amp) * -1)) skewX(-3deg); }
-  to { transform: rotate(var(--amp)) skewX(3deg); }
-}
-@keyframes flutter {
-  from { transform: rotate(calc(var(--r0) - 16deg)); }
-  to { transform: rotate(calc(var(--r0) + 16deg)); }
-}
+/* tree: arka plandaki ağaç (gövde, kökler, kıvrımlı dallar, sarkan ve sallanan notalar) animasyonlu bir SVG resmi;
+   resim studio.py içinde üretilip .tree-bg arka planına verilir */
+.holo-bg .tree-bg { position: absolute; inset: 0; background-size: auto 100%; background-position: right bottom; background-repeat: no-repeat; opacity: 0.8; }
 
 /* ---------- hero ---------- */
 .hero { text-align: center; margin: 0 0 1.4rem; }
 .hero .eyebrow { font-size: 0.78rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-2); }
-.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; margin: 0.2rem 0 0.4rem; padding: 0;
-  background: var(--holo); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: sheen 9s linear infinite; }
+.hero { position: relative; }
+.hero::before { content: ""; position: absolute; left: 50%; top: 22%; width: 62%; height: 120px; transform: translateX(-50%); z-index: -1;
+  background: linear-gradient(90deg, rgba(124, 224, 168, 0), rgba(95, 215, 200, 0.42), rgba(190, 235, 120, 0.42), rgba(124, 224, 168, 0));
+  filter: blur(28px); pointer-events: none; }
+/* hologram yeşil başlık: yeşil-turkuaz-lime geçişli, kayan parıltılı */
+.stApp .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; margin: 0.2rem 0 0.4rem; padding: 0;
+  background: linear-gradient(100deg, #0d7a52, #25b583 18%, #7cc93d 36%, #19a8a0 54%, #5fd69a 72%, #0d7a52);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  -webkit-text-fill-color: transparent; -webkit-text-stroke: 0.6px rgba(8, 70, 48, 0.4);
+  animation: sheen 6s linear infinite; filter: drop-shadow(0 0 14px rgba(70, 205, 150, 0.5)); }
 .hero p { color: var(--ink-2); margin: 0 auto; max-width: 680px; }
 @keyframes sheen { to { background-position: 300% 0; } }
 
 /* ---------- glass cards (keyed containers) ---------- */
 [class*="st-key-holo-card"] { position: relative; background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 20px;
-  padding: 1.3rem 1.4rem; backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%);
+  padding: 1.3rem 1.4rem; backdrop-filter: blur(5px) saturate(120%); -webkit-backdrop-filter: blur(5px) saturate(120%);
   box-shadow: 0 8px 30px rgba(60, 110, 80, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7); overflow: hidden; }
 [class*="st-key-holo-card"]::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; pointer-events: none;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); animation: glint 9s ease-in-out infinite; }
@@ -85,6 +80,15 @@ h1, h2, h3, h4 { font-family: "Sora", "Segoe UI", sans-serif; letter-spacing: -0
   0% { opacity: 0; clip-path: inset(0 0 100% 0); }
   100% { opacity: 1; clip-path: inset(0 0 0 0); }
 }
+
+/* ---------- stronger text ---------- */
+.stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3, [data-testid="stMarkdownContainer"] { color: var(--ink); }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color: var(--ink-2) !important; opacity: 1 !important; }
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] * { color: var(--ink) !important; opacity: 1 !important; font-weight: 600; }
+[data-testid="stAlert"] *, [data-testid="stSlider"] *:not([role="slider"]), [data-baseweb="select"] *, [data-baseweb="tab"] * { color: var(--ink) !important; }
+[data-testid="stSidebar"] * { color: var(--ink); }
+::placeholder { color: var(--ink-3) !important; opacity: 1 !important; }
+.stApp [data-testid="stToggle"] *, .stApp [role="radiogroup"] * { color: var(--ink) !important; }
 
 /* ---------- widgets ---------- */
 [data-testid="stSidebar"] { background: rgba(240, 248, 236, 0.88); border-right: 1px solid var(--glass-edge); backdrop-filter: blur(14px); }
@@ -138,7 +142,7 @@ h1, h2, h3, h4 { font-family: "Sora", "Segoe UI", sans-serif; letter-spacing: -0
 .eq-text { color: var(--ink-2); font-size: 0.95rem; text-align: center; }
 .eq-text b { color: var(--ink); }
 
-.footer { text-align: center; color: var(--ink-3); font-size: 0.8rem; margin-top: 2.4rem; }
+.footer { text-align: center; color: var(--ink-2); font-size: 0.8rem; margin-top: 2.4rem; margin-bottom: 5.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }

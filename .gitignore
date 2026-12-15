@@ -39,3 +39,6 @@ makale/*.zip
 makale/*_yedek*
 makale/.yazar_eposta
 *ses_Dersi.pdf
+
+# model paketleri (GitHub Release'e yüklenir, repoda tutulmaz)
+paket/
