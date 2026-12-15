@@ -193,19 +193,31 @@ Diğer yollar için ilgili paketi indir:
 
 Hepsini birden indirmek için: `python app/modelleri_indir.py hepsi`.
 
-**ACE-Step ortamı.** Hizalama, kaskad ve hazır model, ACE-Step 1.5'in VAE'sini ya da kendisini kullanır ve ayrı bir
-Python ortamında çalışır (ACE-Step'in PyTorch ve diffusers sürümleri ana ortamdan ayrı tutuldu). Arayüz bu ortamı
-`tools/acestep_env` altında arar:
+**ACE-Step ortamı ve ağırlıkları.** Hizalama, kaskad ve hazır model, ACE-Step 1.5'in VAE'sini ya da kendisini
+kullanır ve ayrı bir Python ortamında çalışır (PyTorch ve diffusers sürümleri ana ortamdan ayrı tutuldu). Arayüz bu
+ortamı `tools/acestep_env` altında arar (şu an Windows yolu: `tools/acestep_env/Scripts/python.exe`).
+
+Bizim kullandığımız hazır model **ACE-Step 1.5 turbo (`acestep-v15-turbo`)**. Ağırlıkları Hugging Face'te tek bir depoda:
+<https://huggingface.co/ACE-Step/Ace-Step1.5> (içindeki `acestep-v15-turbo` klasörü modelin kendisi, `vae` klasörü
+hizalama ve kaskad için gereken ses kodlayıcı). Kod: <https://github.com/ACE-Step/ACE-Step-1.5>.
 
 ```bash
-git clone https://github.com/ace-step/ACE-Step-1.5.git tools/ACE-Step-1.5
-python -m venv tools/acestep_env
-# ACE-Step'in kendi README'sindeki kurulum adımlarını bu ortamda uygula ve ağırlıklarını
-# tools/ACE-Step-1.5/checkpoints/ altına indir (acestep-v15-turbo ve vae klasörleri gerekir).
+git clone https://github.com/ACE-Step/ACE-Step-1.5.git tools/ACE-Step-1.5
+cd tools/ACE-Step-1.5
+
+# uv'yi kur (https://docs.astral.sh/uv/), sonra ortamı tools/acestep_env altına kur:
+#   Windows PowerShell:  $env:UV_PROJECT_ENVIRONMENT = "../acestep_env"; uv sync
+#   Linux / macOS:       UV_PROJECT_ENVIRONMENT=../acestep_env uv sync
+uv sync
+
+# Ağırlıkları tools/ACE-Step-1.5/checkpoints/ altına indirir
+uv run acestep-download --download-source huggingface
 ```
 
-ACE-Step'in ağırlıkları ve lisansı bu reponun parçası değildir; hazır model onların kendi sürümüdür, burada yalnızca
-bizim eğittiğimiz LoRA adaptörü paylaşılır. ACE ortamının sıfırdan kurulumu temiz bir bilgisayarda denenmedi.
+Dikkat: ACE-Step'in **xl-turbo** (`acestep-v15-xl-turbo`) gibi daha büyük sürümleri ayrı modellerdir. Bu reponun LoRA
+adaptörü yalnızca `acestep-v15-turbo` ile çalışır, başka sürümle çalışmaz. ACE-Step'in ağırlıkları ve lisansı bu
+reponun parçası değildir; burada yalnızca bizim eğittiğimiz LoRA adaptörü paylaşılır. ACE ortamının bu adımlarla sıfırdan
+kurulumu temiz bir bilgisayarda denenmedi.
 
 ### Kullanım
 
