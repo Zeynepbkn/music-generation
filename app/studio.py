@@ -49,7 +49,8 @@ STYLE_LABELS = {
 }
 SYSTEMS = {"renderer": "Flow renderer", "decoder": "VQ-VAE dekoder", "ace": "ACE-Step", "zincir": "Kaskad",
            "v2b": "Hizalanmış model"}
-ENGINES = {"scratch": "Sıfırdan model (Transformer)", "ace": "Hazır model (ACE-Step 1.5)",
+ENGINES = {"scratch": "Sıfırdan model (Transformer)", "ace": "Hazır model, LoRA ince ayarlı (ACE-Step 1.5)",
+           "ace_ham": "Hazır model, ince ayarsız (ACE-Step 1.5)",
            "v2b": "Sembolik temsil hizalama (MIDI-REPA)", "zincir": "Kaskad: besteci → sentezleyici"}
 # 2nd track (experiments/hazir_model_pilotu): ACE-Step runs in its own environment, called as a subprocess.
 ACE_PYTHON = os.path.join(ROOT, "tools", "acestep_env", "Scripts", "python.exe")
@@ -80,7 +81,7 @@ PRESETS = {
 # Single-hue sequential ramp for spectrogram magnitude: pale mint -> deep forest green.
 HOLO_CMAP = LinearSegmentedColormap.from_list("holo", ["#f4faf0", "#d3ebcb", "#9dd3a5", "#4f9f78", "#1f5c47"])
 
-st.set_page_config(page_title="Müzik Bahçesi", page_icon="🎼", layout="wide")
+st.set_page_config(page_title="Music Garden", page_icon="🎼", layout="wide")
 
 
 # ---------- data ----------
@@ -147,42 +148,137 @@ def html(markup):
     st.html(markup)
 
 
+@st.cache_data(show_spinner=False)
+def tree_base64(file_mtime):
+    """Ağaç resmi dosya değişmedikçe bir kez hazırlanır."""
+    return base64.b64encode(tree_svg().encode("utf-8")).decode()
+
+
 def inject_theme():
     with open(os.path.join(APP_DIR, "holo.css"), encoding="utf-8") as f:
-        html(f"<style>{f.read()}</style>")
+        css = f.read()
+    # st.html temizleyicisi <svg> etiketini siliyor; bu yüzden ağaç, animasyonlu bir SVG resmi olarak CSS arka planına veriliyor
+    tree = tree_base64(os.path.getmtime(TREE_FILE) if os.path.exists(TREE_FILE) else 0)
+    html(f'<style>{css}\n.holo-bg .tree-bg {{ background-image: url("data:image/svg+xml;base64,{tree}"); }}</style>'
+         '<div class="holo-bg"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>'
+         '<div class="tree-bg"></div></div>')
+
+
+TREE_FILE = os.path.join(APP_DIR, "agac.svg")
+# agac.svg içindeki <g class="nota"> öğeleri (ip + nota) buradaki stille sallanır
+NOTE_SWAY = (".nota{transform-box:fill-box;transform-origin:50% 0%;animation:nota-sway 5s ease-in-out infinite alternate}"
+             ".nota:nth-of-type(2n){animation-duration:6.5s;animation-delay:-1.5s}"
+             ".nota:nth-of-type(3n){animation-duration:4.2s;animation-delay:-3s}"
+             ".nota:nth-of-type(5n){animation-duration:7.5s;animation-delay:-4.5s}"
+             "@keyframes nota-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}"
+             ".cim{transform-box:fill-box;transform-origin:50% 100%;animation:cim-sway 3.4s ease-in-out infinite alternate}"
+             ".cim:nth-of-type(2n){animation-duration:4.3s;animation-delay:-1.2s}"
+             ".cim:nth-of-type(3n){animation-duration:2.9s;animation-delay:-2.2s}"
+             ".cim:nth-of-type(5n){animation-duration:5.1s;animation-delay:-3.4s}"
+             "@keyframes cim-sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}"
+             "text{font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',serif}")
+
+
+def prepare_tree_svg(svg):
+    """Elle ya da bir yapay zekâ ile çizilmiş SVG'yi arka plan resmi olarak kullanıma hazırlar: ad alanı, kırpma ve sallanma stili."""
+    import re
+    head = re.search(r"<svg\b[^>]*>", svg)
+    if not head:
+        raise ValueError("agac.svg geçerli bir SVG değil")
+    tag = head.group(0)
+    new = tag
+    if "xmlns=" not in new:
+        new = new.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+    if "preserveAspectRatio" not in new:
+        new = new.replace("<svg", '<svg preserveAspectRatio="xMidYMid slice"', 1)
+    return svg.replace(tag, new + f"<style>{NOTE_SWAY}</style>", 1)
+
+
+def tree_svg():
+    """Arka plandaki ağaç: app/agac.svg varsa o, yoksa kodla çizilen yedek ağaç."""
+    if os.path.exists(TREE_FILE):
+        with open(TREE_FILE, encoding="utf-8") as f:
+            return prepare_tree_svg(f.read())
+    return drawn_tree_svg()
+
+
+def drawn_tree_svg():
+    """Arkadaki ağaç: sağda koca bir gövde, altta yayılan kökler, üstte kıvrımlı dallar; dallardan notalar sarkıyor ve sallanıyor."""
     import math
-    rng = random.Random(11)
-    greens = ["#3f8a64", "#58a577", "#7bbd82", "#98bd55", "#4e9f8c", "#6fae8a"]
-    vines = []
-    W, H = 70, 400  # drawing box of one vine (the stem is drawn in it, the notes hang from points of the curve)
-    for i in range(13):  # curly vines hanging from the top edge, evenly spread over the width
-        length = rng.uniform(26, 58)  # vh
-        amp, turns, phase = rng.uniform(13, 24), rng.uniform(1.3, 2.6), rng.uniform(0, 6.28)
-        point = lambda y: (W / 2 + amp * math.sin(turns * 2 * math.pi * y / H + phase) * (0.45 + 0.55 * y / H), y)
-        stem = " ".join(f"{x:.1f},{y:.1f}" for x, y in (point(H * k / 60) for k in range(61)))
-        count = int(length / 4.2)
-        leaves = []
+    rng = random.Random(21)
+
+    def bez(c, t):
+        (x0, y0), (x1, y1), (x2, y2), (x3, y3) = c
+        u = 1 - t
+        return (u**3 * x0 + 3 * u**2 * t * x1 + 3 * u * t**2 * x2 + t**3 * x3,
+                u**3 * y0 + 3 * u**2 * t * y1 + 3 * u * t**2 * y2 + t**3 * y3)
+
+    def child(parent, t, *offsets):
+        x, y = bez(parent, t)
+        return [(x, y)] + [(x + dx, y + dy) for dx, dy in offsets]
+
+    main = {
+        "b1": [(1290, 400), (1190, 300), (1000, 340), (760, 210)],
+        "b2": [(1300, 380), (1260, 240), (1120, 160), (900, 90)],
+        "b3": [(1330, 390), (1420, 310), (1480, 230), (1570, 140)],
+        "b4": [(1275, 460), (1120, 430), (900, 480), (660, 400)],
+    }
+    branches = [(main["b1"], 20), (main["b2"], 16), (main["b3"], 13), (main["b4"], 13)]
+    branches += [
+        ([(760, 210), (660, 170), (540, 210), (400, 110)], 9),
+        ([(900, 90), (800, 55), (700, 85), (560, 30)], 8),
+        ([(660, 400), (560, 375), (470, 415), (340, 350)], 8),
+        (child(main["b1"], 0.5, (-40, -110), (-150, -120), (-250, -210)), 8),
+        (child(main["b1"], 0.35, (30, 70), (-60, 110), (-170, 90)), 7),
+        (child(main["b2"], 0.55, (-20, 80), (-110, 120), (-210, 110)), 7),
+        (child(main["b3"], 0.55, (60, -70), (110, -120), (170, -110)), 6),
+        (child(main["b4"], 0.6, (-30, 90), (-120, 140), (-230, 120)), 6),
+        (child(main["b4"], 0.3, (20, -80), (-40, -130), (-130, -140)), 5),
+    ]
+    roots = [
+        ([(1230, 850), (1150, 890), (1050, 872), (930, 896)], 18),
+        ([(1245, 872), (1180, 896), (1100, 888), (1010, 897)], 9),
+        ([(1205, 815), (1110, 840), (1010, 815), (850, 862)], 11),
+        ([(1400, 850), (1480, 890), (1560, 872), (1620, 896)], 18),
+        ([(1415, 872), (1480, 896), (1540, 888), (1600, 897)], 9),
+    ]
+    path = lambda c: "M{:.0f} {:.0f} C{:.0f} {:.0f} {:.0f} {:.0f} {:.0f} {:.0f}".format(*[v for pt in c for v in pt])
+    limbs = "".join(f'<path d="{path(c)}" stroke-width="{w}"/>' for c, w in branches + roots)
+    trunk = ("M1170 905 C1215 800 1238 650 1240 520 C1241 440 1250 400 1262 372 C1285 335 1318 335 1338 372 "
+             "C1350 400 1360 440 1362 520 C1366 650 1392 800 1440 905 Z")
+    bark = "".join(f'<path d="M{x} {y} C{x - 12} {y + 90} {x + 10} {y + 200} {x - 4} {y + 320}"/>'
+                   for x, y in ((1262, 430), (1290, 450), (1318, 440), (1280, 600), (1310, 620)))
+    greens = ["#2f7a56", "#3f8f68", "#5a9a45", "#2f8a7a", "#4a8f5a", "#6f9a3a"]
+    notes = []
+    for c, w in branches:
+        count = max(2, int(w / 2.2))
         for k in range(count):
-            y = H * (k + rng.uniform(0.15, 0.85)) / count
-            x, _ = point(y)
-            side = rng.choice((-1, 1))
-            leaves.append(
-                f'<span class="n" style="left:{x / W * 100:.1f}%;top:{y / H * 100:.1f}%;--off:{side * rng.uniform(3, 9):.0f}px;'
-                f'font-size:{rng.uniform(18, 33):.0f}px;--c:{rng.choice(greens)};--alpha:{rng.uniform(0.7, 0.95):.2f};'
-                f'--r0:{side * rng.uniform(5, 35):.0f}deg;--fd:{rng.uniform(2.6, 5.2):.1f}s;'
-                f'--fdelay:-{rng.uniform(0, 5):.1f}s">{rng.choice("♪♫♬♩♭♯")}</span>')
-        vines.append(
-            f'<div class="vine" style="left:{1 + i * 7.7 + rng.uniform(-1.5, 1.5):.1f}%;height:{length:.0f}vh;'
-            f'--amp:{rng.uniform(2.2, 4.8):.1f}deg;--sd:{rng.uniform(6.5, 11.5):.1f}s;--sdelay:-{rng.uniform(0, 10):.1f}s">'
-            f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="none"><polyline points="{stem}" fill="none" '
-            f'stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>{"".join(leaves)}</div>')
-    html(f'<div class="holo-bg"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>'
-         f'{"".join(vines)}</div>')
+            x, y = bez(c, (k + rng.uniform(0.25, 0.9)) / count * 0.92 + 0.08)
+            length, size = rng.uniform(40, 150), rng.uniform(22, 34)
+            dx = rng.uniform(-14, 14)
+            notes.append(
+                f'<g class="hang" style="transform-origin:{x:.0f}px {y:.0f}px;--amp:{rng.uniform(2.5, 5.5):.1f}deg;'
+                f'--sd:{rng.uniform(4, 8):.1f}s;--sdelay:-{rng.uniform(0, 8):.1f}s">'
+                f'<path d="M{x:.0f} {y:.0f} Q{x + dx * 1.4:.0f} {y + length / 2:.0f} {x + dx:.0f} {y + length:.0f}" class="str"/>'
+                f'<text x="{x + dx:.0f}" y="{y + length + size * 0.85:.0f}" font-size="{size:.0f}" text-anchor="middle" '
+                f'fill="{rng.choice(greens)}">{rng.choice("♪♫♬♩")}</text></g>')
+    style = (".limbs path{fill:none;stroke:#a99f7c;stroke-linecap:round}.wood{opacity:.42}"
+             ".bark path{fill:none;stroke:#d9d3b6;stroke-width:3px;stroke-linecap:round;opacity:.7}"
+             ".str{fill:none;stroke:rgba(63,120,85,.5);stroke-width:1.4px;stroke-linecap:round}"
+             "text{font-weight:700;opacity:.8;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',serif}"
+             ".hang{animation:hang-sway var(--sd) ease-in-out infinite alternate;animation-delay:var(--sdelay)}"
+             "@keyframes hang-sway{from{transform:rotate(calc(var(--amp) * -1))}to{transform:rotate(var(--amp))}}")
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">'
+            f'<style>{style}</style>'
+            '<defs><linearGradient id="bark" x1="0" x2="1"><stop offset="0" stop-color="#bdb08c"/>'
+            '<stop offset="1" stop-color="#9db08a"/></linearGradient></defs>'
+            f'<g class="wood"><path d="{trunk}" fill="url(#bark)" stroke="none"/><g class="limbs">{limbs}</g>'
+            f'<g class="bark">{bark}</g></g>{"".join(notes)}</svg>')
 
 
 def hero():
     html("""<div class="hero"><div class="eyebrow">Transformer · RVQ token · Flow Matching</div>
-        <h1>Müzik Bahçesi</h1>
+        <h1>Music Garden</h1>
         <p>Tür, enstrüman ve ruh hali seç; model sıfırdan yeni bir parça bestelesin, renderer sese dönüştürsün.</p>
         </div>""")
 
@@ -460,7 +556,7 @@ if not torch.cuda.is_available():
     st.stop()
 engine = st.sidebar.radio("Yol", list(ENGINES), format_func=ENGINES.get, key="engine",
                           help="Sıfırdan: bu projede sıfırdan eğitilen model. Hazır: ACE-Step 1.5, "
-                               "verimizle LoRA ince ayarı yapılmış hâli. Sembolik temsil hizalama: yalnızca stilden "
+                               "verimizle LoRA ince ayarı yapılmış hâli (yarım güç); ince ayarsız seçenek ACE-Step'in kendisi. Sembolik temsil hizalama: yalnızca stilden "
                                "ses üreten DiT, eğitimde piano roll'a hizalandı (MIDI-REPA). Kaskad: besteci notaları "
                                "yazar, nota koşullu sentezleyici sese çevirir.")
 
@@ -539,13 +635,13 @@ if engine in STYLE_ENGINES:
     html(f'<div class="footer">♪ {footer} ♪</div>')
     st.stop()
 
-if engine == "ace":
+if engine in ("ace", "ace_ham"):
     if not os.path.exists(ACE_PYTHON):
         st.error("ACE-Step ortamı bulunamadı (tools/acestep_env).")
         st.stop()
     with st.sidebar:
         st.markdown("## 🎛️ Model")
-        ace_model = ace_models()[0]  # LoRA v2, yarım güç: dinleme sonrası seçilen ayar
+        ace_model = "ace_sifir" if engine == "ace_ham" else ace_models()[0]  # LoRA v2, yarım güç: dinleme sonrası seçilen ayar
         st.caption(f"Model: {ACE_MODELS[ace_model][0]}")
         seed = seed_input()
         st.caption(LOAD_NOTE)
@@ -570,6 +666,43 @@ if engine == "ace":
             name = col_name.text_input("Klasör adı", placeholder=default_name([f"genre:{style}"]),
                                        help=f"Çıktılar {ACE_OUT}/<ad>/ altına kaydedilir.")
             go = st.button("✦  BESTELE  ✦", type="primary", width="stretch")
+            compare = st.button("⇄  LoRA ve ince ayarsızı karşılaştır (aynı tür, aynı seed, kör)", width="stretch",
+                                help="İkisini art arda üretir ve A / B olarak karışık sırayla verir; hangisinin hangisi olduğunu "
+                                     "sonradan açabilirsin.")
+        if compare:
+            name = re.sub(r"[^\w\-]", "_", name.strip()) or default_name([f"genre:{style}"])
+            lora_key = next((k for k in ace_models() if k != "ace_sifir"), None)
+            if lora_key is None:
+                st.error("LoRA adaptörü bulunamadı.")
+                st.stop()
+            with st.container(key="holo-card-progress"):
+                status, bar = st.empty(), st.progress(0.0, text="Hazırlanıyor")
+                try:
+                    pair = {tag: make_ace_track(key, caption, float(seconds), int(seed), f"{name}_{tag}", status, bar)
+                            for key, tag in ((lora_key, "lora"), ("ace_sifir", "ham"))}
+                except RuntimeError as error:
+                    status.empty()
+                    st.error("Üretim başarısız oldu (GPU belleği yetmemiş olabilir). Son satırlar:")
+                    st.code(str(error) or "çıktı yok")
+                    st.stop()
+                status.empty()
+            order = random.sample(["lora", "ham"], 2)
+            st.session_state["ace_compare"] = {"A": pair[order[0]], "B": pair[order[1]], "key": {"A": order[0], "B": order[1]},
+                                              "seed": int(seed)}
+            ready_banner()
+        pair_state = st.session_state.get("ace_compare")
+        if pair_state and all(os.path.exists(os.path.join(pair_state[k], "ace.wav")) for k in "AB"):
+            with st.container(key="holo-card-compare"):
+                card_title("⇄", "Kör karşılaştırma: aynı tür, aynı seed")
+                st.caption("Hangisi hangisi gizli. İkisini de dinle, sonra hangisini daha iyi bulduğuna karar ver.")
+                col_a, col_b = st.columns(2)
+                for col, k in ((col_a, "A"), (col_b, "B")):
+                    with col:
+                        st.markdown(f"**{k}**")
+                        holo_player(os.path.join(pair_state[k], "ace.wav"), f"Parça {k}")
+                if st.toggle("Cevabı göster", key="ace_compare_reveal"):
+                    names = {"lora": "LoRA (yarım güç)", "ham": "İnce ayarsız"}
+                    st.markdown(f"**A:** {names[pair_state['key']['A']]}  ·  **B:** {names[pair_state['key']['B']]}  ·  seed {pair_state['seed']}")
         if go:
             name = re.sub(r"[^\w\-]", "_", name.strip()) or default_name([f"genre:{style}"])
             with st.container(key="holo-card-progress"):
@@ -597,7 +730,7 @@ if engine == "ace":
                 track_view(pick, "gallery")
             else:
                 st.caption(f"{ACE_OUT}/ altında henüz parça yok.")
-    html('<div class="footer">♪ ACE-Step 1.5 turbo (DiT, flow matching) + LoRA ince ayarı ♪</div>')
+    html('<div class="footer">♪ ACE-Step 1.5 turbo (DiT, flow matching)' + (" + LoRA ince ayarı" if engine == "ace" else ", ince ayarsız") + ' ♪</div>')
     st.stop()
 
 found = checkpoints()
