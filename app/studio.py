@@ -77,10 +77,10 @@ PRESETS = {
     "🧘 Sakin Gitar": ["instrument:guitar", "mood:relaxing"],
     "🌊 Elektronik Sakin": ["instrument:piano", "genre:electronic", "mood:calm"],
 }
-# Single-hue sequential ramp for spectrogram magnitude: near-black -> violet -> pale lilac.
-HOLO_CMAP = LinearSegmentedColormap.from_list("holo", ["#05040c", "#1d1450", "#4b33b8", "#9b7bff", "#e6dcff"])
+# Single-hue sequential ramp for spectrogram magnitude: pale mint -> deep forest green.
+HOLO_CMAP = LinearSegmentedColormap.from_list("holo", ["#f4faf0", "#d3ebcb", "#9dd3a5", "#4f9f78", "#1f5c47"])
 
-st.set_page_config(page_title="Hologram Müzik Stüdyosu", page_icon="🎼", layout="wide")
+st.set_page_config(page_title="Müzik Bahçesi", page_icon="🎼", layout="wide")
 
 
 # ---------- data ----------
@@ -150,27 +150,53 @@ def html(markup):
 def inject_theme():
     with open(os.path.join(APP_DIR, "holo.css"), encoding="utf-8") as f:
         html(f"<style>{f.read()}</style>")
-    rng = random.Random(7)
-    notes = "".join(
-        f'<span class="note" style="left:{rng.uniform(1, 97):.1f}%;font-size:{rng.uniform(18, 54):.0f}px;'
-        f'--dur:{rng.uniform(16, 34):.1f}s;--delay:-{rng.uniform(0, 34):.1f}s;--sway:{rng.uniform(-60, 60):.0f}px;'
-        f'--alpha:{rng.uniform(0.25, 0.7):.2f}">{rng.choice("♪♫♬♩𝄞♭♯")}</span>' for _ in range(26))
+    import math
+    rng = random.Random(11)
+    greens = ["#3f8a64", "#58a577", "#7bbd82", "#98bd55", "#4e9f8c", "#6fae8a"]
+    vines = []
+    W, H = 70, 400  # drawing box of one vine (the stem is drawn in it, the notes hang from points of the curve)
+    for i in range(13):  # curly vines hanging from the top edge, evenly spread over the width
+        length = rng.uniform(26, 58)  # vh
+        amp, turns, phase = rng.uniform(13, 24), rng.uniform(1.3, 2.6), rng.uniform(0, 6.28)
+        point = lambda y: (W / 2 + amp * math.sin(turns * 2 * math.pi * y / H + phase) * (0.45 + 0.55 * y / H), y)
+        stem = " ".join(f"{x:.1f},{y:.1f}" for x, y in (point(H * k / 60) for k in range(61)))
+        count = int(length / 4.2)
+        leaves = []
+        for k in range(count):
+            y = H * (k + rng.uniform(0.15, 0.85)) / count
+            x, _ = point(y)
+            side = rng.choice((-1, 1))
+            leaves.append(
+                f'<span class="n" style="left:{x / W * 100:.1f}%;top:{y / H * 100:.1f}%;--off:{side * rng.uniform(3, 9):.0f}px;'
+                f'font-size:{rng.uniform(18, 33):.0f}px;--c:{rng.choice(greens)};--alpha:{rng.uniform(0.7, 0.95):.2f};'
+                f'--r0:{side * rng.uniform(5, 35):.0f}deg;--fd:{rng.uniform(2.6, 5.2):.1f}s;'
+                f'--fdelay:-{rng.uniform(0, 5):.1f}s">{rng.choice("♪♫♬♩♭♯")}</span>')
+        vines.append(
+            f'<div class="vine" style="left:{1 + i * 7.7 + rng.uniform(-1.5, 1.5):.1f}%;height:{length:.0f}vh;'
+            f'--amp:{rng.uniform(2.2, 4.8):.1f}deg;--sd:{rng.uniform(6.5, 11.5):.1f}s;--sdelay:-{rng.uniform(0, 10):.1f}s">'
+            f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="none"><polyline points="{stem}" fill="none" '
+            f'stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>{"".join(leaves)}</div>')
     html(f'<div class="holo-bg"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>'
-         f'<div class="grid"></div><div class="scan"></div>{notes}</div>')
+         f'{"".join(vines)}</div>')
 
 
 def hero():
-    rng = random.Random(3)
-    notes = [(rng.choice("♩♪♫♬"), rng.randrange(-4, 5) * 6) for _ in range(26)]  # glyph, staff position in px
-    track = "".join(f'<span style="transform:translateY({dy}px)">{c}</span>' for c, dy in notes * 2)
-    html(f"""<div class="hero"><div class="eyebrow">Transformer · RVQ token · Flow Matching</div>
-        <h1>Hologram Müzik Stüdyosu</h1>
+    html("""<div class="hero"><div class="eyebrow">Transformer · RVQ token · Flow Matching</div>
+        <h1>Müzik Bahçesi</h1>
         <p>Tür, enstrüman ve ruh hali seç; model sıfırdan yeni bir parça bestelesin, renderer sese dönüştürsün.</p>
-        <div class="staff"><div class="clef">𝄞</div><div class="track">{track}</div></div></div>""")
+        </div>""")
 
 
 def card_title(glyph, text):
     html(f'<div class="card-title"><span class="glyph">{glyph}</span>{text}</div>')
+
+
+def ready_banner():
+    html('<div style="text-align:center;padding:1.2rem 1rem;margin:.6rem 0;border-radius:16px;'
+         'border:1px solid rgba(79,159,120,.5);background:rgba(124,188,132,.22)">'
+         '<div style="font-size:3.2rem;line-height:1">🎧</div>'
+         '<div style="font-size:1.25rem;font-weight:600;margin-top:.4rem">Müzik dinlemeye hazır</div>'
+         '<div style="opacity:.75;font-size:.9rem">Parça aşağıda; oynat tuşuna basman yeterli.</div></div>')
 
 
 def chips(tags):
@@ -282,7 +308,7 @@ def track_view(folder, key):
 
 def make_track(checkpoint, tags, seconds, seed, sampling, systems, vocoder_name, griffin_lim_iters, name, status, bar):
     """Same steps and outputs as src/generate/generate_track.py, with live progress in the page."""
-    status.html(equalizer("<b>Modeller yükleniyor…</b> hologram ısınıyor"))
+    status.html(equalizer("<b>Modeller yükleniyor…</b> bahçe filizleniyor"))
     model, renderer, cfg, step = load_models(checkpoint)
     vocoder = load_vocoder() if vocoder_name == "vocos" else None
     device, audio = renderer.device, audio_config()
@@ -440,11 +466,8 @@ engine = st.sidebar.radio("Yol", list(ENGINES), format_func=ENGINES.get, key="en
 
 
 def seed_input():
-    st.session_state.setdefault("seed", 0)
-    col_seed, col_dice = st.columns([3, 1], vertical_alignment="bottom")
-    if col_dice.button("🎲", help="Rastgele seed"):
-        st.session_state["seed"] = random.randint(0, 99999)
-    return col_seed.number_input("Seed", 0, 99999, key="seed")
+    """Her üretimde yeni rastgele tohum; kullanılan değer parçanın info.json dosyasında ve sonuç kartında yazar."""
+    return random.randint(0, 99999)
 
 
 LOAD_NOTE = ("Modeller ilk üretimde yüklenir ve arayüz açık kaldıkça GPU'da kalır; sonraki üretimler beklemeden "
@@ -498,7 +521,7 @@ if engine in STYLE_ENGINES:
                     st.stop()
                 status.empty()
             st.session_state[f"{engine}_last"] = folder
-            st.balloons()
+            ready_banner()
         last = st.session_state.get(f"{engine}_last")
         if last and os.path.exists(os.path.join(last, "info.json")):
             with st.container(key="holo-card-result"):
@@ -522,12 +545,8 @@ if engine == "ace":
         st.stop()
     with st.sidebar:
         st.markdown("## 🎛️ Model")
-        models = ace_models()
-        if st.session_state.get("ace_model") not in models:
-            st.session_state["ace_model"] = models[0]
-        ace_model = st.selectbox("Hazır model", models, format_func=lambda k: ACE_MODELS[k][0], key="ace_model",
-                                 help="LoRA v2, 20 grupluk kör dinlemede ince ayarsız modelden stilde +0,45, kalitede "
-                                      "+0,45 önde; fark istatistiksel olarak anlamlı değil.")
+        ace_model = ace_models()[0]  # LoRA v2, yarım güç: dinleme sonrası seçilen ayar
+        st.caption(f"Model: {ACE_MODELS[ace_model][0]}")
         seed = seed_input()
         st.caption(LOAD_NOTE)
 
@@ -545,8 +564,9 @@ if engine == "ace":
                                                *[t.strip() for t in extra.split(",") if t.strip()]]))
             st.caption(f"Modele giden metin: `{caption}`")
             col_len, col_name = st.columns([2, 1])
-            seconds = col_len.slider("⏱️ Süre (saniye)", 10, 240, 30, 5,
-                                     help="Dinleme testleri 30 saniyelik üretimlerle yapıldı.")
+            seconds = col_len.slider("⏱️ Süre (saniye)", 10, 600, 30, 5,
+                                     help="ACE-Step 1.5'in desteklediği en uzun süre 600 sn (10 dk). "
+                                          "Dinleme testleri 30 saniyelik üretimlerle yapıldı.")
             name = col_name.text_input("Klasör adı", placeholder=default_name([f"genre:{style}"]),
                                        help=f"Çıktılar {ACE_OUT}/<ad>/ altına kaydedilir.")
             go = st.button("✦  BESTELE  ✦", type="primary", width="stretch")
@@ -563,7 +583,7 @@ if engine == "ace":
                     st.stop()
                 status.empty()
             st.session_state["ace_last"] = folder
-            st.balloons()
+            ready_banner()
         if st.session_state.get("ace_last") and os.path.exists(os.path.join(st.session_state["ace_last"], "info.json")):
             with st.container(key="holo-card-result"):
                 card_title("♬", f"Yeni parça · {os.path.basename(st.session_state['ace_last'])}")
@@ -587,33 +607,16 @@ if not found:
 
 with st.sidebar:
     st.markdown("## 🎛️ Model")
-    if st.session_state.get("checkpoint") not in found:
-        st.session_state["checkpoint"] = next((p for p in found if p.endswith("best.pt")), found[0])
-    checkpoint = st.selectbox("Üretim modeli", found, format_func=checkpoint_label,
-                              key="checkpoint", on_change=load_model_sampling,
-                              help="Model değişince örnekleme ayarları o modelin kendi ayarına döner.")
+    # Seçtirilen ayar yok: eğitimde ve dinleme testlerinde kullanılan model ve ayarlar sabit.
+    checkpoint = PREFERRED_CHECKPOINT if PREFERRED_CHECKPOINT in found else next(
+        (p for p in found if p.endswith("best.pt")), found[0])
     cfg = run_config(checkpoint)
-    systems = st.multiselect("Ses sistemleri", ["renderer", "decoder"], default=["renderer"], format_func=SYSTEMS.get,
-                             help="Flow renderer daha canlı ve net; VQ-VAE dekoder karşılaştırma için.")
-    st.markdown("## ✨ Örnekleme")
-    recommended = model_sampling(checkpoint)
-    for key, value in recommended.items():
-        st.session_state.setdefault(key, value)
-    cfg_scale = st.slider("CFG ölçeği", min_value=1.0, max_value=8.0, step=0.5, key="cfg_scale",
-                          help="Etiketlere ne kadar sıkı uyulacağı. 1 = etiketsiz örnekleme ile aynı.")
-    temperature = st.slider("Sıcaklık", min_value=0.5, max_value=1.5, step=0.05, key="temperature",
-                            help="Düşük = daha güvenli ve tekrarlı, yüksek = daha deneysel.")
-    top_k = st.slider("Top-k", min_value=0, max_value=1024, step=10, key="top_k", help="0 = kapalı.")
-    changed = {"cfg_scale": cfg_scale, "temperature": temperature, "top_k": top_k} != recommended
-    st.caption(f'Bu modelin ayarı: CFG {recommended["cfg_scale"]:g} · sıcaklık {recommended["temperature"]:g} · '
-               f'top-k {recommended["top_k"]}' + (" · **değiştirildi**" if changed else " ✓"))
-    st.button("↺ Modelin ayarına dön", on_click=load_model_sampling, disabled=not changed, width="stretch")
-    vocoder_name = st.radio("Vocoder (mel → ses)", list(VOCODERS), format_func=VOCODERS.get, horizontal=True,
-                            help="Vocos kör dinlemede Griffin-Lim'den daha net bulundu (40 parçanın 25'inde daha iyi, 3'ünde daha kötü).")
-    griffin_lim_iters = 64
-    if vocoder_name == "griffinlim":
-        griffin_lim_iters = st.slider("Griffin-Lim iterasyonu", 16, 128, 64, 16,
-                                      help="Daha fazla iterasyon biraz daha temiz ses, daha uzun süre.")
+    systems = ["renderer"]  # flow renderer; VQ-VAE dekoder yalnızca deneylerde karşılaştırma içindi
+    recommended = model_sampling(checkpoint)  # modelin kendi eğitim ayarı: CFG, sıcaklık, top-k
+    cfg_scale, temperature, top_k = recommended["cfg_scale"], recommended["temperature"], recommended["top_k"]
+    vocoder_name, griffin_lim_iters = "vocos", 64
+    st.caption(f"Model: {checkpoint_label(checkpoint)}")
+    st.caption("Ayarlar sabit: eğitimde seçilen CFG, sıcaklık ve top-k; Vocos ses çevirici.")
     seed = seed_input()
 
 generate_tab, gallery_tab = st.tabs(["🎼  Üret", "🎧  Galeri"])
@@ -648,13 +651,14 @@ with generate_tab:
                                         placeholder="Seç…")
         lowest = max(10, int(np.ceil(min_seconds(cfg))))
         col_len, col_name = st.columns([2, 1])
-        seconds = col_len.slider("⏱️ Süre (saniye)", lowest, 300, 60, 5,
-                                 help="Model 180 sn'lik parçalarla eğitildi; çok uzun süreler daha zor tutarlı kalır.")
+        highest = int(cfg["model"]["max_seconds"])  # the longest track length the model's timing input covers
+        seconds = col_len.slider("⏱️ Süre (saniye)", lowest, highest, min(60, highest), 5,
+                                 help=f"Model, en az 1 dk uzunluğundaki tam parçalarla eğitildi (ortanca parça 3,6 dk). "
+                                      f"Süre girdisi en çok {highest} sn ({highest // 60} dk) için tanımlı; "
+                                      "uzadıkça parça tutarlılığını korumak zorlaşır.")
         name = col_name.text_input("Klasör adı", placeholder=default_name(tags),
                                    help=f"Çıktılar {out_dir(checkpoint)}/<ad>/ altına kaydedilir.")
-        go = st.button("✦  BESTELE  ✦", type="primary", width="stretch", disabled=not systems)
-        if not systems:
-            st.caption("Kenar çubuğundan en az bir ses sistemi seç.")
+        go = st.button("✦  BESTELE  ✦", type="primary", width="stretch")
 
     if go:
         name = re.sub(r"[^\w\-]", "_", name.strip()) or default_name(tags)
@@ -671,7 +675,7 @@ with generate_tab:
                 st.stop()
             status.empty()
         st.session_state["last"] = folder
-        st.balloons()
+        ready_banner()
 
     if st.session_state.get("last") and os.path.exists(os.path.join(st.session_state["last"], "info.json")):
         with st.container(key="holo-card-result"):
