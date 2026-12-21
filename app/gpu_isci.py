@@ -148,16 +148,19 @@ def run_ace(req):
     import soundfile as sf
     m, load_s = need("ace")
     dit, adapter = m["dit"], os.path.abspath(req["adapter"]) if req.get("adapter") else ""
-    if adapter != m["adapter"]:
+    if adapter and adapter != m["adapter"]:
         say("STAGE", "LoRA yükleniyor")
         if m["adapter"]:
             dit.unload_lora()
             m["adapter"] = ""
-        if adapter:
-            message = dit.load_lora(adapter)
-            if not dit.lora_loaded:
-                raise RuntimeError(f"LoRA not loaded from {adapter}: {message}")
-            m["adapter"] = adapter
+        message = dit.load_lora(adapter)
+        if not dit.lora_loaded:
+            raise RuntimeError(f"LoRA not loaded from {adapter}: {message}")
+        m["adapter"] = adapter
+    if dit.lora_loaded:
+        # unload_lora() leaves the LoRA layers in the decoder (its restore hits missing keys), so the
+        # untuned model is reached by switching the adapter layers off, not by unloading them.
+        dit.set_use_lora(bool(adapter))
     if adapter:
         dit.set_lora_scale(req["scale"])
     say("STAGE", "Besteleniyor")
