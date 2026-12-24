@@ -36,6 +36,7 @@ models/*/*.npz
 /makale/
 /sunum/
 /tanitim/
+/docs/makale_*.md
 *ses_Dersi.pdf
 
 # model paketleri (GitHub Release'e yüklenir, repoda tutulmaz)

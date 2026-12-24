@@ -9,8 +9,7 @@ deneylerini ve makalesini içerir.
 > Notaları da modelin yazması gerektiğinde kaskad, hizalanmış modelin gerisinde kaldı. Sonuçlar tek dinleyiciye (yazar) ve
 > sistem başına tek eğitime dayanır; hizalama kaybının kendi etkisi ayrıca ölçülmedi.
 
-Bütün deneylerin ayrıntıları:
-[docs/makale_deneyler.md](docs/makale_deneyler.md).
+Her deneyin ayrıntıları kendi klasöründe: [experiments/](experiments/).
 
 ---
 
@@ -252,7 +251,7 @@ Komut satırından üretmek için: `python src/generate/generate_track.py --tags
 app/            Streamlit arayüzü (studio.py), GPU işçisi ve hazır model / kaskad üretim betikleri
 configs/        Veri, VQ-VAE, Transformer, flow-matching modeli, Vocos ve örnekleme ayarları (YAML)
 data/manifests/ Parça listeleri, bölmeler, ön işleme ve dinleme raporları
-docs/           Deney günlüğü, makale taslakları ve literatür notları
+docs/           Literatür notları, bilinen sorunlar ve arayüz görselleri
 experiments/    Her deney kendi klasöründe: config, kodun o anki kopyası, eğriler, metrikler,
                 ön kayıt dosyaları ve dinleme sonuçları
   acik_ortuk_karsilastirma/  Makaledeki son karşılaştırma (kaskad ve hizalama)
@@ -296,7 +295,7 @@ python src/generate/generate_track.py --tags genre:jazz --seconds 60 --name dene
 
 **Son karşılaştırmanın deneyleri:** Her deneyin klasöründe kendi kodu ve çalıştırma betiği var
 (`experiments/acik_ortuk_karsilastirma/kod/calistir.ps1`, `experiments/iki_asamali_zincir/`). Deneylerin tabloları ve
-kararları [docs/makale_deneyler.md](docs/makale_deneyler.md) dosyasında.
+kararları [experiments/](experiments/) altındaki klasörlerde.
 
 ## Veri ve model ağırlıkları
 
