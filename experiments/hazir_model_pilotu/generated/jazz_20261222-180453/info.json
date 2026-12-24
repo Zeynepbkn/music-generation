@@ -1,0 +1,14 @@
+{
+  "engine": "ace",
+  "model": "LoRA v2 · yarım güç (önerilen)",
+  "caption": "jazz, instrumental, piano, relax",
+  "seconds": 25.0,
+  "seed": 11442,
+  "adapter": "experiments\\hazir_model_pilotu\\v2\\aday_adaptorler\\ep100",
+  "scale": 0.5,
+  "steps": 8,
+  "shift": 3.0,
+  "sample_rate": 48000,
+  "load_seconds": 26.3,
+  "generate_seconds": 15.6
+}

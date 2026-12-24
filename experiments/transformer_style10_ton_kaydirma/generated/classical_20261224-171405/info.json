@@ -1,0 +1,19 @@
+{
+  "tags": [
+    "genre:classical"
+  ],
+  "seconds": 60.0,
+  "frames": 1292,
+  "seed": 54763,
+  "cfg_scale": 3.0,
+  "temperature": 1.0,
+  "top_k": 250,
+  "checkpoint": "experiments/transformer_style10_ton_kaydirma/checkpoints/best.pt",
+  "checkpoint_step": 100000,
+  "vocoder": "vocos",
+  "griffin_lim_iters": 64,
+  "token_seconds": 46.1,
+  "render_seconds": {
+    "renderer": 9.2
+  }
+}

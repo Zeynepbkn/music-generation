@@ -1,0 +1,294 @@
+{
+ "style": {
+  "test": {
+   "ambient": [
+    42,
+    3.6,
+    25,
+    241
+   ],
+   "chillout": [
+    33,
+    2.3,
+    19,
+    250
+   ],
+   "classical": [
+    32,
+    1.8,
+    7,
+    171
+   ],
+   "easylistening": [
+    37,
+    2.1,
+    7,
+    168
+   ],
+   "electronic": [
+    15,
+    1.0,
+    8,
+    200
+   ],
+   "jazz": [
+    76,
+    5.8,
+    27,
+    222
+   ],
+   "lofi": [
+    17,
+    0.7,
+    13,
+    127
+   ],
+   "newage": [
+    14,
+    0.7,
+    3,
+    184
+   ],
+   "other": [
+    12,
+    0.7,
+    12,
+    214
+   ],
+   "soundtrack": [
+    19,
+    1.0,
+    9,
+    190
+   ]
+  },
+  "train": {
+   "ambient": [
+    433,
+    34.0,
+    174,
+    248
+   ],
+   "chillout": [
+    333,
+    23.2,
+    134,
+    240
+   ],
+   "classical": [
+    339,
+    20.1,
+    161,
+    166
+   ],
+   "easylistening": [
+    354,
+    21.8,
+    167,
+    194
+   ],
+   "electronic": [
+    155,
+    11.3,
+    81,
+    247
+   ],
+   "jazz": [
+    743,
+    52.8,
+    208,
+    230
+   ],
+   "lofi": [
+    139,
+    7.2,
+    13,
+    189
+   ],
+   "newage": [
+    146,
+    10.6,
+    56,
+    236
+   ],
+   "other": [
+    152,
+    9.3,
+    87,
+    204
+   ],
+   "soundtrack": [
+    207,
+    12.3,
+    95,
+    186
+   ]
+  },
+  "validation": {
+   "ambient": [
+    47,
+    4.0,
+    11,
+    246
+   ],
+   "chillout": [
+    34,
+    2.3,
+    13,
+    248
+   ],
+   "classical": [
+    31,
+    2.1,
+    18,
+    204
+   ],
+   "easylistening": [
+    33,
+    2.1,
+    16,
+    190
+   ],
+   "electronic": [
+    16,
+    1.1,
+    4,
+    209
+   ],
+   "jazz": [
+    78,
+    5.1,
+    21,
+    226
+   ],
+   "lofi": [
+    17,
+    0.8,
+    10,
+    143
+   ],
+   "newage": [
+    11,
+    1.1,
+    5,
+    256
+   ],
+   "other": [
+    14,
+    0.8,
+    3,
+    223
+   ],
+   "soundtrack": [
+    18,
+    1.1,
+    8,
+    226
+   ]
+  }
+ },
+ "source": {
+  "test": {
+   "Collected": [
+    17,
+    0.7,
+    13
+   ],
+   "MTG-Jamendo": [
+    280,
+    19.0,
+    87
+   ]
+  },
+  "train": {
+   "Collected": [
+    133,
+    6.9,
+    7
+   ],
+   "FMA": [
+    67,
+    5.2,
+    63
+   ],
+   "MTG-Jamendo": [
+    2801,
+    190.6,
+    758
+   ]
+  },
+  "validation": {
+   "Collected": [
+    17,
+    0.8,
+    10
+   ],
+   "MTG-Jamendo": [
+    282,
+    19.7,
+    71
+   ]
+  }
+ },
+ "split": {
+  "test": {
+   "tracks": 297,
+   "hours": 19.6,
+   "artists": 100,
+   "duration_s": [
+    93,
+    152,
+    201,
+    279,
+    477
+   ],
+   "min_max": [
+    63.6,
+    986.5
+   ],
+   "tracks_per_artist_median": 1.0,
+   "max": 29,
+   "share_top10_artists": 0.444
+  },
+  "train": {
+   "tracks": 3001,
+   "hours": 202.6,
+   "artists": 828,
+   "duration_s": [
+    92,
+    158,
+    216,
+    288,
+    466
+   ],
+   "min_max": [
+    60.0,
+    2968.4
+   ],
+   "tracks_per_artist_median": 1.0,
+   "max": 117,
+   "share_top10_artists": 0.158
+  },
+  "validation": {
+   "tracks": 299,
+   "hours": 20.5,
+   "artists": 81,
+   "duration_s": [
+    119,
+    175,
+    224,
+    280,
+    467
+   ],
+   "min_max": [
+    82.8,
+    923.3
+   ],
+   "tracks_per_artist_median": 2.0,
+   "max": 20,
+   "share_top10_artists": 0.445
+  }
+ },
+ "license_unknown_or_unverified": 159,
+ "artists_in_two_splits": 0
+}

@@ -2,13 +2,14 @@
 
 Az veriyle (3.001 enstrümantal parça, 202,6 saat) ve tek bir tüketici GPU'suyla (RTX 5060 Ti, 16 GB) müzik
 üreten modeller inandırıcı bir tını üretebiliyor, ama dinleyicinin takip edebileceği bir **melodi** üretemiyor. Bu
-repo, bu sorunu çözmek için modele nota bilgisi vermenin iki yolunu eşit koşullarda karşılaştıran çalışmanın kodunu,
+repo, bu sorunu çözmek için modele nota bilgisi vermenin iki yolunu aynı veri, omurga ve VAE ile karşılaştıran çalışmanın kodunu,
 deneylerini ve makalesini içerir.
 
-> **Kısa cevap:** Doğru notalar verilirse kaskad yolu açıkça daha iyi melodi üretir. Notaları da modelin yazması
-> gerekiyorsa sembolik temsil hizalama daha iyidir; kaskad, bestecinin yazdığı zayıf notalar yüzünden geride kalır.
+> **Kısa cevap:** Bir kayıttan çıkarılmış notalar verildiğinde sentezleyici, hizalanmış modelden daha yüksek melodi puanı aldı.
+> Notaları da modelin yazması gerektiğinde kaskad, hizalanmış modelin gerisinde kaldı. Sonuçlar tek dinleyiciye (yazar) ve
+> sistem başına tek eğitime dayanır; hizalama kaybının kendi etkisi ayrıca ölçülmedi.
 
-Makale: [makale/main.tex](makale/main.tex) (IEEE formatı, İngilizce). Bütün deneylerin ayrıntıları:
+Bütün deneylerin ayrıntıları:
 [docs/makale_deneyler.md](docs/makale_deneyler.md).
 
 ---
@@ -49,14 +50,14 @@ kodlayıcıyla, kör dinleme testinde karşılaştırılmamıştı.
 
 | | Soru | Ne ölçülüyor? |
 |---|---|---|
-| **RQ1** | Gerçek notalar verildiğinde kaskad yolu daha iyi melodi verir mi? | Kaskad yolunun ulaşabileceği üst sınır: mükemmel bir besteciyle ne olurdu? |
-| **RQ2** | Notaları da model yazmak zorunda olduğunda kaskad daha iyi melodi verir mi? | Kaskadın gerçek kullanımdaki hâli |
+| **RQ1** | Bir kayıttan çıkarılmış notalar verildiğinde sentezleyici daha iyi melodi verir mi? | Bileşen düzeyi: ikinci aşama, kayıtlı müziğin notalarıyla ne yapıyor? |
+| **RQ2** | Notaları da model yazmak zorunda olduğunda kaskad daha iyi melodi verir mi? | Sistem düzeyi: iki sistem de yalnızca stil etiketi alır (kaskadın parametresi iki kat) |
 
 ## Deney tasarımı
 
 Bütün üreticiler aynı DiT omurgasını (diffusion transformer backbone, ~120M parametre) kullanır, aynı veriyle
-rastgele başlangıçtan eğitilir ve sesleri aynı donmuş VAE (ACE-Step 1.5) çözer. Böylece sistemler arasındaki fark yalnızca
-nota bilgisinin nasıl verildiğinden gelir.
+rastgele başlangıçtan eğitilir ve sesleri aynı donmuş VAE (ACE-Step 1.5) çözer. Hizalama kaybı olmayan bir
+kontrol modeli eğitilmedi; karşılaştırma tamamlanmış sistemler arasındadır.
 
 ```mermaid
 flowchart LR
@@ -64,8 +65,8 @@ flowchart LR
     DATA --> TR["Eğitim seti<br/>3.001 parça, 202,6 sa"]
     DATA --> VA["Doğrulama seti<br/>299 parça, ön deneyler"]
     DATA --> TE[("Test seti, 297 parça<br/>son karşılaştırmaya<br/>kadar mühürlü")]
-    PRE["Ön kayıt<br/>karar kuralları eğitimden<br/>önce yazıldı"] -.-> GEN
-    TR --> GEN["Üç model, her biri 24 sa<br/>hizalanmış model, sentezleyici,<br/>besteci (aynı DiT omurgası)"]
+    PRE["Ön kayıt<br/>karar kuralları test seti<br/>kullanılmadan önce yazıldı"] -.-> GEN
+    TR --> GEN["Üç model, her biri 22–26 sa<br/>hizalanmış model, sentezleyici,<br/>besteci (aynı DiT omurgası)"]
     GEN --> SON
     TE --> SON
     subgraph SON["Son karşılaştırma (test seti)"]
@@ -75,9 +76,9 @@ flowchart LR
     end
 ```
 
-- **Ön kayıt:** Karar kuralları, eşikler ve seed'ler eğitimden önce yazıldı; dosyanın SHA-256 özeti her eğitimin
-  loguna kaydedildi. Sonradan yapılan her değişiklik tarih ve gerekçesiyle belgelendi.
-- **Kör dinleme:** Her grupta beş kesit (gerçek, sentezleyici + gerçek notalar, kaskad, hizalanmış model, sıfırdan
+- **Ön kayıt:** Karar kuralları, eşikler ve seed'ler test seti kullanılmadan önce yazıldı. Belge yereldi, herkese açık bir
+  kayıt sistemine konmadı. Bütün değişiklikler: [on_kayit_karar_kurali.md](experiments/acik_ortuk_karsilastirma/on_kayit_karar_kurali.md).
+- **Kör dinleme:** Her grupta beş kesit (gerçek, sentezleyici + transkripsiyon notaları, kaskad, hizalanmış model, sıfırdan
   sistem) rastgele harflerle ve karışık sırayla, ses yüksekliği eşitlenerek dinlendi.
 - **Nesnel ölçümler:** FAD-VGGish, FAD-CLAP, KAD, KL-PaSST, Audiobox Aesthetics, transkripsiyon F1 (note F1, frame F1),
   overlapped area (OA) ve ezberleme kontrolü. Kararlara girmezler; farkın nereden geldiğini gösterirler.
@@ -88,40 +89,44 @@ Bütün sonuçlar mühürlü **test setinde** ölçüldü.
 
 ### Kör dinleme testi (1–5, 30 grup)
 
-![Ortalama melodi ve ses kalitesi puanları](makale/figures/listening_scores.png)
+![Ortalama melodi ve ses kalitesi puanları](docs/gorseller/dinleme_puanlari.png)
 
 | Sistem | Melodi | Ses kalitesi |
 |---|---|---|
 | Gerçek müzik | 4,77 | 4,80 |
-| Sentezleyici + gerçek notalar | **4,17** | 3,57 |
+| Sentezleyici + transkripsiyon notaları | **4,17** | 3,57 |
 | Hizalanmış model | **2,83** | 2,60 |
 | Kaskad (besteci → sentezleyici) | 2,13 | 1,97 |
 | Sıfırdan sistem | 1,83 | 1,67 |
 
 ### Ön kayıtlı kararlar
 
-![Grup başına melodi farkları](makale/figures/paired_differences.png)
+![Grup başına melodi farkları](docs/gorseller/melodi_farklari.png)
 
 | Hipotez | Fark | Ortalama [%95 GA] | Holm p | Karar |
 |---|---|---|---|---|
-| **H1 (RQ1)** | Sentezleyici (gerçek notalar) − hizalanmış model | +1,33 [0,87, 1,77] | 0,0002 | Kaskad yolu daha iyi |
+| **H1 (RQ1)** | Sentezleyici (transkripsiyon notaları) − hizalanmış model | +1,33 [0,87, 1,77] | 0,0002 | Kaskad yolu daha iyi |
 | **H2 (RQ2)** | Kaskad − hizalanmış model | −0,70 [−1,17, −0,17] | 0,017 | Hizalama daha iyi |
 
 ### Melodi nerede kayboluyor?
 
 ```mermaid
 flowchart LR
-    RN["Gerçek notalar"] --> S1["Sentezleyici"] --> R1["Melodi 4,17<br/>note F1 0,510"]
+    RN["Transkripsiyon notaları"] --> S1["Sentezleyici"] --> R1["Melodi 4,17<br/>note F1 0,510"]
     CN["Bestecinin notaları"] --> S2["Aynı sentezleyici"] --> R2["Melodi 2,13<br/>note F1 0,466"]
-    VAE["Gerçek ses → VAE → ses<br/>(VAE reconstruction)"] --> R3["note F1 0,507<br/>VAE'nin izin verdiği tavan"]
+    VAE["Gerçek ses → VAE → ses<br/>(VAE reconstruction)"] --> R3["note F1 0,507<br/>referans değer"]
 ```
 
-- Sentezleyici, verilen notaları VAE'nin izin verdiği doğrulukta çalıyor (note F1 0,510; VAE reconstruction 0,507).
-- Bestecinin notalarını da neredeyse aynı doğrulukla çalıyor (0,466). Yani kaskadın kaybı büyük ölçüde
-  **bestecinin yazdığı notalardan** geliyor; notalar ses modeli olmadan sade bir tonla çalındığında bile gerçek
-  notaların çok gerisinde kaldı (2,40'a karşı 4,00).
+- Sentezleyicinin ortalama note F1 değeri VAE yeniden üretimine yakın (0,510 ve 0,507; fark +0,003 [−0,007, 0,014]). VAE
+  değeri bir referanstır, üst sınır değildir. Bu yakınlık yalnızca Basic Pitch ile görülüyor: bağımsız YourMT3+ ile sentezleyici
+  referansın altında kalıyor (0,246 ve 0,333).
+- Bestecinin notaları, ses modeli olmadan bakıldığında yoğunluk ve aralık büyüklüğü bakımından transkripsiyon notalarına benziyor, ama
+  ritmik düzeni, tona uyumu ve motif tekrarı daha zayıf. Sade bir tonla çalındığında da geride kaldı (2,40'a karşı 4,00).
+- Sentezleyici, girdisindeki hataları düzeltmiyor, olduğu gibi çalıyor; bestelenmiş notalarda biraz zayıflıyor (note F1 0,466). Kaybın iki aşama arasındaki payı ayrılamıyor.
 - Dağılım ölçümleri (FAD, KAD, KL-PaSST) yalnızca stil etiketiyle üreten sistemleri dinleyiciyle aynı sıraladı, ama
-  sentezleyiciyi hizalanmış modelin gerisine koydu. Melodi sorusuna cevabı yalnızca dinleme testi verdi.
+  sentezleyiciyi hizalanmış modelin gerisine koydu.
+
+Bu ek analizlerin planı, kodu ve sonuçları: [experiments/revizyon_analizleri/](experiments/revizyon_analizleri/).
 
 ## Bu çalışma nasıl ilerledi?
 
@@ -148,8 +153,9 @@ flowchart LR
 
 - **Tek dinleyici:** Bütün kör dinlemeleri tek kişi, projenin yazarı yaptı. Dinleme testi önerileri yaklaşık 20
   dinleyici öneriyor; sonuçlar bağımsız dinleyicilerle tekrarlanmalı.
-- **Tek eğitim:** Her sistem 16 GB'lık tek bir GPU'da yaklaşık 24 saatte bir kez eğitildi; bu bütçeyle tohum tekrarı
+- **Tek eğitim:** Her sistem 16 GB'lık tek bir GPU'da bir kez (22–26 saat) eğitildi; bu bütçeyle tohum tekrarı
   yapılamadı.
+- **Kontrol modeli yok:** Aynı boyutta, hizalama kaybı olmayan bir model eğitilmedi; hizalamanın kendi etkisi bilinmiyor.
 - **Tek besteci:** H2 bu besteci ve bu veri ölçeği için geçerli, kaskad yolunun geneli için değil.
 - **Ölçek:** Eğitim verisi MIDI-REPA'nınkinin yaklaşık 1/15'i; 20 saniyelik kesitler uzun yapıyı ölçmüyor.
 
@@ -251,7 +257,7 @@ experiments/    Her deney kendi klasöründe: config, kodun o anki kopyası, eğ
                 ön kayıt dosyaları ve dinleme sonuçları
   acik_ortuk_karsilastirma/  Makaledeki son karşılaştırma (kaskad ve hizalama)
   iki_asamali_zincir/        Sentezleyici (aşama 1) ve besteci (aşama 2)
-makale/         Makale (main.tex), şekiller, şekil üretim betiği ve kaynak doğrulama raporları
+  revizyon_analizleri/       Ek analizler: besteci, hatalı notalar, ikinci transkripsiyon modeli, anlamlılık
 models/         Dondurulmuş en iyi sıfırdan model: README, SHA-256 özetleri ve çözülmüş config
 src/            Veri hazırlama, modeller, eğitim, üretim ve değerlendirme kodu
 ```
@@ -267,14 +273,6 @@ pip install -r requirements.txt
 `requirements.txt` PyTorch'u CUDA 13.0 sürümüyle kurar; başka bir CUDA sürümünde PyTorch satırını kendi sisteminize
 göre değiştirin. ACE-Step 1.5 VAE'sini kullanan kısımlar ayrı bir ortamda çalışır: kod `tools/ACE-Step-1.5`,
 Python ortamı `tools/acestep_env`. Arayüzün nasıl açılacağı yukarıdaki [Arayüz](#arayüz) bölümünde.
-
-```bash
-# Makale şekillerini deney dosyalarından yeniden üretmek
-python -X utf8 makale/sekil_uret.py
-
-# Overleaf'e yüklenecek zip'i oluşturmak
-python makale/zip_olustur.py
-```
 
 **Veri hazırlama**
 
